@@ -322,6 +322,23 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .po-side dd { font-size: 13.5px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .chips span { font-size: 11px; border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; color: var(--ink-2); }
+/* case study: at-a-glance strip, then numbered sections with the label beside the text */
+.po-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 40px); border-top: 1px solid var(--line); }
+.po-glance div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.po-glance dt { font-size: 11.5px; color: var(--ink-3); }
+.po-glance dd { font-size: 13.5px; line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+.po-case { display: grid; border-top: 1px solid var(--line); }
+.po-case section { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: clamp(20px, 4vw, 64px); padding: clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--line); }
+.po-case h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; display: grid; gap: 8px; align-content: start; }
+.po-case h3 span { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--accent); }
+.po-case p, .po-case li { font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+.po-case p + p { margin-top: 12px; }
+.po-case ul { list-style: none; display: grid; gap: 12px; }
+.po-case li { position: relative; padding-left: 22px; }
+.po-case li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--accent); }
+.po-case strong { color: var(--ink); font-weight: 400; }
+.po-case a, .po-glance a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.po-case a:hover, .po-glance a:hover { text-decoration-color: var(--accent); }
 .po-screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 .po-shot { display: grid; gap: 8px; background: none; border: 0; padding: 0; text-align: left; }
 .po-shot > span:first-child { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
@@ -350,6 +367,8 @@ body.locked { overflow: hidden; }
     :root { --hd-h: 60px; }
     .hd-nav { display: none; }
     .sec-head, .steps, .about, .po-cols { grid-template-columns: 1fr; }
+    .po-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .po-case section { grid-template-columns: 1fr; gap: 12px; }
     .sec-head p { justify-self: start; }
     .steps-aside, .po-side { position: static; }
     .step { opacity: 1; }

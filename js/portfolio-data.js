@@ -7,22 +7,33 @@ window.portfolioData = {
         nasaru: {
             medium: "web",
             name: "Nasaru Child Foundation",
-            oneLiner: `A nonprofit site for early-childhood education in Tanzania, designed and built on my own.`,
-            context: "Independent · design to launch",
+            oneLiner: `A site for a children's education foundation in Tanzania to win supporters and take donations, designed and built on my own.`,
+            role: "Designer & web developer",
+            client: "Nasaru Child Foundation, Oltukai Village, Tanzania",
+            context: "Freelance · design to launch",
             type: "Nonprofit website",
             year: "2026",
-            stack: ["WordPress", "Figma", "Custom design"],
+            timeline: "1-2 months, from October 2026",
+            stack: ["WordPress", "Figma", "Fluent Forms", "ClickPesa"],
             liveUrl: "https://nasaruchildfoundation.org",
-            descSections: [
-                {
-                    body: `A WordPress site for Nasaru Child Foundation, a community-led foundation giving Maasai children in Oltukai Village, Monduli, Tanzania early-childhood education, meals and a place to learn.`
-                }
-            ],
-            roleSections: [
-                {
-                    body: `<strong>Designer and web developer.</strong> Designed the site, built it in WordPress and launched it in November 2026. The foundation chose the design direction they liked, and I took it from there to launch.`
-                }
-            ],
+            caseStudy: {
+                background: [
+                    `Nasaru Child Foundation is a registered, community-led foundation started by Marina Laizer in Oltukai Village, Monduli, Tanzania. It gives Maasai children aged about two to ten an early education and a daily meal, in a learning space the community provides. Today that means fifteen children and one volunteer teacher, with no established funders yet.`,
+                    `The project came to me through a friend: the owner of Aluka, the villa company Laïa works with for its Bingin spa.`
+                ],
+                brief: `Nasaru had a Facebook page and an Instagram account, but no way to take donations. Marina needed a credible place to build support for the foundation, collect donations, and show supporters what their donations have done.`,
+                approach: [
+                    `I pitched three design directions as clickable sites on <a href="https://pitch.davakoeswoyo.com" target="_blank" rel="noreferrer">pitch.davakoeswoyo.com</a>, which is how I start most projects, and Nasaru chose one. I built it in WordPress and handled everything around it: I bought the domain and transferred it to the foundation, set up WordPress, and wrote a how-to guide so Marina can edit the site and post updates herself.`,
+                    `PayPal and the usual payment providers don't work in Tanzania, so I researched local options and found ClickPesa. It works with the foundation's existing bank and lets donors pay through a payment link instead of a bank transfer.`
+                ],
+                highlights: [
+                    `One page that takes visitors from the children's situation to the donation ask: about, programmes, team and how to help.`,
+                    `An Updates section Marina runs herself with the guide I wrote. She has already published her first posts.`,
+                    "A volunteer application form with spam protection.",
+                    `Donations by ClickPesa payment link instead of an international bank transfer.`
+                ],
+                result: `The site has been live since November 2026, and Marina publishes updates herself. Online donations go live once the foundation finishes its ClickPesa setup.`
+            },
             screens: [
                 {
                     label: "Home",
@@ -33,6 +44,11 @@ window.portfolioData = {
                     label: "Updates",
                     image: "assets/site-gallery/nasaru/02-updates.webp",
                     thumb: "assets/site-gallery/nasaru/02-updates-thumb.webp"
+                },
+                {
+                    label: "Update post",
+                    image: "assets/site-gallery/nasaru/03-article.webp",
+                    thumb: "assets/site-gallery/nasaru/03-article-thumb.webp"
                 }
             ],
             preview: { screenshotUrl: "assets/site-gallery/nasaru/01-home-card.webp" }

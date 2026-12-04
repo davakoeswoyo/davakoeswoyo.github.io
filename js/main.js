@@ -152,6 +152,33 @@ function screensOf(e) {
         </button>`).join("")}</div></section>`;
 }
 
+/* The full case study: an at-a-glance strip for skimmers, then five numbered sections. */
+const CASE_PARTS = [["background", "Background"], ["brief", "The brief"], ["approach", "What I did"], ["highlights", "Highlights"], ["result", "Result"]];
+
+function caseStudyOf(key, e, linksHtml) {
+    const cs = e.caseStudy;
+    const glance = [
+        ["Role", esc(e.role)],
+        ["Client", esc(e.client)],
+        ["Timeline", esc(e.timeline || e.year)],
+        ["Context", esc(e.context)],
+        ["Tools", `<span class="chips">${(e.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</span>`],
+        ["Links", linksHtml]
+    ].filter(([, v]) => v);
+    const parts = CASE_PARTS.filter(([k]) => cs[k]?.length).map(([k, title], i) => {
+        const body = Array.isArray(cs[k]) && k === "highlights"
+            ? `<ul>${cs[k].map((h) => `<li>${h}</li>`).join("")}</ul>`
+            : [].concat(cs[k]).map((p) => `<p>${p}</p>`).join("");
+        return `<section><h3><span>${String(i + 1).padStart(2, "0")}</span>${title}</h3><div>${body}</div></section>`;
+    }).join("");
+    return `
+        <header class="po-head"><h2 id="po-name">${esc(e.name)}</h2><p>${esc(e.oneLiner)}</p></header>
+        <dl class="po-glance">${glance.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        ${heroOf(key, e)}
+        <div class="po-case">${parts}</div>
+        ${screensOf(e)}`;
+}
+
 function openProject(key, trigger) {
     const e = work[key];
     if (!e) return;
@@ -162,7 +189,10 @@ function openProject(key, trigger) {
     ].filter(Boolean).join("<br>");
 
     poCtx.textContent = e.context || "";
-    poIn.innerHTML = `
+    if (e.caseStudy) {
+        poIn.innerHTML = caseStudyOf(key, e, linksHtml);
+    } else {
+        poIn.innerHTML = `
         <header class="po-head"><h2 id="po-name">${esc(e.name)}</h2><p>${esc(e.oneLiner)}</p></header>
         ${heroOf(key, e)}
         <div class="po-cols">
@@ -179,6 +209,7 @@ function openProject(key, trigger) {
             </dl>
         </div>
         ${screensOf(e)}`;
+    }
     po.hidden = false;
     poScroll.scrollTop = 0;
     document.body.classList.add("locked");
