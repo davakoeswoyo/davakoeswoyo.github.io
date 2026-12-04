@@ -62,28 +62,35 @@ window.portfolioData = {
         dani: {
             medium: "web",
             name: "Coaching by Dani",
-            oneLiner: `A site for a cupping and massage practice in the Netherlands, with online booking, clear prices and a blog, built in WordPress.`,
-            role: ["Web developer", "Built through Ascend Marketing"],
+            oneLiner: `A site for a cupping and massage practice in the Netherlands, designed in Figma and built as my own WordPress theme.`,
+            role: ["Designer & web developer", "Built through Ascend Marketing"],
             client: ["Coachingbydani", "Sneek, Netherlands"],
             clientLabel: "Built for",
             context: "Built through Ascend Marketing",
             type: "Health practice website",
             year: "2025 - 2026",
-            stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme"],
+            timeline: ["About 4 months", "October 2025 to January 2026"],
+            stack: ["Figma", "WordPress", "Custom block theme", "Google Site Kit"],
             liveUrl: "https://coachingbydani.nl",
             liveEmbed: true,
             caseStudy: {
                 background: [
                     `Coachingbydani is Dani Al-Nashi's practice in Sneek, in the north of the Netherlands. It offers Body Release Cupping and relaxation massage by appointment, along with advice on supplements and blood tests.`,
-                    `I built the site through Ascend Marketing, the Dutch agency I build websites for.`
+                    `The project came to me through Ascend Marketing, a Dutch agency that brings web design clients to me. The design and the build are my own.`
                 ],
-                approach: `I built the site in WordPress from a Figma design: ten pages in Dutch covering both treatments, prices, the supplement range, an about page, a blog and a contact page.`,
+                brief: `Dani only had an Instagram account. The practice needed a site that explains cupping and each treatment, brings in more bookings, and gives the supplement range a place to sell.`,
+                approach: [
+                    `I designed the site in Figma, pitched it to Dani and adjusted it until he was happy with it. Then I built it in WordPress as my own theme, made with the block editor.`,
+                    `Around the pages, I set up the product range, the blog and its article layout, the contact form and a Google reviews badge. I also optimised the pages for local searches in Sneek and connected Google Site Kit for analytics.`
+                ],
                 highlights: [
-                    "Online booking through Salonized, one click from every page.",
-                    "A price list for each treatment and length.",
-                    "A product range for supplements, blood tests, bundles and skincare.",
-                    `A blog with categories, and a contact form that asks what the question is about.`
-                ]
+                    `Ten pages in Dutch, from the two treatments and their prices to the story behind the practice.`,
+                    `A product range that groups supplements, blood tests, bundles and skincare.`,
+                    `A blog with categories and an article layout that opens with a list of what each article covers.`,
+                    "Treatment pages set up for local searches, such as cupping in Sneek.",
+                    `A contact form that asks what the question is about, so each message arrives with its topic.`
+                ],
+                result: `The site went live in January 2026 and gave the practice its first home beyond Instagram, with its treatments, prices, products and blog in one place.`
             },
             screens: [
                 {
