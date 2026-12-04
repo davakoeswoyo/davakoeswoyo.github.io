@@ -161,7 +161,7 @@ window.portfolioData = {
             eyebrow: "WordPress - Figma - Bali, Indonesia",
             title: `Laia Cafe<br><em>& Spa</em>`,
             client: "Laia Cafe & Spa",
-            type: "Brand website + Operations",
+            type: "Brand website",
             year: "2025 - present",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme", "Booking Integration"],
             liveUrl: "https://laiabali.com",
@@ -176,7 +176,7 @@ window.portfolioData = {
             ],
             roleSections: [
                 {
-                    body: `<strong>Owner and web developer.</strong> Designed and built the WordPress site, integrated the booking system, and run operations across both locations.`
+                    body: `<strong>Web developer.</strong> Built the site through Ascend Marketing, including the booking integration. I also own and run the cafe day to day.`
                 }
             ],
             screens: [
