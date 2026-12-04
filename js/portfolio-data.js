@@ -1,17 +1,37 @@
-// Every project and game lives in one collection. `medium` decides which
-// section renders it: "web" -> the website deck, "game" -> the games grid.
-// descSections[0] doubles as the deck summary, so write it as a standalone
-// opening paragraph. Adding an entry here is all that is needed - no markup.
+// Every project lives in one collection, shown in this order.
+// medium picks the homepage group: "web", "systems", "xr" or "experiment".
+// oneLiner is the card text; descSections and roleSections fill the project view.
+// Leave year empty to hide it. Adding an entry here is all the homepage needs.
 window.portfolioData = {
     work: {
+        nasaru: {
+            medium: "web",
+            name: "Nasaru Child Foundation",
+            oneLiner: `A nonprofit site for early-childhood education in Tanzania, designed and built on my own.`,
+            context: "Independent · design to launch",
+            type: "Nonprofit website",
+            year: "2026",
+            stack: ["WordPress", "Figma", "Custom design"],
+            liveUrl: "https://nasaruchildfoundation.org",
+            descSections: [
+                {
+                    body: `A WordPress site for Nasaru Child Foundation, a community-led foundation giving Maasai children in Oltukai Village, Monduli, Tanzania early-childhood education, meals and a place to learn.`
+                }
+            ],
+            roleSections: [
+                {
+                    body: `<strong>Designer and web developer.</strong> Designed the site, built it in WordPress and launched it in November 2026. The foundation chose the design direction they liked, and I took it from there to launch.`
+                }
+            ],
+            screens: [],
+            preview: {}
+        },
+
         dani: {
             medium: "web",
+            oneLiner: `A calm, personal site for a life coach, built in WordPress from a Figma design.`,
+            context: "Built through Ascend Marketing",
             name: "Coaching by Dani",
-            num: "001",
-            ghost: "DANI",
-            eyebrow: "WordPress - Figma - Netherlands",
-            title: `Coaching<br><em>by Dani</em>`,
-            client: "Coaching by Dani",
             type: "Life coaching website",
             year: "2025 - 2026",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme"],
@@ -40,12 +60,9 @@ window.portfolioData = {
 
         ascend: {
             medium: "web",
+            oneLiner: `The agency's own site: services, case studies and lead forms, built to grow with them.`,
+            context: "Built through Ascend Marketing",
             name: "Ascend Marketing",
-            num: "002",
-            ghost: "ASCEND",
-            eyebrow: "WordPress - Remote - Netherlands",
-            title: `Ascend<br><em>Marketing</em>`,
-            client: "Ascend Marketing",
             type: "Marketing agency website",
             year: "2025 - present",
             stack: [
@@ -121,12 +138,9 @@ window.portfolioData = {
 
         flex: {
             medium: "web",
+            oneLiner: "A long-stay co-living site in Bali, built around browsing the rooms.",
+            context: "Built through Ascend Marketing",
             name: "Flex Living Bali",
-            num: "003",
-            ghost: "FLEX",
-            eyebrow: "WordPress - Figma - Bali, Indonesia",
-            title: `Flex Living<br><em>Bali</em>`,
-            client: "Flex Living Bali",
             type: "Co-living website",
             year: "2025",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme"],
@@ -155,12 +169,9 @@ window.portfolioData = {
 
         laia: {
             medium: "web",
+            oneLiner: "A brand site for a cafe and spa in Bali, with booking built in.",
+            context: "Built through Ascend Marketing",
             name: "Laia Cafe & Spa",
-            num: "004",
-            ghost: "LAIA",
-            eyebrow: "WordPress - Figma - Bali, Indonesia",
-            title: `Laia Cafe<br><em>& Spa</em>`,
-            client: "Laia Cafe & Spa",
             type: "Brand website",
             year: "2025 - present",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme", "Booking Integration"],
@@ -187,52 +198,65 @@ window.portfolioData = {
             preview: { screenshotUrl: "assets/site-gallery/laia/01-home.webp" }
         },
 
-        vr: {
-            medium: "game",
-            name: "VR Vaccination Games",
-            num: "G01",
-            ghost: "VR",
-            eyebrow: "Unity VR - Gaze-based - XR Lab, Netherlands",
-            title: `VR Vaccination<br><em>Games</em>`,
-            client: "XR Lab - Hanze University",
-            type: "Serious Game - Healthcare VR",
-            year: "2022 - 2023",
-            stack: ["Unity 3D", "VR", "UX Research", "Serious Games", "Scrum", "Playtesting"],
-            heroHtml: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="color:#6478ff;font-size:10px;letter-spacing:3px">VR VACCINATION GAME</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:300px"><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#129419;</div><div style="color:#c8d0ff;font-size:9px">Butterfly</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#128032;</div><div style="color:#c8d0ff;font-size:9px">Fish Tank</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#11088;</div><div style="color:#c8d0ff;font-size:9px">Stars</div></div></div></div>`,
+        loom: {
+            medium: "systems",
+            name: "Loom",
+            oneLiner: `An offline-first notes app that keeps working with no connection and syncs cleanly when one returns.`,
+            context: "Personal project",
+            type: "Notes app",
+            year: "",
+            stack: ["React", "TypeScript", "Vite", "Supabase"],
+            liveUrl: "https://loom.davakoeswoyo.com",
             descSections: [
                 {
-                    body: `A set of <strong>6 Unity VR gaze-based minigames</strong> designed to help distract children during vaccinations. The experiences were built for healthcare settings, with simple interactions, low friction onboarding, and calming feedback loops tailored for young users.`
+                    body: [
+                        `An offline-first notes app with a local read cache and a separate write queue, so it keeps working with no connection and reconciles when the connection returns.`,
+                        "Shipped to web, to desktop through Electron, and to Android as a PWA."
+                    ]
                 }
             ],
             roleSections: [
                 {
-                    body: `<strong>Scrum Master of a 6-person team at XR Lab, Netherlands.</strong> Scheduled and conducted playtests with healthcare professionals, managed sprints, and translated user feedback directly into design and gameplay improvements.`
+                    body: `<strong>Solo developer.</strong> Designed and built the app and its sync model.`
                 }
             ],
-            screens: [
+            screens: [],
+            preview: {}
+        },
+
+        homeserver: {
+            medium: "systems",
+            name: "Home server",
+            oneLiner: `A self-hosted photo library, document archive and local LLM, private to my own network.`,
+            context: "Personal project · built with Claude Code",
+            type: "Self-hosted infrastructure",
+            year: "",
+            stack: ["Ubuntu", "Docker", "Tailscale", "PostgreSQL"],
+            descSections: [
                 {
-                    label: "Game selection screen",
-                    html: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px"><div style="color:#6478ff;font-size:9px;letter-spacing:3px">SELECT A GAME</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%"><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#129419;</div><div style="color:#c8d0ff;font-size:8px">Butterfly</div><div style="color:#4a5080;font-size:7px">Easy</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#128032;</div><div style="color:#c8d0ff;font-size:8px">Fish Tank</div><div style="color:#4a5080;font-size:7px">Medium</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#128640;</div><div style="color:#c8d0ff;font-size:8px">Space</div><div style="color:#4a5080;font-size:7px">Hard</div></div></div></div>`
-                },
-                {
-                    label: "In-game view",
-                    html: `<div style="background:#0d1520;width:100%;height:100%;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#1a2a40,#0d1520)"></div><div style="position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between"><div style="background:rgba(100,120,255,.15);border:1px solid rgba(100,120,255,.2);border-radius:10px;padding:4px 10px;font-size:8px;color:#6478ff;font-family:sans-serif">Score: 12</div><div style="background:rgba(100,120,255,.15);border:1px solid rgba(100,120,255,.2);border-radius:10px;padding:4px 10px;font-size:8px;color:#c8d0ff;font-family:sans-serif">0:42</div></div><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px">&#129419;</div><div style="position:absolute;top:30%;left:25%;font-size:18px;opacity:.6">&#129419;</div><div style="position:absolute;top:60%;left:70%;font-size:14px;opacity:.4">&#129419;</div></div>`
+                    body: [
+                        `A self-hosted server running local LLM inference, an ~11,500-photo library migrated from an 86 GB Google Takeout with zero errors, and a document archive. Everything is private to a Tailscale network with no open ports.`,
+                        "Built and operated with Claude Code (AI-assisted)."
+                    ]
                 }
             ],
-            preview: {
-                label: "unity vr - xr lab",
-                html: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px"><div style="color:#6478ff;font-size:9px;letter-spacing:3px;margin-bottom:4px">VR GAME LOBBY</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%"><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#129419;</div><div style="color:#c8d0ff;font-size:8px">Butterfly</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#128032;</div><div style="color:#c8d0ff;font-size:8px">Fish Tank</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#128640;</div><div style="color:#c8d0ff;font-size:8px">Space</div></div></div><div style="background:rgba(100,120,255,.1);border:1px solid rgba(100,120,255,.2);border-radius:20px;padding:5px 14px;font-size:9px;color:#6478ff;letter-spacing:1px">GAZE CONTROLLED</div></div>`
-            }
+            roleSections: [
+                {
+                    body: [
+                        `<strong>Built and operated with Claude Code.</strong> Designed 16 health and alerting checks, including a dead-man's switch for the alerter itself.`,
+                        `After a power cut, found three services running on empty data because Docker started before the storage mounted. Took two backups first, recovered the data, and added a check and a boot-order fix.`
+                    ]
+                }
+            ],
+            screens: [],
+            preview: {}
         },
 
         ar: {
-            medium: "game",
+            medium: "xr",
+            oneLiner: `A Unity package that lets students build interactive AR storybooks without writing the tooling.`,
+            context: "XR Lab, Hanze UAS · solo graduation project",
             name: "AR Story Builder",
-            num: "G02",
-            ghost: "AR",
-            eyebrow: "Graduation Project - Unity 6 - XR Lab, Netherlands",
-            title: `AR Story<br><em>Builder</em>`,
-            client: "XR Lab - Hanze University of Applied Sciences",
             type: "Unity Package - AR Storytelling Tool",
             year: "2024 - 2025",
             stack: [
@@ -285,6 +309,87 @@ window.portfolioData = {
                 label: "unity 6 package - xr lab",
                 screenshotUrl: "assets/game-gallery/ar-story-builder/04-story-viewer-scene.webp"
             }
+        },
+
+        vr: {
+            medium: "xr",
+            oneLiner: `Six gaze-controlled VR minigames that calm children during vaccinations.`,
+            context: "XR Lab, Hanze UAS · Scrum Master, 6-person team",
+            name: "VR Vaccination Games",
+            type: "Serious Game - Healthcare VR",
+            year: "2022 - 2023",
+            stack: ["Unity 3D", "VR", "UX Research", "Serious Games", "Scrum", "Playtesting"],
+            heroHtml: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="color:#6478ff;font-size:10px;letter-spacing:3px">VR VACCINATION GAME</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:300px"><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#129419;</div><div style="color:#c8d0ff;font-size:9px">Butterfly</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#128032;</div><div style="color:#c8d0ff;font-size:9px">Fish Tank</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#11088;</div><div style="color:#c8d0ff;font-size:9px">Stars</div></div></div></div>`,
+            descSections: [
+                {
+                    body: `A set of <strong>6 Unity VR gaze-based minigames</strong> designed to help distract children during vaccinations. The experiences were built for healthcare settings, with simple interactions, low friction onboarding, and calming feedback loops tailored for young users.`
+                }
+            ],
+            roleSections: [
+                {
+                    body: `<strong>Scrum Master of a 6-person team at XR Lab, Netherlands.</strong> Scheduled and conducted playtests with healthcare professionals, managed sprints, and translated user feedback directly into design and gameplay improvements.`
+                }
+            ],
+            screens: [
+                {
+                    label: "Game selection screen",
+                    html: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px"><div style="color:#6478ff;font-size:9px;letter-spacing:3px">SELECT A GAME</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%"><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#129419;</div><div style="color:#c8d0ff;font-size:8px">Butterfly</div><div style="color:#4a5080;font-size:7px">Easy</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#128032;</div><div style="color:#c8d0ff;font-size:8px">Fish Tank</div><div style="color:#4a5080;font-size:7px">Medium</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#128640;</div><div style="color:#c8d0ff;font-size:8px">Space</div><div style="color:#4a5080;font-size:7px">Hard</div></div></div></div>`
+                },
+                {
+                    label: "In-game view",
+                    html: `<div style="background:#0d1520;width:100%;height:100%;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#1a2a40,#0d1520)"></div><div style="position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between"><div style="background:rgba(100,120,255,.15);border:1px solid rgba(100,120,255,.2);border-radius:10px;padding:4px 10px;font-size:8px;color:#6478ff;font-family:sans-serif">Score: 12</div><div style="background:rgba(100,120,255,.15);border:1px solid rgba(100,120,255,.2);border-radius:10px;padding:4px 10px;font-size:8px;color:#c8d0ff;font-family:sans-serif">0:42</div></div><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px">&#129419;</div><div style="position:absolute;top:30%;left:25%;font-size:18px;opacity:.6">&#129419;</div><div style="position:absolute;top:60%;left:70%;font-size:14px;opacity:.4">&#129419;</div></div>`
+                }
+            ],
+            preview: {
+                label: "unity vr - xr lab",
+                html: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px"><div style="color:#6478ff;font-size:9px;letter-spacing:3px;margin-bottom:4px">VR GAME LOBBY</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%"><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#129419;</div><div style="color:#c8d0ff;font-size:8px">Butterfly</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#128032;</div><div style="color:#c8d0ff;font-size:8px">Fish Tank</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#128640;</div><div style="color:#c8d0ff;font-size:8px">Space</div></div></div><div style="background:rgba(100,120,255,.1);border:1px solid rgba(100,120,255,.2);border-radius:20px;padding:5px 14px;font-size:9px;color:#6478ff;letter-spacing:1px">GAZE CONTROLLED</div></div>`
+            }
+        },
+
+        naturalselection: {
+            medium: "experiment",
+            name: "Natural Selection AI",
+            oneLiner: `A Unity sandbox where organisms inherit sense, size and speed, compete for food and evolve.`,
+            context: "Personal experiment",
+            type: "Unity simulation",
+            year: "",
+            stack: ["Unity", "C#", "NavMesh"],
+            repoUrl: "https://github.com/davakoeswoyo/Natural-Selection-AI",
+            descSections: [
+                {
+                    body: `A Unity simulation where simple organisms search for food, gain energy, reproduce and die. Children inherit slightly mutated traits, so populations shift as different traits become more or less useful.`
+                }
+            ],
+            roleSections: [
+                {
+                    body: `<strong>Solo developer.</strong> Built the simulation and its configurable experiments.`
+                }
+            ],
+            screens: [],
+            preview: {}
+        },
+
+        ramp: {
+            medium: "experiment",
+            name: "Ramp",
+            oneLiner: `A Unity mobile game for Android with score tracking and procedurally generated levels.`,
+            context: "Personal project · in revision",
+            type: "Android game",
+            year: "",
+            stack: ["Unity 6", "C#", "Android"],
+            repoUrl: "https://github.com/davakoeswoyo/Ramp",
+            descSections: [
+                {
+                    body: `A Unity 6 mobile game for Android with score tracking and procedurally generated levels and backgrounds. Currently being revised, with reworked movement.`
+                }
+            ],
+            roleSections: [
+                {
+                    body: `<strong>Solo developer.</strong> Designed and built the game.`
+                }
+            ],
+            screens: [],
+            preview: {}
         }
     }
 };

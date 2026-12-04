@@ -27,10 +27,12 @@
     <meta name="twitter:image" content="https://davakoeswoyo.com/assets/og-cover.jpg">
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..600&display=swap">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/portfolio-data.js" defer></script>
-    <script src="js/vendor/gsap.min.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/hero-light-pillar.js" defer></script>
 
@@ -54,283 +56,200 @@
     </script>
 </head>
 <body>
-    <div id="cur" aria-hidden="true"></div>
-    <div id="cur2" aria-hidden="true"></div>
-    <div class="nav-row">
-        <span class="nav-aside">Portfolio <span data-year>2026</span></span>
-        <span class="nav-aside">Bali, Indonesia</span>
-    </div>
+    <!-- The light sits outside <main> so the sections' backgrounds can veil it. -->
+    <div id="hero-pillar" aria-hidden="true"></div>
+    <a class="skip" href="#work">Skip to work</a>
 
-    <nav>
-        <a href="#hero" class="nav-logo">Dava <span>K.</span></a>
-        <ul class="nav-links">
-            <li><a href="#websites">Web</a></li>
-            <li><a href="#games">Games</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="nav-dot"></div>
-    </nav>
+    <header class="hd" id="hd">
+        <div class="wrap hd-in">
+            <a class="hd-logo" href="#top">Dava Koeswoyo</a>
+            <nav class="hd-nav" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="btn btn-sm" href="assets/cv/Dava-Koeswoyo-CV.pdf">Download CV</a>
+        </div>
+    </header>
 
     <main>
-        <section id="hero">
-            <div id="hero-pillar" aria-hidden="true"></div>
-            <div class="ghost-bg">DAVA</div>
-
-            <div class="hero-content">
-                <div class="hero-eyebrow">Game Designer & Web Developer</div>
-                <h1>
-                    Dava
-                    <span class="line2">Koeswoyo</span>
-                    <span class="line3">-building worlds.</span>
-                </h1>
-                <div class="hero-bottom">
-                    <p class="hero-desc">
-                        <strong>Full-stack developer & game designer.</strong><br>
-                        Building immersive VR/AR experiences and<br>
-                        clean, fast websites. Unity - Unreal - HTML/CSS/JS<br>
-                        WordPress - XR. Based in Bali - worldwide.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="mailto:davakswy@gmail.com" class="btn-p">Start a project <span aria-hidden="true">&rarr;</span></a>
-                        <a href="#websites" class="btn-g">View work</a>
-                    </div>
+        <section class="hero" id="top">
+            <div class="wrap hero-body">
+                <h1 class="hero-name" id="hero-name">Dava Koeswoyo</h1>
+                <p class="hero-line">Web developer and systems builder in Bali, open to remote work and relocation.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-p" href="#work">View work <span aria-hidden="true">&rarr;</span></a>
+                    <a class="btn" href="assets/cv/Dava-Koeswoyo-CV.pdf">Download CV</a>
                 </div>
             </div>
+            <nav class="lanes" aria-label="What I do">
+                <div class="wrap lanes-in">
+                    <a class="lane" href="#web"><b>01</b><span>Web development</span><small>5 live sites, WordPress from Figma</small></a>
+                    <a class="lane" href="#systems"><b>02</b><span>IT support &amp; systems</span><small>Hotel IT and a self-hosted server</small></a>
+                    <a class="lane" href="#xr"><b>03</b><span>QA &amp; user testing</span><small>Evaluations with healthcare staff</small></a>
+                    <a class="lane" href="#xr"><b>04</b><span>XR &amp; <span class="nw">health-tech</span></span><small>Unity VR and AR tools</small></a>
+                </div>
+            </nav>
         </section>
 
-        <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
                 <div class="marquee-item">
-                    <span class="m-word">Game Designer</span><span class="m-sep">*</span>
-                    <span class="m-word">Web Developer</span><span class="m-sep">*</span>
-                    <span class="m-word">Unity & Unreal</span><span class="m-sep">*</span>
-                    <span class="m-word">AR - VR - XR</span><span class="m-sep">*</span>
-                    <span class="m-word">WordPress</span><span class="m-sep">*</span>
-                    <span class="m-word">HTML - CSS - JS</span><span class="m-sep">*</span>
-                    <span class="m-word">Bali, Indonesia</span><span class="m-sep">*</span>
-                    <span class="m-word">Available for work</span><span class="m-sep">*</span>
+                    <span>Web development</span><i></i>
+                    <span>IT support</span><i></i>
+                    <span>QA &amp; user testing</span><i></i>
+                    <span>WordPress</span><i></i>
+                    <span>React &amp; TypeScript</span><i></i>
+                    <span>Linux &amp; Docker</span><i></i>
+                    <span>Unity AR &amp; VR</span><i></i>
+                    <span>Bali, Indonesia</span><i></i>
+                    <span>Open to remote work</span><i></i>
                 </div>
             </div>
         </div>
 
-        <section id="websites">
-            <div class="section-ghost section-ghost-web">WEB</div>
-            <div class="s-label">
-                <span class="s-label-index">- 01 -</span>
-                <span>Web work</span>
+        <section class="proof" aria-label="In numbers">
+            <div class="wrap proof-in">
+                <div><b>5</b><span>live websites, built 2025 to 2026</span></div>
+                <div><b>6</b><span>VR minigames, evaluated with healthcare staff</span></div>
+                <div><b>7&ndash;9<small>/10</small></b><span>tester rating for my AR authoring tool</span></div>
+                <div><b>16</b><span>health checks on a home server built with Claude Code</span></div>
             </div>
-            <div class="reveal">
-                <h2>Sites I've <em>built.</em></h2>
-                <p class="s-sub">WordPress builds, custom HTML/CSS/JS, and plugin dev. Clean, fast, purposeful.</p>
-            </div>
-            <div class="webdeck-shell reveal" data-deck="web">
-                <div class="webdeck-info">
-                    <div class="webdeck-kicker">Active website</div>
-                    <div class="webdeck-copy" data-deck-copy></div>
-                    <div class="webdeck-actions">
-                        <button class="webdeck-button" type="button" data-deck-dir="prev">Previous</button>
-                        <button class="webdeck-button" type="button" data-deck-dir="next">Next</button>
-                    </div>
-                    <a class="webdeck-pitch" href="https://pitch.davakoeswoyo.com" target="_blank" rel="noreferrer">
-                        <span class="webdeck-pitch-key">In progress</span>
-                        <span class="webdeck-pitch-val">Live client pitches</span>
-                        <span class="webdeck-pitch-arrow" aria-hidden="true">&#8599;</span>
-                    </a>
+        </section>
+
+        <section class="sec" id="work">
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2>Work</h2>
+                    <p>Everything I can show, newest first. Open a project for what it was, what I did and how it turned out.</p>
                 </div>
 
-                <div class="webdeck-stage-shell">
-                    <div class="webdeck-topline">
-                        <span>Website deck</span>
-                        <span data-deck-counter>01 / 01</span>
-                    </div>
-                    <div class="webdeck-stage" data-deck-stage aria-live="polite"></div>
+                <div class="grp" id="web">
+                    <h3 class="grp-title">Websites</h3>
+                    <div class="grid" data-group="web"></div>
+                </div>
+
+                <div class="grp" id="systems">
+                    <h3 class="grp-title">Apps &amp; systems</h3>
+                    <div class="grid grid-2" data-group="systems"></div>
+                </div>
+
+                <div class="grp" id="xr">
+                    <h3 class="grp-title">XR &amp; health-tech</h3>
+                    <div class="grid grid-2" data-group="xr"></div>
+                </div>
+
+                <div class="grp" id="experiments">
+                    <h3 class="grp-title">Experiments</h3>
+                    <div class="rows" data-group="experiment"></div>
                 </div>
             </div>
         </section>
 
-        <div class="marquee-wrap" aria-hidden="true">
-            <div class="marquee-track marquee-track-reverse">
-                <div class="marquee-item">
-                    <span class="m-word">WordPress</span><span class="m-sep">*</span>
-                    <span class="m-word">HTML - CSS - JS</span><span class="m-sep">*</span>
-                    <span class="m-word">Figma</span><span class="m-sep">*</span>
-                    <span class="m-word">Plugin Dev</span><span class="m-sep">*</span>
-                    <span class="m-word">Custom Blocks</span><span class="m-sep">*</span>
-                    <span class="m-word">Web Developer</span><span class="m-sep">*</span>
-                    <span class="m-word">Remote-friendly</span><span class="m-sep">*</span>
-                    <span class="m-word">Fast & clean</span><span class="m-sep">*</span>
+        <section class="sec sec-alt" id="experience">
+            <div class="wrap steps">
+                <aside class="steps-aside">
+                    <h2>Experience</h2>
+                    <p>Web work for a Dutch agency, a cafe I run, two XR Lab projects and hotel IT.</p>
+                    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+                </aside>
+                <ol class="step-list" id="steps">
+                    <li class="step">
+                        <span class="step-when">2025 &ndash; present</span>
+                        <h3>Remote Web Developer</h3>
+                        <p class="step-org">Ascend Marketing, Netherlands</p>
+                        <p>Build responsive WordPress sites from Figma, with custom components, integrations and ongoing maintenance. Take client projects from requirements through deployment.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-when">2025 &ndash; present</span>
+                        <h3>Owner &amp; Manager</h3>
+                        <p class="step-org">La&iuml;a Caf&eacute;, Bali</p>
+                        <p>Run the cafe day to day: staff, POS, inventory and suppliers. I also assist with spa operations.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-when">2024 &ndash; 2025</span>
+                        <h3>Unity AR Tool Developer</h3>
+                        <p class="step-org">XR Lab, Netherlands</p>
+                        <p>Built a reusable Unity tool for students to create AR stories, alone from research to delivery. Ran iterative usability tests and turned the feedback into improvements.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-when">2022 &ndash; 2023</span>
+                        <h3>Serious Game VR Developer</h3>
+                        <p class="step-org">XR Lab, Netherlands</p>
+                        <p>Scrum Master and main client contact in a six-person team building six gaze-controlled VR minigames for children, evaluated with healthcare professionals.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-when">2019</span>
+                        <h3>IT Assistant</h3>
+                        <p class="step-org">Banyan Tree Bintan, Indonesia</p>
+                        <p>Supported hotel systems including Opera, SunSystems, POS and CheckSCM.</p>
+                    </li>
+                    <li class="step step-edu">
+                        <span class="step-when">Education</span>
+                        <h3>BSc Creative Media and Game Technologies</h3>
+                        <p class="step-org">Hanze University of Applied Sciences, Groningen &middot; 2020 &ndash; 2025</p>
+                        <p>Minor in Digital Marketing. Before that, the International Baccalaureate at the German European School Singapore, 2017 to 2020.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="sec" id="about">
+            <div class="wrap about">
+                <div class="about-photo" role="img" aria-label="Photo of Dava Koeswoyo">
+                    <span>Your photo here</span>
                 </div>
-            </div>
-        </div>
-
-        <section id="games">
-            <div class="section-ghost section-ghost-games">GAMES</div>
-            <div class="s-label">
-                <span class="s-label-index">- 02 -</span>
-                <span>Game work</span>
-            </div>
-            <div class="reveal">
-                <h2><em>Games</em> I've made.</h2>
-                <p class="s-sub">VR, AR, and XR experiences - designed with purpose, tested with real users.</p>
-            </div>
-
-            <div class="webdeck-shell webdeck-shell-flip reveal" data-deck="game" data-deck-stack="rtl">
-                <div class="webdeck-stage-shell">
-                    <div class="webdeck-topline">
-                        <span>Game deck</span>
-                        <span data-deck-counter>01 / 01</span>
-                    </div>
-                    <div class="webdeck-stage" data-deck-stage aria-live="polite"></div>
-                </div>
-
-                <div class="webdeck-info">
-                    <div class="webdeck-kicker">Active project</div>
-                    <div class="webdeck-copy" data-deck-copy></div>
-                    <div class="webdeck-actions">
-                        <button class="webdeck-button" type="button" data-deck-dir="prev">Previous</button>
-                        <button class="webdeck-button" type="button" data-deck-dir="next">Next</button>
-                    </div>
+                <div class="about-text">
+                    <h2>About</h2>
+                    <p>I'm Dava Koeswoyo, a web developer from Indonesia, based in Bali. I build WordPress sites from Figma for Ascend Marketing, an agency in the Netherlands, and I own and run La&iuml;a Caf&eacute;, where I look after the POS, inventory and suppliers.</p>
+                    <p>I studied Creative Media and Game Technologies at Hanze University of Applied Sciences in Groningen, after three years at the German European School Singapore. At XR Lab I built VR and AR tools and tested them with the people who would use them, which is still how I like to work.</p>
+                    <p>At home I run a self-hosted server, built with Claude Code, that keeps my photos and documents private to my own network.</p>
+                    <dl class="facts">
+                        <div><dt>Based in</dt><dd>Bali, Indonesia</dd></div>
+                        <div><dt>Open to</dt><dd>Remote work and relocation</dd></div>
+                        <div><dt>Languages</dt><dd>English and Indonesian, fluent. German and French, basic.</dd></div>
+                    </dl>
                 </div>
             </div>
         </section>
 
-        <div class="marquee-wrap" aria-hidden="true">
-            <div class="marquee-track">
-                <div class="marquee-item">
-                    <span class="m-word">WordPress</span><span class="m-sep">*</span>
-                    <span class="m-word">HTML - CSS - JS</span><span class="m-sep">*</span>
-                    <span class="m-word">Figma</span><span class="m-sep">*</span>
-                    <span class="m-word">Plugin Dev</span><span class="m-sep">*</span>
-                    <span class="m-word">Custom Blocks</span><span class="m-sep">*</span>
-                    <span class="m-word">Web Developer</span><span class="m-sep">*</span>
-                    <span class="m-word">Remote-friendly</span><span class="m-sep">*</span>
-                    <span class="m-word">Fast & clean</span><span class="m-sep">*</span>
+        <section class="sec contact" id="contact">
+            <div class="wrap">
+                <h2 class="contact-title">Get in touch</h2>
+                <div class="contact-grid">
+                    <a class="ci" href="mailto:davakswy@gmail.com"><small>Email</small><span>davakswy@gmail.com</span></a>
+                    <a class="ci" href="tel:+6281139777799"><small>Phone</small><span>+62 811 3977 799</span></a>
+                    <a class="ci" href="assets/cv/Dava-Koeswoyo-CV.pdf"><small>CV</small><span>Download as PDF</span></a>
+                    <a class="ci" href="https://github.com/davakoeswoyo" target="_blank" rel="noreferrer"><small>GitHub</small><span>github.com/davakoeswoyo</span></a>
+                    <a class="ci" href="https://pitch.davakoeswoyo.com" target="_blank" rel="noreferrer"><small>Client pitches</small><span>pitch.davakoeswoyo.com</span></a>
                 </div>
             </div>
-        </div>
-
-        <section id="contact">
-            <div class="section-ghost section-ghost-contact">CONTACT</div>
-            <div class="contact-top">
-                <div class="s-label">
-                    <span class="s-label-index">- 03 -</span>
-                    <span>Get in touch</span>
-                </div>
-                <div class="contact-headline reveal">
-                    Let's build
-                    <span class="pushed"><em>something</em> great.</span>
-                </div>
-            </div>
-
-            <div class="contact-grid reveal">
-                <a href="mailto:davakswy@gmail.com" class="ci">
-                    <div class="ci-left">
-                        <div class="ci-key">Email</div>
-                        <div class="ci-val">davakswy@gmail.com</div>
-                    </div>
-                    <div class="ci-arrow">&#8599;</div>
-                </a>
-                <a href="https://davakoeswoyo.github.io" target="_blank" rel="noreferrer" class="ci">
-                    <div class="ci-left">
-                        <div class="ci-key">Portfolio / GitHub</div>
-                        <div class="ci-val">davakoeswoyo.github.io</div>
-                    </div>
-                    <div class="ci-arrow">&#8599;</div>
-                </a>
-                <a href="tel:+6281139777799" class="ci">
-                    <div class="ci-left">
-                        <div class="ci-key">Phone - Indonesia</div>
-                        <div class="ci-val">+62 811 3977 799</div>
-                    </div>
-                    <div class="ci-arrow">&#8599;</div>
-                </a>
-                <a href="tel:+31648471894" class="ci">
-                    <div class="ci-left">
-                        <div class="ci-key">Phone - Netherlands</div>
-                        <div class="ci-val">+31 64 84 71 89 4</div>
-                    </div>
-                    <div class="ci-arrow">&#8599;</div>
-                </a>
-            </div>
-
-            <footer>
-                <a href="#hero" class="footer-logo">Dava <span>K.</span></a>
-                <span>&copy; <span data-year>2026</span> Dava Koeswoyo</span>
-                <span>Bali, Indonesia</span>
-            </footer>
         </section>
     </main>
 
-    <div id="site-preview" aria-hidden="true">
-        <div class="preview-shell">
-            <div class="preview-bar">
-                <div class="preview-dot"></div>
-                <div class="preview-dot"></div>
-                <div class="preview-dot"></div>
-                <div class="preview-url" id="preview-url"></div>
-            </div>
-            <div class="preview-screen" id="preview-screen"></div>
-            <div class="preview-caption">
-                <span id="preview-name"></span>
-                <span>hover preview *</span>
-            </div>
+    <footer class="ft">
+        <div class="wrap ft-in">
+            <span>&copy; <span data-year>2026</span> Dava Koeswoyo</span>
+            <span>Bali, Indonesia</span>
+            <a href="#top">Back to top</a>
+        </div>
+    </footer>
+
+    <div class="po" id="po" role="dialog" aria-modal="true" aria-labelledby="po-name" hidden>
+        <div class="po-bar">
+            <button class="po-close" id="po-close" type="button">&larr; Back</button>
+            <span class="po-ctx" id="po-ctx"></span>
+        </div>
+        <div class="po-scroll" id="po-scroll">
+            <div class="wrap po-in" id="po-in"></div>
         </div>
     </div>
 
-    <div id="proj-overlay" aria-hidden="true">
-        <div class="po-ghost" id="po-ghost"></div>
-        <div class="po-header">
-            <button class="po-back" id="close-overlay-btn" type="button">Back to portfolio</button>
-            <div class="po-logo">Dava <span>K.</span></div>
-            <div class="po-num" id="po-num">001</div>
-        </div>
-        <div class="po-hero">
-            <div class="po-hero-mock" id="po-hero-mock"></div>
-            <div class="po-hero-overlay"></div>
-            <div class="po-hero-title">
-                <div class="po-hero-eyebrow" id="po-eyebrow"></div>
-                <div class="po-title" id="po-title"></div>
-            </div>
-        </div>
-        <div class="po-body">
-            <div class="po-main">
-                <div class="po-section-label">Overview</div>
-                <div class="po-desc" id="po-desc"></div>
-                <div class="po-section-label">Screens</div>
-                <div class="po-screens" id="po-screens"></div>
-                <div class="po-section-label">My role</div>
-                <div class="po-desc" id="po-role"></div>
-            </div>
-            <aside class="po-sidebar">
-                <div id="po-preview"></div>
-                <div class="po-divider" id="po-preview-divider"></div>
-                <div class="po-meta-block">
-                    <div class="po-meta-key">Client</div>
-                    <div class="po-meta-val" id="po-client"></div>
-                </div>
-                <div class="po-meta-block">
-                    <div class="po-meta-key">Year</div>
-                    <div class="po-meta-val" id="po-year"></div>
-                </div>
-                <div class="po-meta-block">
-                    <div class="po-meta-key">Type</div>
-                    <div class="po-meta-val" id="po-type"></div>
-                </div>
-                <div class="po-divider"></div>
-                <div class="po-meta-block">
-                    <div class="po-meta-key">Tech stack</div>
-                    <div class="po-stack-pills" id="po-stack"></div>
-                </div>
-            </aside>
-        </div>
-    </div>
-
-    <div id="image-focus-overlay" aria-hidden="true">
-        <div class="image-focus-shell">
-            <button class="image-focus-close" id="image-focus-close" type="button">Close image</button>
-            <img id="image-focus-image" alt="">
-            <div class="image-focus-caption" id="image-focus-caption"></div>
-        </div>
+    <div class="zoom" id="zoom" hidden>
+        <button class="zoom-close" id="zoom-close" type="button">Close</button>
+        <img id="zoom-img" alt="">
+        <p id="zoom-cap"></p>
     </div>
 </body>
 </html>
