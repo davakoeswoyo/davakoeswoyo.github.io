@@ -347,12 +347,47 @@ window.portfolioData = {
             ],
             screens: [
                 {
-                    label: "Sign-in screen",
-                    image: "assets/site-gallery/loom/01-home.webp",
-                    thumb: "assets/site-gallery/loom/01-home-thumb.webp"
+                    label: "Notes",
+                    image: "assets/site-gallery/loom/01-notes.webp",
+                    thumb: "assets/site-gallery/loom/01-notes-thumb.webp"
+                },
+                {
+                    label: "Note editor",
+                    image: "assets/site-gallery/loom/02-note.webp",
+                    thumb: "assets/site-gallery/loom/02-note-thumb.webp"
+                },
+                {
+                    label: "Search",
+                    image: "assets/site-gallery/loom/03-search.webp",
+                    thumb: "assets/site-gallery/loom/03-search-thumb.webp"
+                },
+                {
+                    label: "Desk",
+                    image: "assets/site-gallery/loom/04-desk.webp",
+                    thumb: "assets/site-gallery/loom/04-desk-thumb.webp"
+                },
+                {
+                    label: "Mind-map",
+                    image: "assets/site-gallery/loom/05-mind-map.webp",
+                    thumb: "assets/site-gallery/loom/05-mind-map-thumb.webp"
+                },
+                {
+                    label: "Suggestions",
+                    image: "assets/site-gallery/loom/06-suggestions.webp",
+                    thumb: "assets/site-gallery/loom/06-suggestions-thumb.webp"
+                },
+                {
+                    label: "Tags",
+                    image: "assets/site-gallery/loom/07-tags.webp",
+                    thumb: "assets/site-gallery/loom/07-tags-thumb.webp"
+                },
+                {
+                    label: "Folder",
+                    image: "assets/site-gallery/loom/08-folder.webp",
+                    thumb: "assets/site-gallery/loom/08-folder-thumb.webp"
                 }
             ],
-            preview: { screenshotUrl: "assets/site-gallery/loom/01-home-card.webp" }
+            preview: { screenshotUrl: "assets/site-gallery/loom/01-notes-card.webp" }
         },
 
         homeserver: {
