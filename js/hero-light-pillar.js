@@ -220,10 +220,25 @@
             const int MAX_ITER = ${profile.settings.iterations};
             const int WAVE_ITER = ${profile.settings.waveIterations};
 
-            // GLSL ES 1.00 has no tanh. Clamped so exp() cannot overflow to inf.
+            // GLSL ES 1.00 has no tanh. Phones run this tier at mediump, often
+            // real half precision (max ~65504), so the input is clamped to +-4:
+            // exp(8) ~ 2981 stays in range, and tanh(4) is already 0.9993.
             vec3 tanhApprox(vec3 x) {
-                vec3 e = exp(2.0 * clamp(x, -10.0, 10.0));
+                vec3 e = exp(2.0 * clamp(x, -4.0, 4.0));
                 return (e - 1.0) / (e + 1.0);
+            }
+
+            // Film grain. Raw pixel coordinates can push the hash past the
+            // mediump range on tall screens, so wrap them and use highp when
+            // the GPU offers it; without highp the grain is simply skipped.
+            float grain() {
+            #ifdef GL_FRAGMENT_PRECISION_HIGH
+                highp vec2 cell = mod(gl_FragCoord.xy, 512.0);
+                highp float h = sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453;
+                return fract(h);
+            #else
+                return 0.0;
+            #endif
             }
 
             void main() {
@@ -287,7 +302,7 @@
 
                 float widthNorm = uPillarWidth / 3.0;
                 col = tanhApprox(col * uGlowAmount / widthNorm);
-                col -= fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) / 15.0 * uNoiseIntensity;
+                col -= grain() / 15.0 * uNoiseIntensity;
                 gl_FragColor = vec4(col * uIntensity, 1.0);
             }
         `;
