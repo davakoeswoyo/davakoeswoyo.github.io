@@ -197,7 +197,7 @@ const fact = (v) => {
 // The facts card that sits over the bottom of the screenshot.
 function specOf(e) {
     const tools = e.stack?.length ? `<span class="chips">${e.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</span>` : "";
-    const items = [["Role", fact(e.role)], ["Client", fact(e.client)], ["Timeline", fact(e.timeline || e.year)], ["Tools", tools]].filter(([, v]) => v);
+    const items = [["Role", fact(e.role)], [esc(e.clientLabel || "Client"), fact(e.client)], ["Timeline", fact(e.timeline || e.year)], ["Tools", tools]].filter(([, v]) => v);
     return `<dl class="po-spec">${items.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 }
 

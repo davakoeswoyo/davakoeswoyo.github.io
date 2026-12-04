@@ -1,6 +1,9 @@
 // Every project lives in one collection, shown in this order.
 // medium picks the homepage group: "web", "systems", "xr" or "experiment".
-// oneLiner is the card text; descSections and roleSections fill the project view.
+// oneLiner is the card text. A project with caseStudy gets the full case-study page:
+//   role, client and timeline are a string or [main line, smaller note]; clientLabel defaults to "Client"
+//   (use "Built for" on Ascend builds); caseStudy holds background, brief, approach, highlights[], result.
+// Projects without caseStudy use descSections and roleSections instead.
 // Leave year empty to hide it. Adding an entry here is all the homepage needs.
 // liveEmbed: the live site allows being shown inside this page (Squarespace and logged-in apps don't).
 window.portfolioData = {
@@ -9,7 +12,6 @@ window.portfolioData = {
             medium: "web",
             name: "Nasaru Child Foundation",
             oneLiner: `A site for a children's education foundation in Tanzania to win supporters and take donations, designed and built on my own.`,
-            // role, client and timeline: a string, or [main line, smaller note]
             role: ["Designer & web developer", "Freelance, design to launch"],
             client: ["Nasaru Child Foundation", "Oltukai Village, Tanzania"],
             context: "Freelance · design to launch",
@@ -59,28 +61,30 @@ window.portfolioData = {
 
         dani: {
             medium: "web",
-            oneLiner: `A calm, personal site for a life coach, built in WordPress from a Figma design.`,
-            context: "Built through Ascend Marketing",
             name: "Coaching by Dani",
-            type: "Life coaching website",
+            oneLiner: `A site for a cupping and massage practice in the Netherlands, with online booking, clear prices and a blog, built in WordPress.`,
+            role: ["Web developer", "Built through Ascend Marketing"],
+            client: ["Coachingbydani", "Sneek, Netherlands"],
+            clientLabel: "Built for",
+            context: "Built through Ascend Marketing",
+            type: "Health practice website",
             year: "2025 - 2026",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme"],
             liveUrl: "https://coachingbydani.nl",
             liveEmbed: true,
-            descSections: [
-                {
-                    body: [
-                        `<strong>For Coaching by Dani</strong>, the goal was to create a warm and personal website that feels calm, trustworthy, and easy to navigate. The site was designed to clearly introduce Dani, explain her services, and make it simple for visitors to understand the value of her coaching and book a session.`,
-                        `Coaching by Dani focuses on personal growth, finding direction, and creating more clarity in everyday life. Because of that, the website needed to do more than just present information. It had to reflect the same soft, approachable, and human tone that defines the practice itself.`,
-                        `With a calm visual style, clear structure, and an easy-to-follow layout, the website now gives the brand a professional digital presence. Visitors can quickly get a complete picture of the services, the approach, and the personality behind the business.`
-                    ]
-                }
-            ],
-            roleSections: [
-                {
-                    body: `<strong>Web developer.</strong> Translated the design into a custom WordPress build, shaping layout, visual hierarchy, and front-end polish for a coaching-focused brand.`
-                }
-            ],
+            caseStudy: {
+                background: [
+                    `Coachingbydani is Dani Al-Nashi's practice in Sneek, in the north of the Netherlands. It offers Body Release Cupping and relaxation massage by appointment, along with advice on supplements and blood tests.`,
+                    `I built the site through Ascend Marketing, the Dutch agency I build websites for.`
+                ],
+                approach: `I built the site in WordPress from a Figma design: ten pages in Dutch covering both treatments, prices, the supplement range, an about page, a blog and a contact page.`,
+                highlights: [
+                    "Online booking through Salonized, one click from every page.",
+                    "A price list for each treatment and length.",
+                    "A product range for supplements, blood tests, bundles and skincare.",
+                    `A blog with categories, and a contact form that asks what the question is about.`
+                ]
+            },
             screens: [
                 {
                     label: "Home",
@@ -138,75 +142,28 @@ window.portfolioData = {
 
         ascend: {
             medium: "web",
-            oneLiner: `The agency's own site: services, case studies and lead forms, built to grow with them.`,
-            context: "Built through Ascend Marketing",
             name: "Ascend Marketing",
+            oneLiner: `The agency's own site, presenting its content, advertising and web design services, built in WordPress.`,
+            role: "Web designer & WordPress developer",
+            client: ["Ascend Marketing", "Netherlands"],
+            clientLabel: "Built for",
+            context: "Built through Ascend Marketing",
             type: "Marketing agency website",
             year: "2025 - present",
-            stack: [
-                "WordPress",
-                "UI/UX Design",
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "Responsive Design",
-                "Performance Optimization"
-            ],
+            stack: ["WordPress", "HTML", "CSS", "JavaScript"],
             liveUrl: "https://ascendmarketing.nl",
             liveEmbed: true,
-            heroImagePosition: "center 19%",
-            descSections: [
-                {
-                    body: [
-                        `Ascend Marketing required a professional online presence that would clearly communicate their services, showcase previous work, and convert visitors into qualified leads.`,
-                        `The goal was to create a modern, scalable website that establishes trust, highlights expertise, and supports ongoing business growth through a clear and intuitive user experience.`
-                    ]
-                },
-                {
-                    title: "Approach",
-                    body: [
-                        `The website was designed around a conversion-focused user journey, ensuring visitors could quickly understand Ascend Marketing's services, explore case studies, and take action. A clean visual language, large typography, generous spacing, and a high-contrast aesthetic were used to create a professional agency presence while maintaining clarity and readability across all devices.`,
-                        `Special attention was given to information hierarchy and navigation, allowing users to move seamlessly between service offerings, case studies, blog content, and contact opportunities. The structure was built to support future growth, making it easy to add new content, services, and marketing materials without requiring significant redevelopment.`
-                    ]
-                },
-                {
-                    title: "Challenges",
-                    body: `One of the primary challenges was balancing visual impact with content-heavy sections. The website needed to communicate multiple service offerings, establish credibility through client work, and encourage inquiries without overwhelming visitors. This was addressed through modular content sections, consistent call-to-action placement, clear navigation patterns, and a responsive layout that adapts smoothly across desktop and mobile devices.`
-                },
-                {
-                    title: "Solution",
-                    body: [
-                        `A custom WordPress website was designed and developed to provide a professional, scalable platform for Ascend Marketing. The site combines strong visual presentation with practical business functionality, creating a user experience focused on trust, clarity, and lead generation.`,
-                        `Interactive elements and subtle animations were implemented to enhance engagement while maintaining a clean and professional appearance.`
-                    ]
-                },
-                {
-                    title: "Outcome",
-                    body: `The final result provides Ascend Marketing with a modern digital platform that effectively communicates their services, showcases their expertise, and supports client acquisition efforts. Built with scalability in mind, the website enables future expansion through additional content, case studies, and service offerings while maintaining a consistent and professional user experience.`
-                }
-            ],
-            roleSections: [
-                {
-                    title: "Responsibilities",
-                    body: `<strong>Web designer and WordPress developer.</strong> Web design, UI/UX design, front-end development, WordPress development, content integration, performance optimization, and responsive implementation.`
-                },
-                {
-                    title: "Key Features",
-                    list: [
-                        "Custom responsive website design",
-                        "Service-focused landing pages",
-                        "Animated statistics and counters",
-                        "Partner and client showcase sections",
-                        "Case study presentation system",
-                        "Blog and content management functionality",
-                        "Mobile navigation overlay",
-                        "Contact and lead generation forms",
-                        "Scroll-triggered interactions and animations",
-                        "Search engine friendly site structure",
-                        "Easily maintainable content architecture"
-                    ]
-                }
-            ],
+            caseStudy: {
+                background: `Ascend Marketing is a Dutch marketing agency: social media content, Meta advertising and web design. It is also the agency I build client websites for, so this was its own site.`,
+                brief: `Ascend needed a professional site that explains its services clearly and turns visitors into enquiries.`,
+                approach: `I built a custom WordPress site with a dark, high-contrast look, large type and generous spacing, and a page for each service. The structure makes it easy to add services and content later without a rebuild.`,
+                highlights: [
+                    `A page for each service: social media and content, Meta advertising, and web design.`,
+                    "Animated counters and a Google reviews feed for social proof.",
+                    "A full-screen navigation menu on phones.",
+                    "A contact form for new enquiries."
+                ]
+            },
             screens: [
                 {
                     label: "Home",
@@ -249,23 +206,26 @@ window.portfolioData = {
 
         flex: {
             medium: "web",
-            oneLiner: `A Squarespace site for a restaurant and long-stay rooms in Canggu, with bookings and food orders on WhatsApp.`,
-            context: "Built through Ascend Marketing",
             name: "Flex Kitchen & Living",
+            oneLiner: `A Squarespace site for a restaurant and long-stay rooms in Canggu, with bookings and food orders on WhatsApp.`,
+            role: ["Web developer", "Built through Ascend Marketing"],
+            client: ["Flex Kitchen & Living", "Canggu, Bali"],
+            clientLabel: "Built for",
+            context: "Built through Ascend Marketing",
             type: "Hospitality website",
             year: "2025",
             stack: ["Squarespace"],
             liveUrl: "https://www.flexlivingbali.com/home",
-            descSections: [
-                {
-                    body: `Flex Kitchen & Living is a restaurant and long-stay rooms under one roof in Canggu, Bali. Flex Living rents four fully equipped rooms for short and long stays, Flex Kitchen is the restaurant on site, and the brand also runs two private pole studios.`
-                }
-            ],
-            roleSections: [
-                {
-                    body: `<strong>Web developer.</strong> Built the site in Squarespace: a home page for the whole brand, a Kitchen page with the full menu, and a Living page that presents each room with its size, guests and price. Bookings and food orders go straight to the right WhatsApp number. It replaced an earlier WordPress site I also built.`
-                }
-            ],
+            caseStudy: {
+                background: `Flex Kitchen & Living is a restaurant and long-stay rooms under one roof in Canggu, Bali. Flex Living rents four fully equipped rooms for short and long stays, Flex Kitchen is the restaurant on site, and the brand also runs two private pole studios.`,
+                approach: `I built the site in Squarespace, replacing an earlier WordPress site I had also built for Flex.`,
+                highlights: [
+                    "A home page that introduces the whole brand.",
+                    "A Kitchen page with the full menu.",
+                    `A Living page that presents each room with its size, guests and price.`,
+                    `Bookings and food orders that go straight to the right WhatsApp number.`
+                ]
+            },
             screens: [
                 {
                     label: "Home",
@@ -288,24 +248,27 @@ window.portfolioData = {
 
         laia: {
             medium: "web",
-            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed and built on my own.`,
-            context: "Independent · design to launch",
             name: "Laïa",
+            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed and built on my own.`,
+            role: ["Designer & web developer", "Independent, design to launch"],
+            client: ["Laïa", "Uluwatu, Bali"],
+            clientLabel: "Built for",
+            context: "Independent · design to launch",
             type: "Brand website",
             year: "2026",
+            timeline: ["About 6 weeks", "Late June to early August 2026"],
             stack: ["HTML", "CSS", "JavaScript", "Vercel", "Custom design"],
             liveUrl: "https://laiabali.com",
             liveEmbed: true,
-            descSections: [
-                {
-                    body: `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`
-                }
-            ],
-            roleSections: [
-                {
-                    body: `<strong>Designer and web developer.</strong> Designed the site and built it by hand in HTML, CSS and JavaScript, hosted on Vercel. Each location has its own page with opening hours, menus and prices, directions and one-tap booking on WhatsApp, and the whole site is available in English and Indonesian.`
-                }
-            ],
+            caseStudy: {
+                background: `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`,
+                approach: `I designed the site and built it by hand in HTML, CSS and JavaScript, hosted on Vercel.`,
+                highlights: [
+                    `A page for each location with opening hours, menus and prices, and directions.`,
+                    "One-tap booking on WhatsApp.",
+                    "The whole site in English and Indonesian."
+                ]
+            },
             screens: [
                 {
                     label: "Home",
