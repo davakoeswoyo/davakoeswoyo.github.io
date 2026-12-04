@@ -133,72 +133,150 @@ function sections(list = []) {
     }).join("");
 }
 
-function heroOf(key, e) {
+/* The project's screenshot in a browser window. Sites that allow it switch to the real site, on desktop only. */
+const LIVE_W = 1280;
+const fitObs = new ResizeObserver((list) => list.forEach(({ target }) => target.style.setProperty("--s", target.clientWidth / LIVE_W)));
+
+function stageOf(key, e, after = "") {
     const img = e.heroImage || firstImage(e);
+    if (!img) {
+        if (VISUALS[key]) return `<div class="po-hero">${VISUALS[key]}</div>${after}`;
+        if (e.heroHtml || e.preview?.html) return `<div class="po-hero"><div>${e.heroHtml || e.preview.html}</div></div>${after}`;
+        return after;
+    }
     const pos = e.heroImagePosition ? ` style="object-position:${esc(e.heroImagePosition)}"` : "";
-    if (img) return `<button class="po-hero" type="button" data-zoom="${esc(img)}" data-cap="${esc(e.name)}"><img src="${esc(img)}" alt="${esc(e.name)}"${pos}></button>`;
-    if (VISUALS[key]) return `<div class="po-hero">${VISUALS[key]}</div>`;
-    if (e.heroHtml || e.preview?.html) return `<div class="po-hero"><div>${e.heroHtml || e.preview.html}</div></div>`;
-    return "";
+    const zoomAttrs = `data-zoom="${esc(img)}" data-cap="${esc(e.name)}"`;
+    // One button: "Try it live" where the site can be shown here, otherwise open it (or enlarge the picture).
+    const live = e.liveEmbed && e.liveUrl
+        ? `<button class="po-fbtn po-live-btn" type="button" data-live="${esc(e.liveUrl)}"><b aria-hidden="true"></b><span>Try it live</span></button>` : "";
+    const other = e.liveUrl
+        ? `<a class="po-fbtn${live ? " po-alt" : ""}" href="${esc(e.liveUrl)}" target="_blank" rel="noreferrer">Open site &#8599;</a>`
+        : `<button class="po-fbtn" type="button" ${zoomAttrs}>Enlarge</button>`;
+    return `
+        <div class="po-stage">
+            <div class="po-frame">
+                <div class="po-fbar">
+                    <span class="po-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="po-url">${esc(e.liveUrl ? domainOf(e.liveUrl) : e.name)}</span>
+                    <span class="po-fbtns">${live}${other}</span>
+                </div>
+                <div class="po-view"><button class="po-shotbtn" type="button" ${zoomAttrs}><img src="${esc(img)}" alt="${esc(e.name)}"${pos}></button></div>
+            </div>
+            ${after}
+        </div>`;
+}
+
+function toggleLive(btn) {
+    const frame = btn.closest(".po-frame");
+    const view = frame.querySelector(".po-view");
+    const on = !frame.classList.contains("is-live");
+    if (on && !view.querySelector(".po-live")) {
+        const box = document.createElement("div");
+        box.className = "po-live";
+        box.innerHTML = `<p class="po-live-wait">Loading the live site&hellip;</p>`;
+        const frameEl = document.createElement("iframe");
+        frameEl.title = `Live view of ${domainOf(btn.dataset.live)}`;
+        // Scripts and forms work, but the site can't take over this page.
+        frameEl.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
+        frameEl.addEventListener("load", () => box.classList.add("is-ready"), { once: true });
+        frameEl.src = btn.dataset.live;
+        box.prepend(frameEl);
+        view.appendChild(box);
+        fitObs.observe(view);
+    }
+    frame.classList.toggle("is-live", on);
+    frame.parentElement.classList.toggle("is-live", on);
+    btn.querySelector("span").textContent = on ? "Back to screenshot" : "Try it live";
+}
+
+const fact = (v) => {
+    const [main, note] = [].concat(v || []);
+    return main ? `${esc(main)}${note ? `<small>${esc(note)}</small>` : ""}` : "";
+};
+
+// The facts card that sits over the bottom of the screenshot.
+function specOf(e) {
+    const tools = e.stack?.length ? `<span class="chips">${e.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</span>` : "";
+    const items = [["Role", fact(e.role)], ["Client", fact(e.client)], ["Timeline", fact(e.timeline || e.year)], ["Tools", tools]].filter(([, v]) => v);
+    return `<dl class="po-spec">${items.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+}
+
+function headOf(e) {
+    const eyebrow = [e.type, e.year].filter(Boolean).map(esc).join(" &middot; ");
+    const acts = [];
+    if (e.liveUrl) acts.push(`<a class="btn po-cta" href="${esc(e.liveUrl)}" target="_blank" rel="noreferrer">Visit the live site &#8599;</a>`);
+    if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">Source on GitHub &#8599;</a>`);
+    if ((e.screens || []).some((s) => s.image)) acts.push(`<button class="btn" type="button" data-jump="po-screens">See the screens &#8595;</button>`);
+    return `
+        <header class="po-head" data-toc="Overview">
+            ${eyebrow ? `<p class="po-eyebrow">${eyebrow}</p>` : ""}
+            <h2 id="po-name">${esc(e.name)}</h2>
+            <p class="po-lede">${esc(e.oneLiner)}</p>
+            ${acts.length ? `<div class="po-acts">${acts.join("")}</div>` : ""}
+        </header>`;
 }
 
 function screensOf(e) {
     const shots = (e.screens || []).filter((s) => s.image);
     if (!shots.length) return "";
-    return `<section><h3 class="po-screens-title">Screens</h3><div class="po-screens">${shots.map((s) => `
+    return `<section id="po-screens" data-toc="Screens"><h3 class="po-screens-title">Screens</h3><div class="po-screens">${shots.map((s) => `
         <button class="po-shot" type="button" data-zoom="${esc(s.image)}" data-cap="${esc(s.label)}">
             <span><img src="${esc(s.thumb || s.image)}" alt="${esc(s.label)}" loading="lazy"></span>
             <small>${esc(s.label)}</small>
         </button>`).join("")}</div></section>`;
 }
 
-/* The full case study: an at-a-glance strip for skimmers, then five numbered sections. */
+// "Read next": the three projects after this one in homepage order, wrapping round at the end.
+function moreOf(key) {
+    const keys = entries.map(([k]) => k);
+    const at = keys.indexOf(key);
+    const next = [1, 2, 3].map((n) => keys[(at + n) % keys.length]).filter((k) => k !== key);
+    return `
+        <section class="po-more" data-toc="More projects">
+            <h3 class="po-more-title">More projects</h3>
+            <div class="po-more-grid">${next.map((k) => {
+                const e = work[k];
+                const hasMedia = (k === "ar" && e.heroImage) || cardImage(e) || VISUALS[k] || e.heroHtml || e.preview?.html;
+                const shot = hasMedia ? media(k, e) : `<span class="po-more-ph">${esc(e.type)}</span>`;
+                return `
+                <button class="po-more-card" type="button" data-open="${esc(k)}">
+                    <span class="po-more-shot">${shot}</span>
+                    <span class="po-more-meta">${[e.type, e.year].filter(Boolean).map(esc).join(" &middot; ")}</span>
+                    <span class="po-more-name">${esc(e.name)}</span>
+                    <span class="po-more-line">${esc(e.oneLiner)}</span>
+                    <span class="po-more-go">View project &#8594;</span>
+                </button>`;
+            }).join("")}</div>
+        </section>`;
+}
+
+/* The full case study: the facts card for skimmers, then five numbered sections. */
 const CASE_PARTS = [["background", "Background"], ["brief", "The brief"], ["approach", "What I did"], ["highlights", "Highlights"], ["result", "Result"]];
 
-function caseStudyOf(key, e, linksHtml) {
+function caseStudyOf(key, e) {
     const cs = e.caseStudy;
-    const glance = [
-        ["Role", esc(e.role)],
-        ["Client", esc(e.client)],
-        ["Timeline", esc(e.timeline || e.year)],
-        ["Context", esc(e.context)],
-        ["Tools", `<span class="chips">${(e.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</span>`],
-        ["Links", linksHtml]
-    ].filter(([, v]) => v);
     const parts = CASE_PARTS.filter(([k]) => cs[k]?.length).map(([k, title], i) => {
         const body = Array.isArray(cs[k]) && k === "highlights"
             ? `<ul>${cs[k].map((h) => `<li>${h}</li>`).join("")}</ul>`
             : [].concat(cs[k]).map((p) => `<p>${p}</p>`).join("");
-        return `<section><h3><span>${String(i + 1).padStart(2, "0")}</span>${title}</h3><div>${body}</div></section>`;
+        return `<section data-toc="${title}"><h3><span>${String(i + 1).padStart(2, "0")}</span>${title}</h3><div>${body}</div></section>`;
     }).join("");
-    return `
-        <header class="po-head"><h2 id="po-name">${esc(e.name)}</h2><p>${esc(e.oneLiner)}</p></header>
-        <dl class="po-glance">${glance.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>
-        ${heroOf(key, e)}
-        <div class="po-case">${parts}</div>
-        ${screensOf(e)}`;
+    return `${headOf(e)}${stageOf(key, e, specOf(e))}<div class="po-case">${parts}</div>${screensOf(e)}${moreOf(key)}`;
 }
 
-function openProject(key, trigger) {
-    const e = work[key];
-    if (!e) return;
-    returnFocus = trigger || document.activeElement;
+// Projects not yet written up as a case study keep the About / What I did layout.
+function classicOf(key, e) {
     const linksHtml = [
         e.liveUrl ? `<a href="${esc(e.liveUrl)}" target="_blank" rel="noreferrer">${esc(domainOf(e.liveUrl))} &#8599;</a>` : "",
         e.repoUrl ? `<a href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">Source on GitHub &#8599;</a>` : ""
     ].filter(Boolean).join("<br>");
-
-    poCtx.textContent = e.context || "";
-    if (e.caseStudy) {
-        poIn.innerHTML = caseStudyOf(key, e, linksHtml);
-    } else {
-        poIn.innerHTML = `
-        <header class="po-head"><h2 id="po-name">${esc(e.name)}</h2><p>${esc(e.oneLiner)}</p></header>
-        ${heroOf(key, e)}
+    return `
+        ${headOf(e)}
+        ${stageOf(key, e)}
         <div class="po-cols">
             <div class="po-main">
-                <section><h3>About ${esc(e.name)}</h3>${sections(e.descSections)}</section>
-                <section><h3>What I did</h3>${sections(e.roleSections)}</section>
+                <section data-toc="About"><h3>About ${esc(e.name)}</h3>${sections(e.descSections)}</section>
+                <section data-toc="What I did"><h3>What I did</h3>${sections(e.roleSections)}</section>
             </div>
             <dl class="po-side">
                 <div><dt>Type</dt><dd>${esc(e.type)}</dd></div>
@@ -208,10 +286,68 @@ function openProject(key, trigger) {
                 ${linksHtml ? `<div><dt>Links</dt><dd>${linksHtml}</dd></div>` : ""}
             </dl>
         </div>
-        ${screensOf(e)}`;
-    }
+        ${screensOf(e)}
+        ${moreOf(key)}`;
+}
+
+/* Section list: lines on the left edge on desktop, a menu in the top bar on smaller screens. */
+const poToc = document.getElementById("po-toc");
+let tocItems = [];
+
+function buildToc() {
+    tocItems = [...poIn.querySelectorAll("[data-toc]")];
+    tocItems.forEach((s) => s.setAttribute("tabindex", "-1"));
+    poToc.innerHTML = `
+        <button class="po-toc-cur" type="button" aria-expanded="false" aria-controls="po-toc-list">
+            <span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <ol id="po-toc-list">${tocItems.map((s, i) => `<li><button type="button" data-jump-i="${i}"><i aria-hidden="true"></i><span>${esc(s.dataset.toc)}</span></button></li>`).join("")}</ol>`;
+    setTocOpen(false);
+    updateToc();
+}
+
+function setTocOpen(open) {
+    poToc.classList.toggle("is-open", open);
+    poToc.querySelector(".po-toc-cur")?.setAttribute("aria-expanded", String(open));
+}
+
+function updateToc() {
+    if (!tocItems.length) return;
+    const line = poScroll.getBoundingClientRect().top + poScroll.clientHeight * 0.3;
+    let on = 0;
+    tocItems.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) on = i; });
+    if (poScroll.scrollTop + poScroll.clientHeight >= poScroll.scrollHeight - 4) on = tocItems.length - 1;
+    poToc.querySelectorAll("ol button").forEach((b, i) => {
+        b.classList.toggle("is-on", i === on);
+        if (i === on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    poToc.querySelector(".po-toc-cur span").textContent = tocItems[on].dataset.toc;
+}
+
+function jumpTo(el) {
+    const y = poScroll.scrollTop + el.getBoundingClientRect().top - poScroll.getBoundingClientRect().top - 24;
+    poScroll.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? "auto" : "smooth" });
+    el.focus({ preventScroll: true });
+}
+
+let tocTick = false;
+poScroll.addEventListener("scroll", () => {
+    if (tocTick) return;
+    tocTick = true;
+    requestAnimationFrame(() => { tocTick = false; updateToc(); });
+}, { passive: true });
+
+function openProject(key, trigger) {
+    const e = work[key];
+    if (!e) return;
+    // Moving between projects from "More projects" keeps focus returning to the homepage card.
+    if (po.hidden) returnFocus = trigger || document.activeElement;
+    fitObs.disconnect();
+    poCtx.textContent = e.context || "";
+    poIn.innerHTML = e.caseStudy ? caseStudyOf(key, e) : classicOf(key, e);
     po.hidden = false;
     poScroll.scrollTop = 0;
+    buildToc();
     document.body.classList.add("locked");
     document.getElementById("po-close").focus();
 }
@@ -239,6 +375,17 @@ function closeZoom() {
 }
 
 document.addEventListener("click", (ev) => {
+    if (ev.target.closest(".po-toc-cur")) { setTocOpen(!poToc.classList.contains("is-open")); return; }
+    if (!ev.target.closest(".po-toc")) setTocOpen(false);
+    const jump = ev.target.closest("[data-jump], [data-jump-i]");
+    if (jump) {
+        const el = jump.dataset.jump ? document.getElementById(jump.dataset.jump) : tocItems[+jump.dataset.jumpI];
+        setTocOpen(false);
+        if (el) jumpTo(el);
+        return;
+    }
+    const live = ev.target.closest("[data-live]");
+    if (live) { toggleLive(live); return; }
     const opener = ev.target.closest("[data-open]");
     if (opener) { openProject(opener.dataset.open, opener); return; }
     const z = ev.target.closest("[data-zoom]");
@@ -249,6 +396,7 @@ document.getElementById("po-close").addEventListener("click", closeProject);
 document.getElementById("zoom-close").addEventListener("click", closeZoom);
 document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape") return;
+    if (poToc.classList.contains("is-open")) { setTocOpen(false); poToc.querySelector(".po-toc-cur").focus(); return; }
     if (!zoom.hidden) closeZoom(); else closeProject();
 });
 

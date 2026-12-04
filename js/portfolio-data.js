@@ -2,20 +2,23 @@
 // medium picks the homepage group: "web", "systems", "xr" or "experiment".
 // oneLiner is the card text; descSections and roleSections fill the project view.
 // Leave year empty to hide it. Adding an entry here is all the homepage needs.
+// liveEmbed: the live site allows being shown inside this page (Squarespace and logged-in apps don't).
 window.portfolioData = {
     work: {
         nasaru: {
             medium: "web",
             name: "Nasaru Child Foundation",
             oneLiner: `A site for a children's education foundation in Tanzania to win supporters and take donations, designed and built on my own.`,
-            role: "Designer & web developer",
-            client: "Nasaru Child Foundation, Oltukai Village, Tanzania",
+            // role, client and timeline: a string, or [main line, smaller note]
+            role: ["Designer & web developer", "Freelance, design to launch"],
+            client: ["Nasaru Child Foundation", "Oltukai Village, Tanzania"],
             context: "Freelance · design to launch",
             type: "Nonprofit website",
             year: "2026",
-            timeline: "1-2 months, from October 2026",
+            timeline: ["1–2 months", "From October 2026"],
             stack: ["HTML & CSS prototypes", "WordPress", "Fluent Forms", "ClickPesa"],
             liveUrl: "https://nasaruchildfoundation.org",
+            liveEmbed: true,
             caseStudy: {
                 background: [
                     `Nasaru Child Foundation is a registered, community-led foundation started by Marina Laizer in Oltukai Village, Monduli, Tanzania. It gives Maasai children aged about two to ten an early education and a daily meal, in a learning space the community provides. Today that means fifteen children and one volunteer teacher, with no established funders yet.`,
@@ -63,6 +66,7 @@ window.portfolioData = {
             year: "2025 - 2026",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme"],
             liveUrl: "https://coachingbydani.nl",
+            liveEmbed: true,
             descSections: [
                 {
                     body: [
@@ -149,6 +153,7 @@ window.portfolioData = {
                 "Performance Optimization"
             ],
             liveUrl: "https://ascendmarketing.nl",
+            liveEmbed: true,
             heroImagePosition: "center 19%",
             descSections: [
                 {
@@ -290,6 +295,7 @@ window.portfolioData = {
             year: "2026",
             stack: ["HTML", "CSS", "JavaScript", "Vercel", "Custom design"],
             liveUrl: "https://laiabali.com",
+            liveEmbed: true,
             descSections: [
                 {
                     body: `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`
