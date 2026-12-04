@@ -228,25 +228,21 @@ window.portfolioData = {
 
         flex: {
             medium: "web",
-            oneLiner: "A long-stay co-living site in Bali, built around browsing the rooms.",
+            oneLiner: `A Squarespace site for a restaurant and long-stay rooms in Canggu, with bookings and food orders on WhatsApp.`,
             context: "Built through Ascend Marketing",
-            name: "Flex Living Bali",
-            type: "Co-living website",
+            name: "Flex Kitchen & Living",
+            type: "Hospitality website",
             year: "2025",
             stack: ["Squarespace"],
             liveUrl: "https://www.flexlivingbali.com/home",
             descSections: [
                 {
-                    body: [
-                        `<strong>For Flex Living Bali</strong>, the website was built to immediately communicate the atmosphere of the brand: calm, modern, and focused on comfortable long-stay living in Bali. The site brings together the living concept, available spaces, and the lifestyle around the brand in a way that feels clear, structured, and visually appealing.`,
-                        `Flex Living Bali is aimed at people staying in Bali for a longer period and looking for a place that feels practical but still carries a strong identity. Because of that, the website needed to do more than list rooms or features. It also had to support the feeling of the brand through a clean layout, quiet visuals, and a browsing experience that naturally leads toward interest or booking.`,
-                        `With this online presentation, Flex Living Bali now has a stronger professional foundation for showing the brand more clearly. Visitors can understand the concept at a glance, see what is being offered, and quickly get a sense of why it fits a modern Bali lifestyle.`
-                    ]
+                    body: `Flex Kitchen & Living is a restaurant and long-stay rooms under one roof in Canggu, Bali. Flex Living rents four fully equipped rooms for short and long stays, Flex Kitchen is the restaurant on site, and the brand also runs two private pole studios.`
                 }
             ],
             roleSections: [
                 {
-                    body: `<strong>Web developer.</strong> Translated the visual direction into a calm, structured site with a clearer room-focused browsing experience.`
+                    body: `<strong>Web developer.</strong> Built the site in Squarespace: a home page for the whole brand, a Kitchen page with the full menu, and a Living page that presents each room with its size, guests and price. Bookings and food orders go straight to the right WhatsApp number. It replaced an earlier WordPress site I also built.`
                 }
             ],
             screens: [
@@ -275,7 +271,7 @@ window.portfolioData = {
             context: "Independent · design to launch",
             name: "Laïa",
             type: "Brand website",
-            year: "2025 - present",
+            year: "2026",
             stack: ["HTML", "CSS", "JavaScript", "Vercel", "Custom design"],
             liveUrl: "https://laiabali.com",
             descSections: [
@@ -516,7 +512,7 @@ window.portfolioData = {
             medium: "experiment",
             name: "Natural Selection AI",
             oneLiner: `A Unity sandbox where organisms inherit sense, size and speed, compete for food and evolve.`,
-            context: "Personal experiment",
+            context: "Coursework · Hanze UAS",
             type: "Unity simulation",
             year: "2023 - 2024",
             stack: ["Unity", "C#", "NavMesh"],
@@ -539,7 +535,7 @@ window.portfolioData = {
             medium: "experiment",
             name: "Ramp",
             oneLiner: `A Unity mobile game for Android with score tracking and procedurally generated levels.`,
-            context: "Personal project · in revision",
+            context: "Coursework · Hanze UAS · in revision",
             type: "Android game",
             year: "2023 - 2024",
             stack: ["Unity 6", "C#", "Android"],
