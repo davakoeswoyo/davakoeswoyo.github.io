@@ -132,8 +132,16 @@ main, .ft { position: relative; z-index: 1; }
     margin-top: calc(-1 * var(--hd-h));
     padding-top: var(--hd-h);
 }
-/* a soft shade on the text side, so the copy stays readable over the brightest light */
-.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.25) 34%, rgba(14, 10, 21, 0) 58%); }
+/* a soft shade on the text side, deepest behind the name, so it stands clear of the brightest light */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 62% 48% at 24% 46%, rgba(14, 10, 21, 0.62), rgba(14, 10, 21, 0) 72%),
+        linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.25) 34%, rgba(14, 10, 21, 0) 58%);
+}
 .hero-body, .lanes { position: relative; }
 .hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 9vh, 110px) clamp(36px, 6vh, 64px); }
 .hero-name {
@@ -141,7 +149,10 @@ main, .ft { position: relative; z-index: 1; }
     line-height: 0.92;
     letter-spacing: -0.025em;
     font-variation-settings: "opsz" 24;
-    text-shadow: 0 2px 28px rgba(14, 10, 21, 0.4);
+    color: #fff;
+    /* a hairline stroke in the same white thickens the letters; the layered dark halo lifts them off the light */
+    -webkit-text-stroke: 0.014em #fff;
+    text-shadow: 0 0 2px rgba(14, 10, 21, 0.4), 0 2px 18px rgba(14, 10, 21, 0.6), 0 10px 70px rgba(14, 10, 21, 0.7);
 }
 .hero-name span { display: inline-block; }
 .hero-name .ch { animation: rise 1s var(--ease) both; animation-delay: calc(0.15s + var(--i) * 45ms); }

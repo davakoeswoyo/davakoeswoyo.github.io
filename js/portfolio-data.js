@@ -233,8 +233,8 @@ window.portfolioData = {
             name: "Flex Living Bali",
             type: "Co-living website",
             year: "2025",
-            stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme"],
-            liveUrl: "https://flexlivingbali.com",
+            stack: ["Squarespace"],
+            liveUrl: "https://www.flexlivingbali.com/home",
             descSections: [
                 {
                     body: [
@@ -246,38 +246,46 @@ window.portfolioData = {
             ],
             roleSections: [
                 {
-                    body: `<strong>Web developer.</strong> Translated the visual direction into a WordPress site with a calm, structured layout and a clearer room-focused browsing experience.`
+                    body: `<strong>Web developer.</strong> Translated the visual direction into a calm, structured site with a clearer room-focused browsing experience.`
                 }
             ],
             screens: [
-                { label: "Homepage", image: "assets/site-gallery/flex/01-home.webp" },
-                { label: "Rooms", image: "assets/site-gallery/flex/02-rooms.webp" },
-                { label: "Contact", image: "assets/site-gallery/flex/03-contact.webp" }
+                {
+                    label: "Home",
+                    image: "assets/site-gallery/flex/01-home.webp",
+                    thumb: "assets/site-gallery/flex/01-home-thumb.webp"
+                },
+                {
+                    label: "Flex Kitchen",
+                    image: "assets/site-gallery/flex/02-kitchen.webp",
+                    thumb: "assets/site-gallery/flex/02-kitchen-thumb.webp"
+                },
+                {
+                    label: "Flex Living",
+                    image: "assets/site-gallery/flex/03-living.webp",
+                    thumb: "assets/site-gallery/flex/03-living-thumb.webp"
+                }
             ],
-            preview: { screenshotUrl: "assets/site-gallery/flex/01-home.webp" }
+            preview: { screenshotUrl: "assets/site-gallery/flex/01-home-card.webp" }
         },
 
         laia: {
             medium: "web",
-            oneLiner: "A brand site for a cafe and spa in Bali, with booking built in.",
-            context: "Built through Ascend Marketing",
+            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed and built on my own.`,
+            context: "Independent · design to launch",
             name: "Laïa",
             type: "Brand website",
             year: "2025 - present",
-            stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme", "Booking Integration"],
+            stack: ["HTML", "CSS", "JavaScript", "Vercel", "Custom design"],
             liveUrl: "https://laiabali.com",
             descSections: [
                 {
-                    body: [
-                        `<strong>For Laïa Cafe & Spa</strong>, the website was developed to bring together the brand experience of both Bali locations in a clear and stylish way. The site shows what Laïa stands for: relaxation, atmosphere, and a blend of wellness and hospitality presented through a strong visual identity.`,
-                        `Laïa operates in Pecatu and Ungasan, combining spa, cafe, and a calm lifestyle feel within one recognisable brand. Because of that, the website needed to do more than simply present information. It also had to translate the feeling of the physical spaces into an online experience that feels warm, polished, and easy to explore.`,
-                        `With a clear structure, refined visuals, and a logical flow between services, menus, and reservations, Laïa now has a stronger digital foundation. The result gives both new and returning visitors a more complete and convincing impression of the brand.`
-                    ]
+                    body: `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`
                 }
             ],
             roleSections: [
                 {
-                    body: `<strong>Web developer.</strong> Built the site through Ascend Marketing, including the booking integration. I also own and run the cafe day to day.`
+                    body: `<strong>Designer and web developer.</strong> Designed the site and built it by hand in HTML, CSS and JavaScript, hosted on Vercel. Each location has its own page with opening hours, menus and prices, directions and one-tap booking on WhatsApp, and the whole site is available in English and Indonesian.`
                 }
             ],
             screens: [
@@ -321,7 +329,7 @@ window.portfolioData = {
             oneLiner: `An offline-first notes app that keeps working with no connection and syncs cleanly when one returns.`,
             context: "Personal project",
             type: "Notes app",
-            year: "",
+            year: "2026",
             stack: ["React", "TypeScript", "Vite", "Supabase"],
             liveUrl: "https://loom.davakoeswoyo.com",
             descSections: [
@@ -353,7 +361,7 @@ window.portfolioData = {
             oneLiner: `A self-hosted photo library, document archive and local LLM, private to my own network.`,
             context: "Personal project · built with Claude Code",
             type: "Self-hosted infrastructure",
-            year: "",
+            year: "2026",
             stack: ["Ubuntu", "Docker", "Tailscale", "PostgreSQL"],
             descSections: [
                 {
@@ -475,7 +483,7 @@ window.portfolioData = {
             oneLiner: `A Unity sandbox where organisms inherit sense, size and speed, compete for food and evolve.`,
             context: "Personal experiment",
             type: "Unity simulation",
-            year: "",
+            year: "2023 - 2024",
             stack: ["Unity", "C#", "NavMesh"],
             repoUrl: "https://github.com/davakoeswoyo/Natural-Selection-AI",
             descSections: [
@@ -498,7 +506,7 @@ window.portfolioData = {
             oneLiner: `A Unity mobile game for Android with score tracking and procedurally generated levels.`,
             context: "Personal project · in revision",
             type: "Android game",
-            year: "",
+            year: "2023 - 2024",
             stack: ["Unity 6", "C#", "Android"],
             repoUrl: "https://github.com/davakoeswoyo/Ramp",
             descSections: [
