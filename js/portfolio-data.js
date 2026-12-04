@@ -14,7 +14,7 @@ window.portfolioData = {
             type: "Nonprofit website",
             year: "2026",
             timeline: "1-2 months, from October 2026",
-            stack: ["WordPress", "Figma", "Fluent Forms", "ClickPesa"],
+            stack: ["HTML & CSS prototypes", "WordPress", "Fluent Forms", "ClickPesa"],
             liveUrl: "https://nasaruchildfoundation.org",
             caseStudy: {
                 background: [
@@ -23,16 +23,16 @@ window.portfolioData = {
                 ],
                 brief: `Nasaru had a Facebook page and an Instagram account, but no way to take donations. Marina needed a credible place to build support for the foundation, collect donations, and show supporters what their donations have done.`,
                 approach: [
-                    `I pitched three design directions as clickable sites on <a href="https://pitch.davakoeswoyo.com" target="_blank" rel="noreferrer">pitch.davakoeswoyo.com</a>, which is how I start most projects, and Nasaru chose one. I built it in WordPress and handled everything around it: I bought the domain and transferred it to the foundation, set up WordPress, and wrote a how-to guide so Marina can edit the site and post updates herself.`,
+                    `I designed straight in code: three directions, each a high-fidelity HTML prototype you can click through on <a href="https://pitch.davakoeswoyo.com" target="_blank" rel="noreferrer">pitch.davakoeswoyo.com</a>. That is how I start most projects, and Nasaru chose one. I built it in WordPress and handled everything around it: I bought the domain and transferred it to the foundation, set up WordPress, and wrote a how-to guide so Marina can edit the site and post updates herself.`,
                     `PayPal and the usual payment providers don't work in Tanzania, so I researched local options and found ClickPesa. It works with the foundation's existing bank and lets donors pay through a payment link instead of a bank transfer.`
                 ],
                 highlights: [
                     `One page that takes visitors from the children's situation to the donation ask: about, programmes, team and how to help.`,
                     `An Updates section Marina runs herself with the guide I wrote. She has already published her first posts.`,
                     "A volunteer application form with spam protection.",
-                    `Donations by ClickPesa payment link instead of an international bank transfer.`
+                    `Donations by bank transfer from launch, with a ClickPesa payment link on the way so donors can pay without one.`
                 ],
-                result: `The site has been live since November 2026, and Marina publishes updates herself. Online donations go live once the foundation finishes its ClickPesa setup.`
+                result: `The site has been live since November 2026, and Marina publishes updates herself. Donors can already give online by bank transfer. The ClickPesa payment link, which saves them the transfer, goes live once the foundation finishes setting it up.`
             },
             screens: [
                 {
