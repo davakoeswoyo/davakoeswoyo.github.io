@@ -67,7 +67,10 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; font-variation-set
     padding: 12px 22px;
     border-radius: 999px;
     border: 1px solid var(--line-2);
-    background: rgba(255, 255, 255, 0.03);
+    /* a dark frosted base keeps outline buttons readable wherever the light falls */
+    background: rgba(14, 10, 21, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     text-decoration: none;
     font-size: 13px;
     letter-spacing: 0.02em;
@@ -110,16 +113,14 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; font-variation-set
         radial-gradient(circle at 50% 34%, rgba(110, 61, 255, 0.12), transparent 42%),
         linear-gradient(180deg, #0b0712 0%, #100918 40%, #160d21 100%);
 }
-#hero-pillar canvas,
-#hero-pillar .light-pillar-fallback { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#hero-pillar canvas { opacity: 0; transition: opacity 0.6s ease; }
+/* A still of the light's first frame, so every visitor sees the same picture from the first
+   paint, and anyone without WebGL keeps it. The live canvas crossfades in over it. */
+#hero-pillar::before { content: ""; position: absolute; inset: 0; background: url("../assets/light/light-landscape.webp") center / cover no-repeat; transition: opacity 0.8s ease; }
+@media (orientation: portrait) { #hero-pillar::before { background-image: url("../assets/light/light-portrait.webp"); } }
+#hero-pillar canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s ease; }
 #hero-pillar.light-pillar-ready canvas { opacity: 1; }
-.light-pillar-fallback {
-    background:
-        radial-gradient(circle at 50% 100%, rgba(255, 159, 252, 0.18), transparent 28%),
-        linear-gradient(90deg, transparent 6%, rgba(82, 39, 255, 0.06) 18%, rgba(255, 159, 252, 0.14) 28%, rgba(82, 39, 255, 0.08) 42%, transparent 50%, rgba(82, 39, 255, 0.07) 58%, rgba(255, 159, 252, 0.12) 70%, transparent 94%);
-    mix-blend-mode: screen;
-}
+#hero-pillar.light-pillar-ready::before { opacity: 0; }
+#hero-pillar .light-pillar-fallback { display: none; }
 
 main, .ft { position: relative; z-index: 1; }
 
@@ -132,7 +133,7 @@ main, .ft { position: relative; z-index: 1; }
     padding-top: var(--hd-h);
 }
 /* a soft shade on the text side, so the copy stays readable over the brightest light */
-.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14, 10, 21, 0.72) 0%, rgba(14, 10, 21, 0.45) 38%, rgba(14, 10, 21, 0) 68%); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.25) 34%, rgba(14, 10, 21, 0) 58%); }
 .hero-body, .lanes { position: relative; }
 .hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 9vh, 110px) clamp(36px, 6vh, 64px); }
 .hero-name {
@@ -140,6 +141,7 @@ main, .ft { position: relative; z-index: 1; }
     line-height: 0.92;
     letter-spacing: -0.025em;
     font-variation-settings: "opsz" 24;
+    text-shadow: 0 2px 28px rgba(14, 10, 21, 0.4);
 }
 .hero-name span { display: inline-block; }
 .hero-name .ch { animation: rise 1s var(--ease) both; animation-delay: calc(0.15s + var(--i) * 45ms); }
@@ -206,7 +208,7 @@ main, .ft { position: relative; z-index: 1; }
 .wk-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(214, 202, 239, 0.22); }
 .wk-bar em { margin-left: 8px; font-style: normal; font-size: 11px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wk-view { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
-.wk-view img { width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top left; transform: translateY(0); transition: transform 3.2s var(--ease); }
+.wk-view img { width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top left; transform: translateY(0); transition: transform var(--pan-time, 3.2s) var(--ease); }
 .wk:hover .wk-view img, .wk-shot:focus-visible .wk-view img { transform: translateY(var(--pan, 0px)); }
 .wk-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--ink-3); font-size: 12px; background: repeating-linear-gradient(45deg, rgba(124, 58, 237, 0.07) 0 8px, transparent 8px 16px); }
 .wk-mock { position: absolute; inset: 0; }
@@ -316,11 +318,11 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .po-shot:hover img { transform: scale(1.03); }
 .po-shot small { font-size: 12px; color: var(--ink-3); }
 
-.zoom { position: fixed; inset: 0; z-index: 120; background: rgba(8, 5, 13, 0.94); display: grid; place-items: center; gap: 12px; padding: 64px 24px 32px; }
+.zoom { position: fixed; inset: 0; z-index: 120; background: rgba(8, 5, 13, 0.96); display: grid; justify-items: center; align-content: start; gap: 12px; padding: 72px 16px 40px; overflow-y: auto; overscroll-behavior: contain; }
 .zoom[hidden] { display: none; }
-.zoom img { max-height: 80vh; width: auto; border-radius: 12px; }
+.zoom img { width: min(1100px, 100%); height: auto; border-radius: 12px; }
 .zoom p { color: var(--ink-3); font-size: 12px; }
-.zoom-close { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; min-height: 40px; font-size: 12.5px; }
+.zoom-close { position: fixed; z-index: 1; top: 16px; right: 16px; background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; min-height: 40px; font-size: 12.5px; }
 
 body.locked { overflow: hidden; }
 .nw { white-space: nowrap; }

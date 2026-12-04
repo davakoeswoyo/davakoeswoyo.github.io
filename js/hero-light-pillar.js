@@ -2,13 +2,17 @@
     const DEFAULTS = {
         topColor: "#5227ff",
         bottomColor: "#ff9ffc",
-        intensity: 0.9,
+        intensity: 1.05,
         rotationSpeed: 0.1,
         interactive: false,
         glowAmount: 0.005,
         pillarWidth: 2.5,
         pillarHeight: 0.9,
-        noiseIntensity: 0.1,
+        noiseIntensity: 0.035,
+        // Contrast curve after tone mapping (1 = none): darkens the haze, keeps the highlights.
+        contrast: 1.8,
+        // Brightness floor per raymarch step: lower is crisper, brighter filaments.
+        floor: 0.0045,
         mixBlendMode: "screen",
         pillarRotation: 90,
         quality: "high"
@@ -32,33 +36,16 @@
             effectiveQuality = "low";
         }
 
+        // Every device draws the same light: same steps, waves and precision. Only the
+        // pixel density and frame rate change, so a phone never sees a different picture.
+        const dpr = window.devicePixelRatio || 1;
+        const look = { iterations: 64, waveIterations: 3, stepMultiplier: 1.0, precision: "highp" };
         return {
             effectiveQuality,
             settings: {
-                low: {
-                    iterations: 24,
-                    waveIterations: 1,
-                    pixelRatio: Math.min(window.devicePixelRatio || 1, 1),
-                    precision: "mediump",
-                    stepMultiplier: 1.5,
-                    targetFPS: 30
-                },
-                medium: {
-                    iterations: 40,
-                    waveIterations: 2,
-                    pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
-                    precision: "mediump",
-                    stepMultiplier: 1.2,
-                    targetFPS: 45
-                },
-                high: {
-                    iterations: 64,
-                    waveIterations: 3,
-                    pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-                    precision: "highp",
-                    stepMultiplier: 1.0,
-                    targetFPS: 60
-                }
+                low: { ...look, pixelRatio: Math.min(dpr, 1), targetFPS: 30 },
+                medium: { ...look, pixelRatio: Math.min(dpr, 1.5), targetFPS: 45 },
+                high: { ...look, pixelRatio: Math.min(dpr, 2), targetFPS: 60 }
             }[effectiveQuality]
         };
     }
@@ -195,7 +182,11 @@
         `;
 
         const fragmentShaderSource = `
-            precision ${profile.settings.precision} float;
+            #ifdef GL_FRAGMENT_PRECISION_HIGH
+            precision highp float;
+            #else
+            precision mediump float;
+            #endif
 
             uniform float uTime;
             uniform vec2 uResolution;
@@ -208,6 +199,8 @@
             uniform float uPillarWidth;
             uniform float uPillarHeight;
             uniform float uNoiseIntensity;
+            uniform float uContrast;
+            uniform float uFloor;
             uniform float uRotCos;
             uniform float uRotSin;
             uniform float uPillarRotCos;
@@ -289,7 +282,7 @@
                     float k = 4.0;
                     float h = max(k - abs(d - bound), 0.0);
                     d = max(d, bound) + h * h * 0.0625 / k;
-                    d = abs(d) * 0.15 + 0.01;
+                    d = abs(d) * 0.15 + uFloor;
 
                     float grad = clamp((15.0 - p.y) / 30.0, 0.0, 1.0);
                     col += mix(uBottomColor, uTopColor, grad) / d;
@@ -302,6 +295,7 @@
 
                 float widthNorm = uPillarWidth / 3.0;
                 col = tanhApprox(col * uGlowAmount / widthNorm);
+                col = pow(max(col, vec3(0.0)), vec3(uContrast));
                 col -= grain() / 15.0 * uNoiseIntensity;
                 gl_FragColor = vec4(col * uIntensity, 1.0);
             }
@@ -347,6 +341,8 @@
         gl.uniform1f(uniform("uPillarWidth"), config.pillarWidth);
         gl.uniform1f(uniform("uPillarHeight"), config.pillarHeight);
         gl.uniform1f(uniform("uNoiseIntensity"), config.noiseIntensity);
+        gl.uniform1f(uniform("uContrast"), config.contrast);
+        gl.uniform1f(uniform("uFloor"), config.floor);
         gl.uniform1f(uniform("uPillarRotCos"), Math.cos(pillarRotationRadians));
         gl.uniform1f(uniform("uPillarRotSin"), Math.sin(pillarRotationRadians));
         gl.uniform1f(uniform("uWaveSin"), Math.sin(0.4));
@@ -360,12 +356,13 @@
 
             size.width = width;
             size.height = height;
-            canvas.width = Math.floor(width * ratio);
-            canvas.height = Math.floor(height * ratio);
+            canvas.width = Math.max(1, Math.floor(width * ratio * renderScale));
+            canvas.height = Math.max(1, Math.floor(height * ratio * renderScale));
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.uniform2f(uniforms.resolution, width, height);
         }
 
+        let renderScale = 1;
         unmountFallback(container);
         canvas.setAttribute("aria-hidden", "true");
         canvas.style.mixBlendMode = config.mixBlendMode;
@@ -406,6 +403,11 @@
         let lastTime = performance.now();
         let elapsed = 0;
         const frameTime = 1000 / profile.settings.targetFPS;
+        // Speed is per second, not per frame, so 30 fps and 60 fps devices move at the same pace.
+        const speedPerSecond = 0.96 * config.rotationSpeed;
+        const stillMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let slowFrames = 0;
+        let sampledFrames = 0;
 
         function renderFrame() {
             gl.uniform1f(uniforms.time, elapsed);
@@ -470,9 +472,22 @@
             const deltaTime = currentTime - lastTime;
 
             if (deltaTime >= frameTime) {
-                elapsed += 0.016 * config.rotationSpeed;
+                elapsed += (Math.min(deltaTime, 100) / 1000) * speedPerSecond;
                 renderFrame();
                 lastTime = currentTime - (deltaTime % frameTime);
+
+                // If frames keep arriving late, drop resolution a step (down to half). The light
+                // keeps its shape; it only gets a little softer on devices that can't keep up.
+                sampledFrames += 1;
+                if (deltaTime > frameTime * 1.8) slowFrames += 1;
+                if (sampledFrames >= 90) {
+                    if (slowFrames > 45 && renderScale > 0.5) {
+                        renderScale = Math.max(0.5, renderScale * 0.75);
+                        syncSize();
+                    }
+                    sampledFrames = 0;
+                    slowFrames = 0;
+                }
             }
 
             rafId = window.requestAnimationFrame(animate);
@@ -485,6 +500,10 @@
 
             if (document.hidden) {
                 window.cancelAnimationFrame(rafId);
+                return;
+            }
+
+            if (stillMotion) {
                 return;
             }
 
@@ -550,7 +569,9 @@
         }
 
         renderFrame();
-        rafId = window.requestAnimationFrame(animate);
+        if (!stillMotion) {
+            rafId = window.requestAnimationFrame(animate);
+        }
 
         return { destroy };
     }

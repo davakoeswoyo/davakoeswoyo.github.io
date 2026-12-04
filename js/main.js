@@ -6,6 +6,8 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const esc = (value = "") => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
 const domainOf = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const firstImage = (e) => e.screens?.find((s) => s.image)?.image || e.preview?.screenshotUrl || "";
+// Cards use a lighter, narrower capture of the full homepage; the project view uses full size.
+const cardImage = (e) => e.preview?.screenshotUrl || firstImage(e);
 
 // Projects without screenshots show how they work instead.
 const VISUALS = {
@@ -29,7 +31,7 @@ const VISUALS = {
 
 /* ---------- cards ---------- */
 function media(key, e) {
-    const img = key === "ar" ? (e.heroImage || firstImage(e)) : firstImage(e);
+    const img = key === "ar" ? (e.heroImage || firstImage(e)) : cardImage(e);
     if (img) return `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">`;
     if (VISUALS[key]) return VISUALS[key];
     if (e.heroHtml || e.preview?.html) return `<div class="wk-mock">${e.heroHtml || e.preview.html}</div>`;
@@ -106,6 +108,8 @@ function measurePans() {
             const view = img.parentElement;
             const pan = Math.min(0, view.clientHeight - img.clientHeight);
             img.style.setProperty("--pan", `${pan}px`);
+            // Same scrolling speed whatever the page length: about 500px a second, 2 to 12 seconds.
+            img.style.setProperty("--pan-time", `${Math.min(12, Math.max(2, -pan / 500)).toFixed(1)}s`);
         };
         if (img.complete) set(); else img.addEventListener("load", set, { once: true });
     });
@@ -140,10 +144,10 @@ function heroOf(key, e) {
 
 function screensOf(e) {
     const shots = (e.screens || []).filter((s) => s.image);
-    if (shots.length < 2) return "";
+    if (!shots.length) return "";
     return `<section><h3 class="po-screens-title">Screens</h3><div class="po-screens">${shots.map((s) => `
         <button class="po-shot" type="button" data-zoom="${esc(s.image)}" data-cap="${esc(s.label)}">
-            <span><img src="${esc(s.image)}" alt="${esc(s.label)}" loading="lazy"></span>
+            <span><img src="${esc(s.thumb || s.image)}" alt="${esc(s.label)}" loading="lazy"></span>
             <small>${esc(s.label)}</small>
         </button>`).join("")}</div></section>`;
 }

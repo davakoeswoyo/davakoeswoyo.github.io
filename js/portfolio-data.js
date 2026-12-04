@@ -23,8 +23,19 @@ window.portfolioData = {
                     body: `<strong>Designer and web developer.</strong> Designed the site, built it in WordPress and launched it in November 2026. The foundation chose the design direction they liked, and I took it from there to launch.`
                 }
             ],
-            screens: [],
-            preview: {}
+            screens: [
+                {
+                    label: "Home",
+                    image: "assets/site-gallery/nasaru/01-home.webp",
+                    thumb: "assets/site-gallery/nasaru/01-home-thumb.webp"
+                },
+                {
+                    label: "Updates",
+                    image: "assets/site-gallery/nasaru/02-updates.webp",
+                    thumb: "assets/site-gallery/nasaru/02-updates-thumb.webp"
+                }
+            ],
+            preview: { screenshotUrl: "assets/site-gallery/nasaru/01-home-card.webp" }
         },
 
         dani: {
@@ -51,11 +62,58 @@ window.portfolioData = {
                 }
             ],
             screens: [
-                { label: "Homepage", image: "assets/site-gallery/dani/01-home.webp" },
-                { label: "Massages", image: "assets/site-gallery/dani/02-massages.webp" },
-                { label: "Supplements", image: "assets/site-gallery/dani/03-supplementen.webp" }
+                {
+                    label: "Home",
+                    image: "assets/site-gallery/dani/01-home.webp",
+                    thumb: "assets/site-gallery/dani/01-home-thumb.webp"
+                },
+                {
+                    label: "Treatments",
+                    image: "assets/site-gallery/dani/02-behandelingen.webp",
+                    thumb: "assets/site-gallery/dani/02-behandelingen-thumb.webp"
+                },
+                {
+                    label: "Body Release Cupping",
+                    image: "assets/site-gallery/dani/03-body-release-cupping.webp",
+                    thumb: "assets/site-gallery/dani/03-body-release-cupping-thumb.webp"
+                },
+                {
+                    label: "Relaxation massage",
+                    image: "assets/site-gallery/dani/04-ontspanningsmassage.webp",
+                    thumb: "assets/site-gallery/dani/04-ontspanningsmassage-thumb.webp"
+                },
+                {
+                    label: "Supplements",
+                    image: "assets/site-gallery/dani/05-supplementen.webp",
+                    thumb: "assets/site-gallery/dani/05-supplementen-thumb.webp"
+                },
+                {
+                    label: "Product range",
+                    image: "assets/site-gallery/dani/06-assortiment.webp",
+                    thumb: "assets/site-gallery/dani/06-assortiment-thumb.webp"
+                },
+                {
+                    label: "About Dani",
+                    image: "assets/site-gallery/dani/07-over-mij.webp",
+                    thumb: "assets/site-gallery/dani/07-over-mij-thumb.webp"
+                },
+                {
+                    label: "Prices",
+                    image: "assets/site-gallery/dani/08-tarieven.webp",
+                    thumb: "assets/site-gallery/dani/08-tarieven-thumb.webp"
+                },
+                {
+                    label: "Blog",
+                    image: "assets/site-gallery/dani/09-blogs.webp",
+                    thumb: "assets/site-gallery/dani/09-blogs-thumb.webp"
+                },
+                {
+                    label: "Contact",
+                    image: "assets/site-gallery/dani/10-contact.webp",
+                    thumb: "assets/site-gallery/dani/10-contact-thumb.webp"
+                }
             ],
-            preview: { screenshotUrl: "assets/site-gallery/dani/01-home.webp" }
+            preview: { screenshotUrl: "assets/site-gallery/dani/01-home-card.webp" }
         },
 
         ascend: {
@@ -129,11 +187,43 @@ window.portfolioData = {
                 }
             ],
             screens: [
-                { label: "Homepage", image: "assets/site-gallery/ascend/01-home.webp" },
-                { label: "Services", image: "assets/site-gallery/ascend/02-services.webp" },
-                { label: "Contact", image: "assets/site-gallery/ascend/03-contact.webp" }
+                {
+                    label: "Home",
+                    image: "assets/site-gallery/ascend/01-home.webp",
+                    thumb: "assets/site-gallery/ascend/01-home-thumb.webp"
+                },
+                {
+                    label: "Services",
+                    image: "assets/site-gallery/ascend/02-services.webp",
+                    thumb: "assets/site-gallery/ascend/02-services-thumb.webp"
+                },
+                {
+                    label: "Social media & content",
+                    image: "assets/site-gallery/ascend/03-social-media.webp",
+                    thumb: "assets/site-gallery/ascend/03-social-media-thumb.webp"
+                },
+                {
+                    label: "Meta advertising",
+                    image: "assets/site-gallery/ascend/04-meta-adverteren.webp",
+                    thumb: "assets/site-gallery/ascend/04-meta-adverteren-thumb.webp"
+                },
+                {
+                    label: "Web design & development",
+                    image: "assets/site-gallery/ascend/05-webdesign.webp",
+                    thumb: "assets/site-gallery/ascend/05-webdesign-thumb.webp"
+                },
+                {
+                    label: "About us",
+                    image: "assets/site-gallery/ascend/06-over-ons.webp",
+                    thumb: "assets/site-gallery/ascend/06-over-ons-thumb.webp"
+                },
+                {
+                    label: "Contact",
+                    image: "assets/site-gallery/ascend/07-contact.webp",
+                    thumb: "assets/site-gallery/ascend/07-contact-thumb.webp"
+                }
             ],
-            preview: { screenshotUrl: "assets/site-gallery/ascend/01-home.webp" }
+            preview: { screenshotUrl: "assets/site-gallery/ascend/01-home-card.webp" }
         },
 
         flex: {
@@ -171,7 +261,7 @@ window.portfolioData = {
             medium: "web",
             oneLiner: "A brand site for a cafe and spa in Bali, with booking built in.",
             context: "Built through Ascend Marketing",
-            name: "Laia Cafe & Spa",
+            name: "Laïa",
             type: "Brand website",
             year: "2025 - present",
             stack: ["WordPress", "Figma", "PHP", "CSS", "Custom Theme", "Booking Integration"],
@@ -179,9 +269,9 @@ window.portfolioData = {
             descSections: [
                 {
                     body: [
-                        `<strong>For Laia Cafe & Spa</strong>, the website was developed to bring together the brand experience of both Bali locations in a clear and stylish way. The site shows what Laia stands for: relaxation, atmosphere, and a blend of wellness and hospitality presented through a strong visual identity.`,
-                        `Laia operates in Pecatu and Ungasan, combining spa, cafe, and a calm lifestyle feel within one recognisable brand. Because of that, the website needed to do more than simply present information. It also had to translate the feeling of the physical spaces into an online experience that feels warm, polished, and easy to explore.`,
-                        `With a clear structure, refined visuals, and a logical flow between services, menus, and reservations, Laia now has a stronger digital foundation. The result gives both new and returning visitors a more complete and convincing impression of the brand.`
+                        `<strong>For Laïa Cafe & Spa</strong>, the website was developed to bring together the brand experience of both Bali locations in a clear and stylish way. The site shows what Laïa stands for: relaxation, atmosphere, and a blend of wellness and hospitality presented through a strong visual identity.`,
+                        `Laïa operates in Pecatu and Ungasan, combining spa, cafe, and a calm lifestyle feel within one recognisable brand. Because of that, the website needed to do more than simply present information. It also had to translate the feeling of the physical spaces into an online experience that feels warm, polished, and easy to explore.`,
+                        `With a clear structure, refined visuals, and a logical flow between services, menus, and reservations, Laïa now has a stronger digital foundation. The result gives both new and returning visitors a more complete and convincing impression of the brand.`
                     ]
                 }
             ],
@@ -191,11 +281,38 @@ window.portfolioData = {
                 }
             ],
             screens: [
-                { label: "Homepage", image: "assets/site-gallery/laia/01-home.webp" },
-                { label: "Pecatu", image: "assets/site-gallery/laia/02-pecatu.webp" },
-                { label: "Ungasan", image: "assets/site-gallery/laia/03-ungasan.webp" }
+                {
+                    label: "Home",
+                    image: "assets/site-gallery/laia/01-home.webp",
+                    thumb: "assets/site-gallery/laia/01-home-thumb.webp"
+                },
+                {
+                    label: "Locations",
+                    image: "assets/site-gallery/laia/02-locations.webp",
+                    thumb: "assets/site-gallery/laia/02-locations-thumb.webp"
+                },
+                {
+                    label: "Ungasan",
+                    image: "assets/site-gallery/laia/03-ungasan.webp",
+                    thumb: "assets/site-gallery/laia/03-ungasan-thumb.webp"
+                },
+                {
+                    label: "Pecatu",
+                    image: "assets/site-gallery/laia/04-pecatu.webp",
+                    thumb: "assets/site-gallery/laia/04-pecatu-thumb.webp"
+                },
+                {
+                    label: "Bingin",
+                    image: "assets/site-gallery/laia/05-bingin.webp",
+                    thumb: "assets/site-gallery/laia/05-bingin-thumb.webp"
+                },
+                {
+                    label: "About",
+                    image: "assets/site-gallery/laia/06-about.webp",
+                    thumb: "assets/site-gallery/laia/06-about-thumb.webp"
+                }
             ],
-            preview: { screenshotUrl: "assets/site-gallery/laia/01-home.webp" }
+            preview: { screenshotUrl: "assets/site-gallery/laia/01-home-card.webp" }
         },
 
         loom: {
@@ -220,8 +337,14 @@ window.portfolioData = {
                     body: `<strong>Solo developer.</strong> Designed and built the app and its sync model.`
                 }
             ],
-            screens: [],
-            preview: {}
+            screens: [
+                {
+                    label: "Sign-in screen",
+                    image: "assets/site-gallery/loom/01-home.webp",
+                    thumb: "assets/site-gallery/loom/01-home-thumb.webp"
+                }
+            ],
+            preview: { screenshotUrl: "assets/site-gallery/loom/01-home-card.webp" }
         },
 
         homeserver: {
