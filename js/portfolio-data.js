@@ -150,26 +150,31 @@ window.portfolioData = {
         ascend: {
             medium: "web",
             name: "Ascend Marketing",
-            oneLiner: `The agency's own site, presenting its content, advertising and web design services, built in WordPress.`,
-            role: "Web designer & WordPress developer",
+            oneLiner: `The agency's own site, designed and built as my own WordPress theme, and still maintained by me.`,
+            role: ["Designer & web developer", "Sole maintainer since launch"],
             client: ["Ascend Marketing", "Netherlands"],
             clientLabel: "Built for",
             context: "Built through Ascend Marketing",
             type: "Marketing agency website",
             year: "2025 - present",
-            stack: ["WordPress", "HTML", "CSS", "JavaScript"],
+            timeline: ["Summer 2025", "Maintained ever since"],
+            stack: ["Figma", "WordPress", "Custom block theme"],
             liveUrl: "https://ascendmarketing.nl",
             liveEmbed: true,
             caseStudy: {
-                background: `Ascend Marketing is a Dutch marketing agency: social media content, Meta advertising and web design. It is also the agency I build client websites for, so this was its own site.`,
-                brief: `Ascend needed a professional site that explains its services clearly and turns visitors into enquiries.`,
-                approach: `I built a custom WordPress site with a dark, high-contrast look, large type and generous spacing, and a page for each service. The structure makes it easy to add services and content later without a rebuild.`,
+                background: `Ascend Marketing is a Dutch marketing agency offering social media content, Meta advertising and web design. It is also the agency that brings web design clients to me, so this was its own site.`,
+                brief: `Ascend needed one place that shows all of its services, somewhere to send prospective clients to start working together, and a destination for its own advertising.`,
+                approach: [
+                    `As with every Ascend project, I designed the site in Figma, pitched it, and adjusted it until Ascend was happy. Then I built it in WordPress as my own block theme, with no page builder.`,
+                    `Ascend supplied the text, photos and videos. I designed and built everything else, set up search optimisation and analytics, and I have been the site's only developer since launch.`
+                ],
                 highlights: [
                     `A page for each service: social media and content, Meta advertising, and web design.`,
                     "Animated counters and a Google reviews feed for social proof.",
                     "A full-screen navigation menu on phones.",
-                    "A contact form for new enquiries."
-                ]
+                    "A contact form that turns visitors into enquiries."
+                ],
+                result: `Since launch, Ascend has won clients for its services through the site, and I still maintain it.`
             },
             screens: [
                 {
