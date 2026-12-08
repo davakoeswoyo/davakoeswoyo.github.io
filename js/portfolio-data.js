@@ -219,24 +219,33 @@ window.portfolioData = {
         flex: {
             medium: "web",
             name: "Flex Kitchen & Living",
-            oneLiner: `A Squarespace site for a restaurant and long-stay rooms in Canggu, with bookings and food orders on WhatsApp.`,
-            role: ["Web developer", "Built through Ascend Marketing"],
+            oneLiner: `A site for a restaurant and long-stay rooms in Canggu, designed in Figma and built in Squarespace, with bookings on WhatsApp.`,
+            role: ["Designer & web developer", "Built through Ascend Marketing"],
             client: ["Flex Kitchen & Living", "Canggu, Bali"],
             clientLabel: "Built for",
             context: "Built through Ascend Marketing",
             type: "Hospitality website",
             year: "2025",
-            stack: ["Squarespace"],
+            timeline: ["About 2 months", "From February 2025"],
+            stack: ["Figma", "Squarespace"],
             liveUrl: "https://www.flexlivingbali.com/home",
             caseStudy: {
-                background: `Flex Kitchen & Living is a restaurant and long-stay rooms under one roof in Canggu, Bali. Flex Living rents four fully equipped rooms for short and long stays, Flex Kitchen is the restaurant on site, and the brand also runs two private pole studios.`,
-                approach: `I built the site in Squarespace, replacing an earlier WordPress site I had also built for Flex.`,
+                background: [
+                    `Flex Kitchen & Living is a restaurant and long-stay rooms under one roof in Canggu, Bali. Flex Living rents four fully equipped rooms for short and long stays, and Flex Kitchen is the restaurant on site. The brand's pole studios already had a site of their own, so Flex wanted a separate one for the rooms and the kitchen.`,
+                    `The project came through Ascend Marketing: its founder met Flex in Bali and passed the build on to me.`
+                ],
+                brief: `Flex needed somewhere to show guests its rooms and let them book one. To avoid paying for a booking system, bookings were to happen on WhatsApp.`,
+                approach: [
+                    `I designed the site in Figma and showed it to Flex. Once they agreed, I built it in Squarespace, which I had just used for Laïa's first site.`,
+                    `Flex supplied the text and photos. I did the layout and placement of everything on every page, then handed the site over as a one-time build.`
+                ],
                 highlights: [
                     "A home page that introduces the whole brand.",
+                    `A Living page that presents each room with its size, number of guests and price.`,
                     "A Kitchen page with the full menu.",
-                    `A Living page that presents each room with its size, guests and price.`,
-                    `Bookings and food orders that go straight to the right WhatsApp number.`
-                ]
+                    `Room bookings and food orders that go straight to the right WhatsApp number, with no booking software to pay for.`
+                ],
+                result: `The site launched in spring 2025 and was handed over to Flex. Guests can see every room and book it straight on WhatsApp.`
             },
             screens: [
                 {
