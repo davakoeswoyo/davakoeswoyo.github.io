@@ -528,37 +528,69 @@ window.portfolioData = {
 
         vr: {
             medium: "xr",
-            oneLiner: `Six gaze-controlled VR minigames that calm children during vaccinations.`,
-            context: "XR Lab, Hanze UAS · Scrum Master, 6-person team",
-            name: "VR Vaccination Games",
+            oneLiner: `VR minigames played just by looking, to keep children distracted and still while a nurse gives them an injection.`,
+            context: "XR Lab, Hanze UAS · internship, 2-person team",
+            name: "VRelax: Injection Distraction",
             type: "Serious Game - Healthcare VR",
-            year: "2022 - 2023",
-            stack: ["Unity 3D", "VR", "UX Research", "Serious Games", "Scrum", "Playtesting"],
-            heroHtml: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="color:#6478ff;font-size:10px;letter-spacing:3px">VR VACCINATION GAME</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:300px"><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#129419;</div><div style="color:#c8d0ff;font-size:9px">Butterfly</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#128032;</div><div style="color:#c8d0ff;font-size:9px">Fish Tank</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:8px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">&#11088;</div><div style="color:#c8d0ff;font-size:9px">Stars</div></div></div></div>`,
-            descSections: [
-                {
-                    body: `A set of <strong>6 Unity VR gaze-based minigames</strong> designed to help distract children during vaccinations. The experiences were built for healthcare settings, with simple interactions, low friction onboarding, and calming feedback loops tailored for young users.`
-                }
+            year: "2023 - 2024",
+            role: ["Scrum Master & developer", "Main contact with the client and nurses"],
+            client: ["VRelax", "For the nurses of Kinderthuiszorg Utrecht"],
+            timeline: ["About 3 months", "October 2023 to January 2024"],
+            stack: ["Unity", "C#", "Gaze interaction", "Scrum in Notion", "GitHub", "Playtesting"],
+            cta: [
+                "Read my internship portfolio (PDF)",
+                "assets/docs/dava-koeswoyo-xr-lab-internship-portfolio.pdf"
             ],
-            roleSections: [
-                {
-                    body: `<strong>Scrum Master of a 6-person team at XR Lab, Netherlands.</strong> Scheduled and conducted playtests with healthcare professionals, managed sprints, and translated user feedback directly into design and gameplay improvements.`
-                }
-            ],
+            heroVideo: {
+                webm: "assets/game-gallery/vrelax/demo.webm",
+                mp4: "assets/game-gallery/vrelax/demo.mp4",
+                poster: "assets/game-gallery/vrelax/demo-poster.webp",
+                label: `Our first prototype: picking up a bee house just by looking at it and setting it down by the flowers`
+            },
+            caseStudy: {
+                background: [
+                    `VRelax makes VR relaxation for healthcare, mostly 360° videos, some with small interactive moments and breathing exercises. During my internship at the XR Lab of Hanze University of Applied Sciences, they asked us for something that would distract children while they get an injection. It was for the nurses of Kinderthuiszorg Utrecht, a children's home-care organisation, and VRelax wanted to learn from it what to add to their own product.`,
+                    `I built it with one other intern. I was the Scrum Master and the main contact with VRelax and the nurses.`
+                ],
+                brief: `The children are 4 to 14, but their mental age varies even more than that, and an injection can take anywhere from 5 to 45 minutes. They need to sit still the whole time, so the nurses ruled out controllers: everything had to work through the headset alone, and the nurse had to be able to keep talking to the child.`,
+                approach: [
+                    `We had four days before the first meeting with VRelax, so instead of a prototype we researched how children relax and what stresses them, then brainstormed with the lab's other interns. We sorted every way of relaxing we could think of on two axes, how much you influence what happens and how much you focus, and turned each quarter into a game idea. VRelax's videos already covered the passive side, so we pitched the active one: a living world you can change, and free building.`,
+                    `Three weeks later we showed VRelax a mood board and a first prototype, the clip above: pick up a bee house or flowers by looking at them, set them down, and bring the two together to make the flowers spread. They liked it and asked for more interactions to show the nurses.`,
+                    `Two days after that we presented to the nurses in Utrecht, and that meeting changed the project. With mental ages that varied so much, one big game wouldn't fit every child. The nurses wanted many small games of different difficulty, like sorting things by colour for younger children or counting for older ones. We turned what they told us into six requirements, from seated, headset-only play to keeping the nurse in conversation with the child, and rebuilt the plan around small minigames.`,
+                    `We worked in two-week sprints on a Notion board of user stories, with a main branch that always ran and a branch for every task. Before going back to the nurses I suggested testing with people outside the project, so we ran sessions at the Hanze. They turned up badly lit scenes, bugs, unclear tasks and a look-to-select that didn't work as well as it should, and we fixed them.`
+                ],
+                highlights: [
+                    `Everything is played with a dot in the middle of your view: look at something long enough and it's selected. No controllers, so the child can sit still.`,
+                    `Apple finding, which I built: look at an apple long enough and it drops into a bin in front of you. The number of apples and where they grow change every time.`,
+                    `Balloon popping, which I built: balloons grow while you look at them and pop into confetti, in new colours until the injection is done. The nurse can narrow where they appear, so the child barely has to turn their head.`,
+                    `Combining items, which I built from our first prototype: bring the bee house to the flowers and the garden fills with flowers and butterflies, or bring seeds to the chicken coop and out come the chickens.`,
+                    `Matching shapes, which I built: pick two shapes that belong together. A wrong pair flashes red and a right pair disappears. Easy, medium and hard sets, from a sphere up to a duck, let the nurse fit it to the child.`,
+                    `Two colouring games, which I bug-tested: colour the world freely from a paint bucket, or match the colours of a scene.`
+                ],
+                result: `On our second visit every nurse played it. They said they felt heard, because it did what they had asked for, and they found their own ways to make it harder, like asking a child to pop only the balloons of one colour. Their notes: a clearer dot, apples that are easier to select, a livelier space scene, and harder games for older children, since what we had suited about ages 3 to 6. We worked on that until the internship ended and then handed the prototype over for further development; what was done with it after that wasn't shared with us. The whole process is in my <a href="assets/docs/dava-koeswoyo-xr-lab-internship-portfolio.pdf" target="_blank" rel="noreferrer">internship portfolio (PDF)</a>.`
+            },
             screens: [
                 {
-                    label: "Game selection screen",
-                    html: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px"><div style="color:#6478ff;font-size:9px;letter-spacing:3px">SELECT A GAME</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%"><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#129419;</div><div style="color:#c8d0ff;font-size:8px">Butterfly</div><div style="color:#4a5080;font-size:7px">Easy</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#128032;</div><div style="color:#c8d0ff;font-size:8px">Fish Tank</div><div style="color:#4a5080;font-size:7px">Medium</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.15);border-radius:6px;padding:8px;text-align:center"><div style="font-size:16px;margin-bottom:3px">&#128640;</div><div style="color:#c8d0ff;font-size:8px">Space</div><div style="color:#4a5080;font-size:7px">Hard</div></div></div></div>`
+                    label: "Apple finding",
+                    image: "assets/game-gallery/vrelax/01-apple-finding.webp",
+                    thumb: "assets/game-gallery/vrelax/01-apple-finding-thumb.webp"
                 },
                 {
-                    label: "In-game view",
-                    html: `<div style="background:#0d1520;width:100%;height:100%;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#1a2a40,#0d1520)"></div><div style="position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between"><div style="background:rgba(100,120,255,.15);border:1px solid rgba(100,120,255,.2);border-radius:10px;padding:4px 10px;font-size:8px;color:#6478ff;font-family:sans-serif">Score: 12</div><div style="background:rgba(100,120,255,.15);border:1px solid rgba(100,120,255,.2);border-radius:10px;padding:4px 10px;font-size:8px;color:#c8d0ff;font-family:sans-serif">0:42</div></div><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px">&#129419;</div><div style="position:absolute;top:30%;left:25%;font-size:18px;opacity:.6">&#129419;</div><div style="position:absolute;top:60%;left:70%;font-size:14px;opacity:.4">&#129419;</div></div>`
+                    label: "Balloon popping",
+                    image: "assets/game-gallery/vrelax/02-balloon-popping.webp",
+                    thumb: "assets/game-gallery/vrelax/02-balloon-popping-thumb.webp"
+                },
+                {
+                    label: "Combining items",
+                    image: "assets/game-gallery/vrelax/03-combining-items.webp",
+                    thumb: "assets/game-gallery/vrelax/03-combining-items-thumb.webp"
+                },
+                {
+                    label: "Matching shapes",
+                    image: "assets/game-gallery/vrelax/04-matching-shapes.webp",
+                    thumb: "assets/game-gallery/vrelax/04-matching-shapes-thumb.webp"
                 }
-            ],
-            preview: {
-                label: "unity vr - xr lab",
-                html: `<div style="background:#0a0e1a;width:100%;height:100%;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px"><div style="color:#6478ff;font-size:9px;letter-spacing:3px;margin-bottom:4px">VR GAME LOBBY</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%"><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#129419;</div><div style="color:#c8d0ff;font-size:8px">Butterfly</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#128032;</div><div style="color:#c8d0ff;font-size:8px">Fish Tank</div></div><div style="background:#111320;border:1px solid rgba(100,120,255,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:20px;margin-bottom:4px">&#128640;</div><div style="color:#c8d0ff;font-size:8px">Space</div></div></div><div style="background:rgba(100,120,255,.1);border:1px solid rgba(100,120,255,.2);border-radius:20px;padding:5px 14px;font-size:9px;color:#6478ff;letter-spacing:1px">GAZE CONTROLLED</div></div>`
-            }
+            ]
         },
 
         naturalselection: {

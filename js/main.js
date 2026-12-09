@@ -158,6 +158,7 @@ const fitObs = new ResizeObserver((list) => list.forEach(({ target }) => target.
 
 function stageOf(key, e, after = "") {
     if (STAGE_VISUALS[key]) return `<div class="po-hero po-hero-fit">${STAGE_VISUALS[key]}</div>${after}`;
+    if (e.heroVideo) return videoStage(e, after);
     const img = e.heroImage || firstImage(e);
     if (!img) {
         if (VISUALS[key]) return `<div class="po-hero">${VISUALS[key]}</div>${after}`;
@@ -184,6 +185,30 @@ function stageOf(key, e, after = "") {
             </div>
             ${after}
         </div>`;
+}
+
+// A silent looping demo in the same frame; it waits for a press when the visitor prefers reduced motion.
+function videoStage(e, after) {
+    const v = e.heroVideo;
+    const sources = [v.webm && `<source src="${esc(v.webm)}" type="video/webm">`, v.mp4 && `<source src="${esc(v.mp4)}" type="video/mp4">`].filter(Boolean).join("");
+    return `
+        <div class="po-stage">
+            <div class="po-frame">
+                <div class="po-fbar">
+                    <span class="po-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="po-url">${esc(e.name)}</span>
+                    <span class="po-fbtns"><button class="po-fbtn" type="button" data-vid aria-pressed="${reduceMotion ? "false" : "true"}">${reduceMotion ? "Play" : "Pause"}</button></span>
+                </div>
+                <div class="po-view"><video class="po-video" muted loop playsinline preload="${reduceMotion ? "none" : "auto"}"${reduceMotion ? "" : " autoplay"} poster="${esc(v.poster || "")}" aria-label="${esc(v.label || e.name)}">${sources}</video></div>
+            </div>
+            ${after}
+        </div>`;
+}
+
+function toggleVideo(btn) {
+    const vid = btn.closest(".po-frame").querySelector("video");
+    if (vid.paused) { vid.play(); btn.textContent = "Pause"; btn.setAttribute("aria-pressed", "true"); }
+    else { vid.pause(); btn.textContent = "Play"; btn.setAttribute("aria-pressed", "false"); }
 }
 
 function toggleLive(btn) {
@@ -379,6 +404,7 @@ function openProject(key, trigger) {
 function closeProject() {
     if (po.hidden) return;
     closeZoom();
+    po.querySelectorAll("video").forEach((v) => v.pause());
     po.hidden = true;
     document.body.classList.remove("locked");
     returnFocus?.focus?.();
@@ -410,6 +436,8 @@ document.addEventListener("click", (ev) => {
     }
     const live = ev.target.closest("[data-live]");
     if (live) { toggleLive(live); return; }
+    const vid = ev.target.closest("[data-vid]");
+    if (vid) { toggleVideo(vid); return; }
     const opener = ev.target.closest("[data-open]");
     if (opener) { openProject(opener.dataset.open, opener); return; }
     const z = ev.target.closest("[data-zoom]");
