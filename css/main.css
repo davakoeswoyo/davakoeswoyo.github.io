@@ -242,6 +242,16 @@ main, .ft { position: relative; z-index: 1; }
 .term b { color: #8be0b4; font-weight: 400; }
 .term em { font-style: normal; color: var(--ink-3); }
 .sys-note { font-size: 11px; color: var(--ink-3); }
+/* Project-page version: sized by its content, with room under it for the facts card. */
+.po-hero.po-hero-fit { aspect-ratio: auto; }
+.po-hero-fit > .sys-lg { position: relative; inset: auto; text-align: left; gap: 22px; padding: clamp(22px, 3vw, 40px) clamp(20px, 3.5vw, 48px) 132px; font-size: 15px; }
+.sys-bar { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.sys-bar span:first-child { color: var(--accent); }
+.sys-lg .term { gap: 12px; }
+.sys-lg .term div { grid-template-columns: 1.4em minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: baseline; }
+.sys-lg .term em { text-align: right; }
+.sys-lg .term i { font-style: normal; color: var(--ink); justify-self: start; }
+.sys-lg .sys-note { font-size: 12px; }
 
 /* experiments: quieter rows */
 .rows { display: grid; }
@@ -396,6 +406,7 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 
 /* more projects, like "read next" on a blog */
 .po-more { display: grid; gap: 20px; padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.po-case + .po-more { border-top: 0; padding-top: 0; }
 .po-more-title { font-size: clamp(26px, 3vw, 36px); }
 .po-more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .po-more-card { display: grid; gap: 8px; align-content: start; padding: 0; border: 0; background: none; text-align: left; }
@@ -449,6 +460,10 @@ body.locked { overflow: hidden; }
 }
 
 @media (max-width: 820px) {
+    .po-hero-fit > .sys-lg { padding-bottom: 24px; font-size: 13px; }
+    .sys-bar { flex-direction: column; gap: 4px; }
+    .sys-lg .term div { grid-template-columns: 1.4em minmax(0, 1fr) auto; }
+    .sys-lg .term em { display: none; }
     :root { --hd-h: 60px; }
     .hd-nav { display: none; }
     .sec-head, .steps, .about, .po-cols { grid-template-columns: 1fr; }

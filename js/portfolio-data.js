@@ -419,27 +419,36 @@ window.portfolioData = {
         homeserver: {
             medium: "systems",
             name: "Home server",
-            oneLiner: `A self-hosted photo library, document archive and local LLM, private to my own network.`,
+            oneLiner: `My own server at home for photos, files, private AI and search, built and run by directing Claude Code.`,
+            role: ["Builder & operator", "Directing Claude Code within my rules"],
+            client: ["Myself", "The only user"],
+            clientLabel: "Built for",
             context: "Personal project · built with Claude Code",
             type: "Self-hosted infrastructure",
             year: "2026",
-            stack: ["Ubuntu", "Docker", "Tailscale", "PostgreSQL"],
-            descSections: [
-                {
-                    body: [
-                        `A self-hosted server running local LLM inference, an ~11,500-photo library migrated from an 86 GB Google Takeout with zero errors, and a document archive. Everything is private to a Tailscale network with no open ports.`,
-                        "Built and operated with Claude Code (AI-assisted)."
-                    ]
-                }
-            ],
-            roleSections: [
-                {
-                    body: [
-                        `<strong>Built and operated with Claude Code.</strong> Designed 16 health and alerting checks, including a dead-man's switch for the alerter itself.`,
-                        `After a power cut, found three services running on empty data because Docker started before the storage mounted. Took two backups first, recovered the data, and added a check and a boot-order fix.`
-                    ]
-                }
-            ],
+            timeline: ["Since October 2026", "Running every day"],
+            stack: ["Ubuntu", "Docker", "Tailscale", "Immich", "Ollama", "Claude Code"],
+            caseStudy: {
+                background: [
+                    `I built this server to learn how servers work. It started as 4 TB of extra storage shared with my computer over the network, and grew as I found more uses for it.`,
+                    `My 200 GB of Google storage was full and I didn't want to pay for more, so I set up my own photo library and drive. I also wanted to see how far an AI can be tuned on modest hardware, and <button class="po-inline" type="button" data-open="loom">Loom</button> needed an AI to write its summaries.`
+                ],
+                brief: `One machine with an Intel i5, 16 GB of memory and a 12 GB graphics card had to keep my photos and files, run AI privately, and look after itself: tell me when something breaks, and stay safe to leave running every day.`,
+                approach: [
+                    `I direct Claude Code, an AI coding agent, which configures the server. I decide what gets built and turn down what doesn't fit. It keeps a memory of its tasks and what comes next, and I keep that memory up to date.`,
+                    `It works inside rules I set: nothing is deleted without me, decisions already settled can't be reopened, and it can't run an admin (sudo) command until I've checked it and said yes.`,
+                    `Everything runs in Docker on Ubuntu. No ports are open on my router: I reach my services privately over Tailscale, and the game server goes through a tunnel.`
+                ],
+                highlights: [
+                    `My own photo library in Immich, now 11,773 photos (117 GB), started from an 86 GB Google Takeout imported without a single error.`,
+                    `Local AI with Ollama and Open WebUI, with private web search through SearXNG. It is also the AI behind Loom's summaries.`,
+                    `Image generation and the text AI share one 12 GB graphics card, with a proxy that swaps the card's memory between them.`,
+                    `16 health checks that alert me on Discord. A failed alert is saved to disk and sent again, because the alerter is most likely to break exactly when it has something to say, and a dead man's switch tells me if the alerter itself stops.`,
+                    `After a power cut, three services were running on empty data because Docker started before the storage drive was ready. I took two backups first, recovered the data, and added a check and a fix to the start-up order.`,
+                    `A file archive in copyparty, and a Minecraft server where Java and console players share one world.`
+                ],
+                result: `It has replaced Google Photos for my pictures and, through Loom, Google Keep for my notes. I can keep far more photos than my 200 GB plan allowed, it has run every day since October 2026, and it taught me how to run, secure and repair a server.`
+            },
             screens: [],
             preview: {}
         },

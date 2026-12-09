@@ -20,12 +20,31 @@ const VISUALS = {
     homeserver: `
         <div class="sys">
             <div class="term">
-                <div><b>&#9679;</b><span>photo library</span><em>11,500 photos</em></div>
-                <div><b>&#9679;</b><span>document archive</span><em>ok</em></div>
-                <div><b>&#9679;</b><span>local LLM</span><em>ok</em></div>
+                <div><b>&#9679;</b><span>photo library</span><em>11,773 photos</em></div>
+                <div><b>&#9679;</b><span>local AI &amp; search</span><em>ok</em></div>
+                <div><b>&#9679;</b><span>storage</span><em>1.1 of 4 TB</em></div>
                 <div><b>&#9679;</b><span>health &amp; alerting</span><em>16 checks</em></div>
             </div>
-            <p class="sys-note">Private to a Tailscale network, no open ports. Built and operated with Claude Code.</p>
+            <p class="sys-note">No open ports, reached privately over Tailscale. Built and run with Claude Code.</p>
+        </div>`
+};
+
+// Bigger visuals for the project page, where the card-sized one would float in empty space.
+const STAGE_VISUALS = {
+    homeserver: `
+        <div class="sys sys-lg">
+            <div class="sys-bar"><span>home server</span><span>Ubuntu &middot; i5-7600K &middot; RTX 3060 12 GB &middot; 16 GB RAM</span></div>
+            <div class="term">
+                <div><b>&#9679;</b><span>photo library</span><i>Immich</i><em>11,773 photos &middot; 117 GB</em></div>
+                <div><b>&#9679;</b><span>local AI</span><i>Ollama + Open WebUI</i><em>also runs Loom's summaries</em></div>
+                <div><b>&#9679;</b><span>private search</span><i>SearXNG</i><em>wired into the AI</em></div>
+                <div><b>&#9679;</b><span>image generation</span><i>Automatic1111</i><em>shares the 12 GB GPU</em></div>
+                <div><b>&#9679;</b><span>file archive</span><i>copyparty</i><em>Google Takeout files</em></div>
+                <div><b>&#9679;</b><span>game server</span><i>Minecraft</i><em>Java + console players</em></div>
+                <div><b>&#9679;</b><span>storage</span><i>4 TB drive</i><em>1.1 TB used</em></div>
+                <div><b>&#9679;</b><span>health checks</span><i>16 checks</i><em>alerts on Discord</em></div>
+            </div>
+            <p class="sys-note">No open ports, reached privately over Tailscale. Built and run with Claude Code.</p>
         </div>`
 };
 
@@ -140,6 +159,7 @@ const fitObs = new ResizeObserver((list) => list.forEach(({ target }) => target.
 function stageOf(key, e, after = "") {
     const img = e.heroImage || firstImage(e);
     if (!img) {
+        if (STAGE_VISUALS[key]) return `<div class="po-hero po-hero-fit">${STAGE_VISUALS[key]}</div>${after}`;
         if (VISUALS[key]) return `<div class="po-hero">${VISUALS[key]}</div>${after}`;
         if (e.heroHtml || e.preview?.html) return `<div class="po-hero"><div>${e.heroHtml || e.preview.html}</div></div>${after}`;
         return after;
