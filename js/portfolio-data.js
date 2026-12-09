@@ -6,6 +6,7 @@
 // Projects without caseStudy use descSections and roleSections instead.
 // Leave year empty to hide it. Adding an entry here is all the homepage needs.
 // liveEmbed: the live site allows being shown inside this page (Squarespace and logged-in apps don't).
+// cta: [label, link] for the main header button when there is no public liveUrl (e.g. a demo login by email).
 window.portfolioData = {
     work: {
         nasaru: {
@@ -339,25 +340,37 @@ window.portfolioData = {
         loom: {
             medium: "systems",
             name: "Loom",
-            oneLiner: `An offline-first notes app that keeps working with no connection and syncs cleanly when one returns.`,
-            context: "Personal project",
+            oneLiner: `My own notes app that works offline, with AI on my own home server that summarises notes and suggests links between them.`,
+            role: ["Designer & developer", "Directing a team of AI coding agents"],
+            client: ["Myself", "Used daily for meetings and notes"],
+            clientLabel: "Built for",
+            context: "Personal project · built with AI coding agents",
             type: "Notes app",
             year: "2026",
-            stack: ["React", "TypeScript", "Vite", "Supabase"],
-            liveUrl: "https://loom.davakoeswoyo.com",
-            descSections: [
-                {
-                    body: [
-                        `An offline-first notes app with a local read cache and a separate write queue, so it keeps working with no connection and reconciles when the connection returns.`,
-                        "Shipped to web, to desktop through Electron, and to Android as a PWA."
-                    ]
-                }
-            ],
-            roleSections: [
-                {
-                    body: `<strong>Solo developer.</strong> Designed and built the app and its sync model.`
-                }
-            ],
+            timeline: ["About 3 months", "July to October 2026, updated now and then"],
+            stack: ["React", "TypeScript", "Supabase", "Ollama", "Electron", "Claude Code"],
+            cta: ["Email me for a demo login", "mailto:davakswy@gmail.com?subject=Loom%20demo"],
+            caseStudy: {
+                background: [
+                    `I wanted to learn how to build a full app from start to finish, and how to connect an AI to one, while making something I would actually use every day.`,
+                    `I used Google Keep for my notes, but quick notes from meetings stayed messy and hard to read back. I like being precise about how my tools work, so I built my own.`
+                ],
+                brief: `A notes app for one person: fast to write in, working with or without a connection, and with an AI that turns rough notes into something readable, without my notes going to a cloud AI service.`,
+                approach: [
+                    `I specified the design and set the rules every AI agent had to follow: the notes are read from a copy on the device, every change goes through a queue, conflicts are never overwritten silently, and the AI only ever makes suggestions.`,
+                    `A coordinator AI handed out tasks to worker AI agents in parallel tracks, and I directed the work. I reviewed every change before it went in, asking for different views of it so I could see exactly what it would change.`,
+                    `The AI runs on <button class="po-inline" type="button" data-open="homeserver">my home server</button> through Ollama, so notes are summarised and searched without leaving hardware I control.`
+                ],
+                highlights: [
+                    `Write the raw note, and the AI writes a readable summary next to it. Once I edit the summary, later changes merge into it instead of overwriting my words.`,
+                    `The AI suggests links between notes based on their content and tags, plus tags and folders. Nothing is applied until I accept it.`,
+                    "Search that finds notes by meaning as well as by exact words.",
+                    `Desk collects everything with a due date and feeds it into my Google Calendar.`,
+                    `Works offline and syncs when the connection returns. If the same note changed in two places, it shows both versions and I choose.`,
+                    `One codebase running on the web, as a Windows desktop app and on Android.`
+                ],
+                result: `I use Loom every day for meetings and notes, and it has replaced Google Keep. The AI summaries turn my rough notes into something I can actually read back later. There is more I want to add when I find the time.`
+            },
             screens: [
                 {
                     label: "Notes",

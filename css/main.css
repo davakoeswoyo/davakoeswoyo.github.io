@@ -421,8 +421,9 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .po-case li { position: relative; padding-left: 22px; }
 .po-case li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--accent); }
 .po-case strong { color: var(--ink); font-weight: 400; }
-.po-case a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
-.po-case a:hover { text-decoration-color: var(--accent); }
+.po-case a, .po-inline { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.po-inline { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; }
+.po-case a:hover, .po-inline:hover { text-decoration-color: var(--accent); }
 .po-screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 .po-shot { display: grid; gap: 8px; background: none; border: 0; padding: 0; text-align: left; }
 .po-shot > span:first-child { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
