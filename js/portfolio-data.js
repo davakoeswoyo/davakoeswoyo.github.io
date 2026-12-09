@@ -270,25 +270,36 @@ window.portfolioData = {
         laia: {
             medium: "web",
             name: "Laïa",
-            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed and built on my own.`,
-            role: ["Designer & web developer", "Independent, design to launch"],
+            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed, coded and maintained by me.`,
+            role: ["Designer & web developer", "Plus search, analytics and Google profiles"],
             client: ["Laïa", "Uluwatu, Bali"],
             clientLabel: "Built for",
             context: "Independent · design to launch",
             type: "Brand website",
             year: "2026",
             timeline: ["About 6 weeks", "Late June to early August 2026"],
-            stack: ["HTML", "CSS", "JavaScript", "Vercel", "Custom design"],
+            stack: ["HTML", "CSS", "JavaScript", "Vercel", "GitHub", "Google Analytics", "Google Business Profile"],
             liveUrl: "https://laiabali.com",
             liveEmbed: true,
             caseStudy: {
-                background: `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`,
-                approach: `I designed the site and built it by hand in HTML, CSS and JavaScript, hosted on Vercel.`,
+                background: [
+                    `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`,
+                    `I built Laïa's first site in Squarespace. By 2026 it looked dated and guests found it hard to find their way around, so I rebuilt it from scratch with a fresher look and new photos.`
+                ],
+                brief: `The site had to show Laïa's services, explain what each of the three locations offers, and turn visitors into bookings on WhatsApp.`,
+                approach: [
+                    `I designed straight in code, as a clickable prototype on my pitch site, then moved Laïa off Squarespace to a private GitHub repository deployed on Vercel, and moved the domain to my own registrar account.`,
+                    `I wrote the copy, drafting it with AI from my own knowledge of each location, and had the Indonesian version translated with AI. I organised the photo shoot with the photographer, laid out where every photo goes, and had my family review the copy before launch.`,
+                    `Spas are competitive in this area, so I handled search optimisation myself, set up analytics to see where visitors come from and where they go, and created the Google Business profiles for all three businesses, which I still maintain.`
+                ],
                 highlights: [
                     `A page for each location with opening hours, menus and prices, and directions.`,
                     "One-tap booking on WhatsApp.",
-                    "The whole site in English and Indonesian."
-                ]
+                    `The whole site in English and Indonesian, with both versions declared to search engines.`,
+                    `Structured data and a sitemap that help Google understand Laïa and its locations.`,
+                    `Updates go live straight from GitHub, with no site builder in the way.`
+                ],
+                result: `Guests no longer complain that the site is confusing, it is far easier to maintain, and many more bookings now come in through it, helped by Laïa's ads pointing to it.`
             },
             screens: [
                 {
