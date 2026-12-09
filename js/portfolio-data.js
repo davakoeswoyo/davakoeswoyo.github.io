@@ -444,12 +444,24 @@ window.portfolioData = {
                     `Local AI with Ollama and Open WebUI, with private web search through SearXNG. It is also the AI behind Loom's summaries.`,
                     `Image generation and the text AI share one 12 GB graphics card, with a proxy that swaps the card's memory between them.`,
                     `16 health checks that alert me on Discord. A failed alert is saved to disk and sent again, because the alerter is most likely to break exactly when it has something to say, and a dead man's switch tells me if the alerter itself stops.`,
+                `A Discord thread connected to Claude Code on the server, where I can ask it quick questions, like what is left on its task list.`,
                     `After a power cut, three services were running on empty data because Docker started before the storage drive was ready. I took two backups first, recovered the data, and added a check and a fix to the start-up order.`,
                     `A file archive in copyparty, and a Minecraft server where Java and console players share one world.`
                 ],
                 result: `It has replaced Google Photos for my pictures and, through Loom, Google Keep for my notes. I can keep far more photos than my 200 GB plan allowed, it has run every day since October 2026, and it taught me how to run, secure and repair a server.`
             },
-            screens: [],
+            screens: [
+                {
+                    label: "Discord alerts after a power cut",
+                    image: "assets/site-gallery/homeserver/01-alerts.webp",
+                    thumb: "assets/site-gallery/homeserver/01-alerts-thumb.webp"
+                },
+                {
+                    label: "Asking the server for its task list",
+                    image: "assets/site-gallery/homeserver/02-thread.webp",
+                    thumb: "assets/site-gallery/homeserver/02-thread-thumb.webp"
+                }
+            ],
             preview: {}
         },
 

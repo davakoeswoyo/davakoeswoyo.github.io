@@ -50,9 +50,9 @@ const STAGE_VISUALS = {
 
 /* ---------- cards ---------- */
 function media(key, e) {
+    if (VISUALS[key] && !e.preview?.screenshotUrl) return VISUALS[key];
     const img = key === "ar" ? (e.heroImage || firstImage(e)) : cardImage(e);
     if (img) return `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">`;
-    if (VISUALS[key]) return VISUALS[key];
     if (e.heroHtml || e.preview?.html) return `<div class="wk-mock">${e.heroHtml || e.preview.html}</div>`;
     return `<div class="wk-empty">Screenshot coming soon</div>`;
 }
@@ -157,9 +157,9 @@ const LIVE_W = 1280;
 const fitObs = new ResizeObserver((list) => list.forEach(({ target }) => target.style.setProperty("--s", target.clientWidth / LIVE_W)));
 
 function stageOf(key, e, after = "") {
+    if (STAGE_VISUALS[key]) return `<div class="po-hero po-hero-fit">${STAGE_VISUALS[key]}</div>${after}`;
     const img = e.heroImage || firstImage(e);
     if (!img) {
-        if (STAGE_VISUALS[key]) return `<div class="po-hero po-hero-fit">${STAGE_VISUALS[key]}</div>${after}`;
         if (VISUALS[key]) return `<div class="po-hero">${VISUALS[key]}</div>${after}`;
         if (e.heroHtml || e.preview?.html) return `<div class="po-hero"><div>${e.heroHtml || e.preview.html}</div></div>${after}`;
         return after;
