@@ -444,7 +444,7 @@ window.portfolioData = {
                     `Local AI with Ollama and Open WebUI, with private web search through SearXNG. It is also the AI behind Loom's summaries.`,
                     `Image generation and the text AI share one 12 GB graphics card, with a proxy that swaps the card's memory between them.`,
                     `16 health checks that alert me on Discord. A failed alert is saved to disk and sent again, because the alerter is most likely to break exactly when it has something to say, and a dead man's switch tells me if the alerter itself stops.`,
-                `A Discord thread connected to Claude Code on the server, where I can ask it quick questions, like what is left on its task list.`,
+                    `A Discord thread connected to Claude Code on the server, where I can ask it quick questions, like what is left on its task list.`,
                     `After a power cut, three services were running on empty data because Docker started before the storage drive was ready. I took two backups first, recovered the data, and added a check and a fix to the start-up order.`,
                     `A file archive in copyparty, and a Minecraft server where Java and console players share one world.`
                 ],
@@ -467,39 +467,41 @@ window.portfolioData = {
 
         ar: {
             medium: "xr",
-            oneLiner: `A Unity package that lets students build interactive AR storybooks without writing the tooling.`,
+            oneLiner: `A Unity tool I designed and built so students can make interactive AR storybooks without first building their own tools.`,
             context: "XR Lab, Hanze UAS · solo graduation project",
             name: "AR Story Builder",
             type: "Unity Package - AR Storytelling Tool",
             year: "2024 - 2025",
-            stack: [
-                "Unity 6",
-                "C#",
-                "AR Foundation",
-                "Visual Scripting",
-                "Tool Design",
-                "Interaction Design",
-                "UX Research",
-                "Usability Testing",
-                "Documentation"
+            role: ["Designer, researcher & developer", "Solo graduation project"],
+            client: ["XR Lab, Hanze UAS", "Graduation client"],
+            timeline: ["About 6 months", "September 2024 to March 2025"],
+            stack: ["Unity 6", "C#", "AR Foundation", "Visual Scripting", "User interviews", "Usability testing"],
+            cta: [
+                "Read the design process (PDF)",
+                "assets/docs/dava-koeswoyo-ar-story-builder-design-process.pdf"
             ],
             heroImage: "assets/game-gallery/ar-story-builder/01-story-map.webp",
-            descSections: [
-                {
-                    body: [
-                        `<strong>Graduation project for XR Lab at Hanze University of Applied Sciences.</strong> I designed and built a Unity package that helps students create interactive AR storybooks without having to build the tooling from scratch. The package combines a visual-scripting Story Maker, reusable interaction systems, AR scene setup, templates, example scenes, and onboarding so developers can structure branching pages, attach visuals, and bring stories into AR faster.`,
-                        `The concept was shaped by desk research, interviews with Game Design and Game Technologies students, and multiple prototyping rounds. The final tool met the client's expectations and testers rated its ease of use and functionality between 7 and 9 out of 10, consistently valuing how much it streamlined the story-making process.`
-                    ]
-                }
-            ],
-            roleSections: [
-                {
-                    body: [
-                        `<strong>Solo designer, researcher, and Unity developer.</strong> I defined the design requirements, interviewed target users, translated the findings into the concept, and built the full prototype in Unity and C#. My work included the visual-scripting Story Maker, page data flow with ScriptableObjects, a Story Viewer prefab, an interaction manager with reusable interaction classes, AR scene integration, end-user onboarding, tooltips, templates, example stories, and installation/documentation support.`,
-                        `This project shows strengths in Unity tooling, AR Foundation integration, systems design, UX design, onboarding, research-driven iteration, and one-on-one usability testing.`
-                    ]
-                }
-            ],
+            caseStudy: {
+                background: [
+                    `The XR Lab at Hanze University of Applied Sciences helps teachers and students research and build with AR and VR. Its teachers wanted students to try AR as a way to tell stories.`,
+                    `I first worked on the idea during my internship at the lab in 2023, on an AR storybook where a reader's own drawings would appear in the story. For my graduation project the lab let me choose which part to take on, and I chose the tool students would use to build the stories.`
+                ],
+                brief: `Making an AR story meant building the tools first. No existing tool was made for it, so students needed real AR skills before they could even start on the story. This tool had to let university students with basic Unity skills, and no AR experience, build interactive AR storybooks and spend their time on the story.`,
+                approach: [
+                    `I started with research: desk research into AR storytelling, a review of six AR apps from IKEA Place to Pokémon Go, and interviews with nine Game Design and Game Technologies students about AR, how they learn and how they plan stories. Most of those who hadn't built in AR pointed to a lack of resources, hardware or opportunity, and said they would try it if that got easier.`,
+                    `From that I wrote 21 design requirements and set their priorities with the client. I sketched four concepts, scored them on a weighted matrix and chose one with the client: a visual map of the story combined with ready-made interactions.`,
+                    `I built it in three rounds and tested each one with students, one on one, while they thought aloud: three testers, then one, then eight in sessions of about an hour and a half. Each round changed the tool. The first made the Story Maker simpler and added explanations inside it, the second brought in AR, templates and more interactions, and the third added an installation guide, a full example story and reworked interactions.`
+                ],
+                highlights: [
+                    `A Story Maker built on Unity's visual scripting. Each page is a node, so the graph reads like a storyboard of the story's flow, branches included, and students add pages without writing code.`,
+                    `Ready-made interactions to drop onto any object, started by a tap, a shake of the phone or another object coming close, with effects from moving and rotating to changing colour. Every setting has a tooltip.`,
+                    `A photo interaction: the reader photographs their own drawing, and the story places an object on top of it to play with in the AR world.`,
+                    `An AR scene template, with onboarding that lets the reader place the story wherever they want in the room.`,
+                    `Empty templates, a scene layout that shows what to edit, a building blocks guide inside the graph, and a complete short AR story as an example.`,
+                    `An installation guide covering the prerequisites, setup, every feature, common problems and tips for building in AR.`
+                ],
+                result: `Testers rated its ease of use and functionality 7 to 9 out of 10, and several said better documentation would make it a 10. It met all but one of its design requirements and the client's expectations, and testers said it made building a story simpler. What they asked for next: clearer guides and more use of the 3D space around the reader. The whole process, with the research and test notes, is in my <a href="assets/docs/dava-koeswoyo-ar-story-builder-design-process.pdf" target="_blank" rel="noreferrer">design process document (PDF)</a>.`
+            },
             screens: [
                 {
                     label: "Story Maker graph",

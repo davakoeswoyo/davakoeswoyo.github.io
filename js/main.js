@@ -225,7 +225,10 @@ function headOf(e) {
     const eyebrow = [e.type, e.year].filter(Boolean).map(esc).join(" &middot; ");
     const acts = [];
     if (e.liveUrl) acts.push(`<a class="btn po-cta" href="${esc(e.liveUrl)}" target="_blank" rel="noreferrer">Visit the live site &#8599;</a>`);
-    else if (e.cta) acts.push(`<a class="btn po-cta" href="${esc(e.cta[1])}">${esc(e.cta[0])}</a>`);
+    else if (e.cta) {
+        const away = !e.cta[1].startsWith("mailto:");
+        acts.push(`<a class="btn po-cta" href="${esc(e.cta[1])}"${away ? ` target="_blank" rel="noreferrer"` : ""}>${esc(e.cta[0])}${away ? " &#8599;" : ""}</a>`);
+    }
     if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">Source on GitHub &#8599;</a>`);
     if ((e.screens || []).some((s) => s.image)) acts.push(`<button class="btn" type="button" data-jump="po-screens">See the screens &#8595;</button>`);
     return `
