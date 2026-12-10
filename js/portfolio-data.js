@@ -596,24 +596,55 @@ window.portfolioData = {
         naturalselection: {
             medium: "experiment",
             name: "Natural Selection AI",
-            oneLiner: `A Unity sandbox where organisms inherit sense, size and speed, compete for food and evolve.`,
-            context: "Coursework · Hanze UAS",
+            oneLiner: `A Unity sandbox for evolution experiments: organisms inherit sense, size and speed, compete for food, and the population changes over the generations.`,
+            context: "Coursework · Hanze UAS · solo",
             type: "Unity simulation",
-            year: "2023 - 2024",
-            stack: ["Unity", "C#", "NavMesh"],
+            year: "2024",
+            role: ["Solo developer", "Design, code and testing"],
+            clientLabel: "Made for",
+            client: ["Coursework", "Hanze UAS"],
+            timeline: ["Autumn 2024", "Updated in 2026"],
+            stack: ["Unity", "C#", "NavMesh", "ScriptableObjects", "CSV logging"],
             repoUrl: "https://github.com/davakoeswoyo/Natural-Selection-AI",
-            descSections: [
+            heroVideo: {
+                webm: "assets/game-gallery/natural-selection/sim.webm",
+                mp4: "assets/game-gallery/natural-selection/sim.mp4",
+                poster: "assets/game-gallery/natural-selection/sim-poster.webp",
+                label: "One run of the simulation, with the live stats overlay"
+            },
+            caseStudy: {
+                background: [
+                    `I built Natural Selection AI on my own as a coursework project at Hanze University of Applied Sciences. I wanted an environment for experiments: change something about the world, see what happens to the population, and find out where its traits end up after a while.`,
+                    `In 2026 I reopened it to go through the code, make experiments quicker to set up and put it on GitHub.`
+                ],
+                brief: `Each organism has three traits, and each is a trade-off. Sense is how far it can detect food or prey, size decides whether it can eat smaller organisms, and speed is how fast it gets anywhere. All three cost energy, so a sharper, bigger, faster organism also has to eat more to stay alive.`,
+                approach: [
+                    `Organisms wander the platform on Unity's NavMesh until they sense food or a smaller organism, then go for the nearest. Eating gives energy. With enough saved up, an organism produces a child and gives up part of its energy to do it, and at zero energy it dies.`,
+                    `A child inherits its parent's traits with a small mutation, drawn from a normal distribution around each value. The cost of living is sense × size³ × speed² ÷ 2 per second, so size and speed get expensive quickly. A switch swaps that for a flat cost, and each trait can be turned off, so one trait can be tested at a time.`,
+                    `Every setting has an explanation in the Unity editor: starting population and energy, how much traits mutate, the energy it takes to reproduce, how much bigger an organism must be to eat another, how fast food appears, and a few seconds of protection for newborns. Every birth is written to a CSV file with its traits and the population, so a run can be charted afterwards.`,
+                    `When I reopened it in 2026, I moved the settings into preset files, added 17 ready-made experiments and built an overlay that charts the run while it plays.`
+                ],
+                highlights: [
+                    `An organism's colour shows its traits: red for sense, green for size and blue for speed, mixed in proportion, so you can watch the population shift.`,
+                    `Predation: an organism at least 30% bigger than another can eat it, which makes size a strategy as well as a cost.`,
+                    `Traits can be switched on and off, and the cost of living can be the trait formula or a flat rate, to isolate what's driving a result.`,
+                    `17 preset experiments, among them scarce food, giant predators, fast reproduction and mutation chaos, each a small change from a balanced default.`,
+                    `A live overlay with population, food, births and deaths, average traits, oldest age and generations, plus charts of population, food and traits over time.`
+                ],
+                result: `There's no winner. A run goes on until the population dies out or settles into a balance that sustains itself, and that can take a long time. I tested it with many different settings for the course. The code, the presets and how to run it are <a href="https://github.com/davakoeswoyo/Natural-Selection-AI" target="_blank" rel="noreferrer">on GitHub</a>.`
+            },
+            screens: [
                 {
-                    body: `A Unity simulation where simple organisms search for food, gain energy, reproduce and die. Children inherit slightly mutated traits, so populations shift as different traits become more or less useful.`
-                }
-            ],
-            roleSections: [
+                    label: "Early in a run: plenty of food",
+                    image: "assets/game-gallery/natural-selection/01-early-run.webp",
+                    thumb: "assets/game-gallery/natural-selection/01-early-run-thumb.webp"
+                },
                 {
-                    body: `<strong>Solo developer.</strong> Built the simulation and its configurable experiments.`
+                    label: "Later in the same run: food is scarce and organisms are bigger on average",
+                    image: "assets/game-gallery/natural-selection/02-later-run.webp",
+                    thumb: "assets/game-gallery/natural-selection/02-later-run-thumb.webp"
                 }
-            ],
-            screens: [],
-            preview: {}
+            ]
         },
 
         ramp: {

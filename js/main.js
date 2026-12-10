@@ -254,7 +254,7 @@ function headOf(e) {
         const away = !e.cta[1].startsWith("mailto:");
         acts.push(`<a class="btn po-cta" href="${esc(e.cta[1])}"${away ? ` target="_blank" rel="noreferrer"` : ""}>${esc(e.cta[0])}${away ? " &#8599;" : ""}</a>`);
     }
-    if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">Source on GitHub &#8599;</a>`);
+    if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">View the code on GitHub &#8599;</a>`);
     if ((e.screens || []).some((s) => s.image)) acts.push(`<button class="btn" type="button" data-jump="po-screens">See the screens &#8595;</button>`);
     return `
         <header class="po-head" data-toc="Overview">
