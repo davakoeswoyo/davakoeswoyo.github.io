@@ -163,7 +163,7 @@ function stageOf(key, e, after = "") {
     if (!img) {
         if (VISUALS[key]) return `<div class="po-hero">${VISUALS[key]}</div>${after}`;
         if (e.heroHtml || e.preview?.html) return `<div class="po-hero"><div>${e.heroHtml || e.preview.html}</div></div>${after}`;
-        return after;
+        return `<div class="po-nostage">${after}</div>`;
     }
     const pos = e.heroImagePosition ? ` style="object-position:${esc(e.heroImagePosition)}"` : "";
     const zoomAttrs = `data-zoom="${esc(img)}" data-cap="${esc(e.name)}"`;
@@ -188,9 +188,23 @@ function stageOf(key, e, after = "") {
 }
 
 // A silent looping demo in the same frame; it waits for a press when the visitor prefers reduced motion.
+// With `controls`, it's a narrated video instead: sound, the browser's own controls, nothing autoplays,
+// and the facts card sits below the frame so it doesn't cover the controls.
 function videoStage(e, after) {
     const v = e.heroVideo;
     const sources = [v.webm && `<source src="${esc(v.webm)}" type="video/webm">`, v.mp4 && `<source src="${esc(v.mp4)}" type="video/mp4">`].filter(Boolean).join("");
+    if (v.controls) return `
+        <div class="po-stage po-stage-talk">
+            <div class="po-frame">
+                <div class="po-fbar">
+                    <span class="po-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="po-url">${esc(v.title || e.name)}</span>
+                    <span class="po-fbtns">${v.note ? `<span class="po-fbtn po-fnote">${esc(v.note)}</span>` : ""}</span>
+                </div>
+                <div class="po-view"><video class="po-video po-video-talk" controls playsinline preload="metadata" poster="${esc(v.poster || "")}" aria-label="${esc(v.label || e.name)}">${sources}</video></div>
+            </div>
+            ${after}
+        </div>`;
     return `
         <div class="po-stage">
             <div class="po-frame">
@@ -254,7 +268,7 @@ function headOf(e) {
         const away = !e.cta[1].startsWith("mailto:");
         acts.push(`<a class="btn po-cta" href="${esc(e.cta[1])}"${away ? ` target="_blank" rel="noreferrer"` : ""}>${esc(e.cta[0])}${away ? " &#8599;" : ""}</a>`);
     }
-    if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">View the code on GitHub &#8599;</a>`);
+    if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl || e.cta ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">View the code on GitHub &#8599;</a>`);
     if ((e.screens || []).some((s) => s.image)) acts.push(`<button class="btn" type="button" data-jump="po-screens">See the screens &#8595;</button>`);
     return `
         <header class="po-head" data-toc="Overview">

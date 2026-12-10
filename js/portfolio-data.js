@@ -603,39 +603,42 @@ window.portfolioData = {
             role: ["Solo developer", "Design, code and testing"],
             clientLabel: "Made for",
             client: ["Coursework", "Hanze UAS"],
-            timeline: ["Autumn 2024", "Updated in 2026"],
-            stack: ["Unity", "C#", "NavMesh", "ScriptableObjects", "CSV logging"],
+            timeline: ["About 3 months", "August to November 2024, updated in 2026"],
+            stack: ["Unity", "C#", "NavMesh", "CSV + Excel", "ScriptableObjects"],
             repoUrl: "https://github.com/davakoeswoyo/Natural-Selection-AI",
             heroVideo: {
-                webm: "assets/game-gallery/natural-selection/sim.webm",
-                mp4: "assets/game-gallery/natural-selection/sim.mp4",
-                poster: "assets/game-gallery/natural-selection/sim-poster.webp",
-                label: "One run of the simulation, with the live stats overlay"
+                controls: true,
+                mp4: "assets/game-gallery/natural-selection/walkthrough.mp4",
+                poster: "assets/game-gallery/natural-selection/walkthrough-poster.webp",
+                title: "Walkthrough, with sound",
+                note: "10 min",
+                label: "My 10-minute walkthrough of the simulation and the tests I ran with it, narrated"
             },
             caseStudy: {
                 background: [
                     `I built Natural Selection AI on my own as a coursework project at Hanze University of Applied Sciences. I wanted an environment for experiments: change something about the world, see what happens to the population, and find out where its traits end up after a while.`,
-                    `In 2026 I reopened it to go through the code, make experiments quicker to set up and put it on GitHub.`
+                    `The course asked for the project, a video showing how I tested it (above, with my narration) and a toolbox explaining how anyone could rebuild it. In 2026 I reopened it to go through the code, make experiments quicker to set up and put it on GitHub.`
                 ],
-                brief: `Each organism has three traits, and each is a trade-off. Sense is how far it can detect food or prey, size decides whether it can eat smaller organisms, and speed is how fast it gets anywhere. All three cost energy, so a sharper, bigger, faster organism also has to eat more to stay alive.`,
+                brief: `Each organism has three traits, and each is a trade-off. Sense is how far it can detect food or danger, size decides who can eat whom, and speed is how fast it gets anywhere. All three cost energy, so a sharper, bigger, faster organism also has to eat more to stay alive.`,
                 approach: [
-                    `Organisms wander the platform on Unity's NavMesh until they sense food or a smaller organism, then go for the nearest. Eating gives energy. With enough saved up, an organism produces a child and gives up part of its energy to do it, and at zero energy it dies.`,
-                    `A child inherits its parent's traits with a small mutation, drawn from a normal distribution around each value. The cost of living is sense × size³ × speed² ÷ 2 per second, so size and speed get expensive quickly. A switch swaps that for a flat cost, and each trait can be turned off, so one trait can be tested at a time.`,
-                    `Every setting has an explanation in the Unity editor: starting population and energy, how much traits mutate, the energy it takes to reproduce, how much bigger an organism must be to eat another, how fast food appears, and a few seconds of protection for newborns. Every birth is written to a CSV file with its traits and the population, so a run can be charted afterwards.`,
-                    `When I reopened it in 2026, I moved the settings into preset files, added 17 ready-made experiments and built an overlay that charts the run while it plays.`
+                    `Each organism is run by its own simple AI with three choices: wander, go for food, or flee. It moves on Unity's NavMesh, eats food and any organism it's at least 30% bigger than, and runs from bigger ones that come within its senses. With enough energy saved up it produces a child and gives up part of its energy to do it, and at zero energy it dies.`,
+                    `A child inherits its parent's traits with a small mutation, drawn from a bell curve around each value, as in nature. The cost of living is sense × size³ × speed² ÷ 2 per second, so size and speed get expensive quickly. A switch swaps that for a flat cost, and each trait can be turned off, so one trait can be tested at a time.`,
+                    `All the settings live in one script with an explanation for each in the Unity editor, from starting population and traits to how much traits mutate and how fast food appears. Every birth is written to a CSV file with its traits and the population, which I charted in Excel, and the simulation can restart itself after a set time for as many runs as you want, so long tests run unattended.`,
+                    `I ran a first test of 20 minutes on the default settings, then three more setups, each repeated over many automatic runs: 15 runs of 20 minutes, five hours, for a single setup.`
                 ],
                 highlights: [
                     `An organism's colour shows its traits: red for sense, green for size and blue for speed, mixed in proportion, so you can watch the population shift.`,
-                    `Predation: an organism at least 30% bigger than another can eat it, which makes size a strategy as well as a cost.`,
-                    `Traits can be switched on and off, and the cost of living can be the trait formula or a flat rate, to isolate what's driving a result.`,
-                    `17 preset experiments, among them scarce food, giant predators, fast reproduction and mutation chaos, each a small change from a balanced default.`,
-                    `A live overlay with population, food, births and deaths, average traits, oldest age and generations, plus charts of population, food and traits over time.`
+                    `Default settings, 20 minutes: the population grew enormously, and the organisms got bigger and slower.`,
+                    `Second setup: every run spiked early and levelled off once the food it started with was gone, and no trait won out. The population kept a mix of strategies.`,
+                    `Third setup: with enough food to keep growing, the population kept climbing, speed slowly lost out and sizes stayed all over the place.`,
+                    `Last setup, with much wilder mutations in speed: the population boomed and crashed, every run grew bigger, and speed became useless. Many organisms ended up at the minimum speed and barely moved, which showed me a limit of the model: a mutation can't take a trait below 0.01.`,
+                    `In 2026 I added 17 preset experiments and a live overlay that charts population, food and average traits while a run plays.`
                 ],
-                result: `There's no winner. A run goes on until the population dies out or settles into a balance that sustains itself, and that can take a long time. I tested it with many different settings for the course. The code, the presets and how to run it are <a href="https://github.com/davakoeswoyo/Natural-Selection-AI" target="_blank" rel="noreferrer">on GitHub</a>.`
+                result: `There's no winner. A run goes on until the population dies out or settles into a balance that sustains itself. I kept the trait-based energy cost because it's closer to nature; with the flat cost, speed would have become the trait to have. What I'd add next is in my <a href="assets/docs/dava-koeswoyo-natural-selection-toolbox.pdf" target="_blank" rel="noreferrer">toolbox (PDF)</a>: organisms that learn instead of following fixed rules, a landscape with hills, trees and water instead of a flat plane, and more than one species. The code and presets are <a href="https://github.com/davakoeswoyo/Natural-Selection-AI" target="_blank" rel="noreferrer">on GitHub</a>.`
             },
             screens: [
                 {
-                    label: "Early in a run: plenty of food",
+                    label: "The 2026 version's live overlay, early in a run: plenty of food",
                     image: "assets/game-gallery/natural-selection/01-early-run.webp",
                     thumb: "assets/game-gallery/natural-selection/01-early-run-thumb.webp"
                 },
@@ -644,30 +647,46 @@ window.portfolioData = {
                     image: "assets/game-gallery/natural-selection/02-later-run.webp",
                     thumb: "assets/game-gallery/natural-selection/02-later-run-thumb.webp"
                 }
-            ]
+            ],
+            cta: ["Read the toolbox (PDF)", "assets/docs/dava-koeswoyo-natural-selection-toolbox.pdf"]
         },
 
         ramp: {
             medium: "experiment",
             name: "Ramp",
-            oneLiner: `A Unity mobile game for Android with score tracking and procedurally generated levels.`,
-            context: "Coursework · Hanze UAS · in revision",
+            oneLiner: `An endless runner for Android, inspired by Slope: steer a glowing ball down grid slopes by tapping either side of the screen.`,
+            context: "Coursework · Hanze UAS · solo",
             type: "Android game",
-            year: "2023 - 2024",
-            stack: ["Unity 6", "C#", "Android"],
+            year: "2024",
+            role: ["Solo developer", "Design, code and testing"],
+            clientLabel: "Made for",
+            client: ["Coursework", "Hanze UAS, mobile elective"],
+            timeline: ["About 10 weeks", "Finished in July 2024"],
+            stack: ["Unity", "C#", "Android", "URP", "Touch controls", "Playtesting"],
+            cta: ["Email me to try it", "mailto:davakswy@gmail.com?subject=Ramp"],
             repoUrl: "https://github.com/davakoeswoyo/Ramp",
-            descSections: [
-                {
-                    body: `A Unity 6 mobile game for Android with score tracking and procedurally generated levels and backgrounds. Currently being revised, with reworked movement.`
-                }
-            ],
-            roleSections: [
-                {
-                    body: `<strong>Solo developer.</strong> Designed and built the game.`
-                }
-            ],
-            screens: [],
-            preview: {}
+            caseStudy: {
+                background: [
+                    `Ramp comes from my mobile development elective at Hanze University of Applied Sciences, where the brief was to design and build a mobile game and get to know the mobile workflow and its UX problems.`,
+                    `As a kid I loved Slope, the browser game where you steer a ball down an endless run of neon slopes, and I always wanted a version for my phone. So I made one.`
+                ],
+                brief: `I set myself requirements for it: run smoothly on every supported device, keep the screen to what's essential, use touch controls you understand straight away, fit every screen size, and, because the course required ads, make any ad optional and worth something to the player.`,
+                approach: [
+                    `To steer, you touch the left or right half of the screen. A joystick would have cluttered the screen, and splitting it in half works the same on any phone size.`,
+                    `The level builds itself as you play: it picks the next section from a set of platforms, from jumps to stretches full of obstacles, and attaches it to the end of the last one. The background is built the same way, and every 20 platforms a boost pad speeds you up.`,
+                    `I made the grid look with a shader in Unity's Universal Render Pipeline, with one colour per meaning: blue for the world and the ball, green for jumps and red for blocks that kill you. HDR colours and bloom make it glow. Anti-aliasing and a fixed DPI made it noticeably sharper on phones without slowing it down.`,
+                    `Classmates and friends who study other things played it while I built it, and their feedback decided where the buttons and prompts went, their colours and what they said.`
+                ],
+                highlights: [
+                    "A single score on screen while you play, counting the distance you've covered.",
+                    `A tutorial prompt on the first platform that disappears once you hit your first boost pad.`,
+                    `Boosts you can feel: a "Speed up!" prompt and a wider camera view when you hit one.`,
+                    `A death screen with your score and high score, both saved on the phone, and Try again and Home buttons laid out after player feedback.`,
+                    `The only ads were optional: a few seconds after you crash you can watch one to carry on, with a boost to get you back to speed, or skip it. The ad service is switched off now, so that no longer works.`,
+                    `A title screen with your high score, a music toggle that's remembered, and a scrolling grid behind it, and every screen scales to fit the phone it's on.`
+                ],
+                result: `It met the requirements I set: it ran smoothly on the phones I tested it on, with a clean screen and simple controls. In 2026 I started moving it to Unity 6 but haven't finished, and I'd rather rebuild it from scratch at some point. If you'd like to play it, <a href="mailto:davakswy@gmail.com?subject=Ramp">email me</a> and I'll send you the game.`
+            }
         }
     }
 };
