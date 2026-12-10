@@ -687,6 +687,64 @@ window.portfolioData = {
                 ],
                 result: `It met the requirements I set: it ran smoothly on the phones I tested it on, with a clean screen and simple controls. In 2026 I started moving it to Unity 6 but haven't finished, and I'd rather rebuild it from scratch at some point. If you'd like to play it, <a href="mailto:davakswy@gmail.com?subject=Ramp">email me</a> and I'll send you the game.`
             }
+        },
+        biznify: {
+            medium: "experiment",
+            name: "Biznify",
+            oneLiner: `A serious game prototype that teaches business models: buy buildings on a world map and link them into a supply chain. Made by a team of five for a lector in sustainable business.`,
+            context: "Coursework · Hanze UAS · 5-person team",
+            type: "Serious Game - Business Education",
+            year: "2024",
+            role: ["UI/UX design & team management", "Client contact, Scrum and user testing"],
+            clientLabel: "Made for",
+            client: ["A lector in sustainable business", "Hanze UAS, through coursework"],
+            timeline: ["About 3 months", "Spring 2024, handed over in June"],
+            stack: ["Unity", "C#", "UI/UX design", "Miro", "Scrum", "GitHub", "Usability testing"],
+            repoUrl: "https://github.com/KGeri97/IWP",
+            caseStudy: {
+                background: [
+                    `Biznify was a team project at Hanze University of Applied Sciences. Five of us worked on it as Business Wizards, for a real client: a lector in sustainable business whose research is about designing business models.`,
+                    `His question was how a serious game could help people explore new business models.`
+                ],
+                brief: `We turned that into a design challenge: an interactive product that helps people in business understand business models, see how one change ripples through the rest, and come up with new ones. It was meant for business developers, entrepreneurs and business students in their third or fourth year.`,
+                approach: [
+                    `We started with desk research and interviews with the client and experts, and turned what we learned into design requirements: real examples, a model you can adapt to any business, a clear view of how each part affects the others, and an interface you understand without reading much. We ranked them with MoSCoW, voting with planning poker.`,
+                    `After a Lotus Blossom brainstorm each of us made concepts. I made two of the six. We scored them against the requirements in a weighted matrix and the client chose. The final concept wasn't mine, but I helped shape it into the game: a world map where you buy buildings and connect them into a value chain, so you can see how goods and value move between businesses.`,
+                    `I designed the UI and UX and built most of it into the game in Unity: the HUD, the buy menu, building mode, and the warehouse, assembly, factory and store buildings with a panel for each. After every test round I reworked it from the testers' feedback.`,
+                    `I was also the team's main contact with the client. I ran our Scrum, organised the team meetings and kept everyone going when we fell behind.`,
+                    `I set up the gameplay tests and found the people for them. Over the project 18 people played it: the client, our two coaches, five classmates in two demos, a business student twice, and nine business students and professionals in a structured session with set tasks. In think-aloud sessions we let people play without instructions and only helped once they were stuck.`
+                ],
+                highlights: [
+                    `A paper prototype first: the client moved pawns along supply routes on a printed world map, and we changed the idea with him before any code was written.`,
+                    `Three rounds in Unity: first, buildings passing goods along transfer lines; then the buildings you can buy, the HUD and the menus; then a reworked UI based on the tests.`,
+                    `An example chain to build: knife handles made in one place, blades in another, both shipped to an assembly building that turns them into knives.`,
+                    `Testing between rounds led to a controls screen, menus that work the same way, and letting players choose where to place a building instead of it landing at random.`,
+                    `The final tests showed what still needed work: players clicked the continents and waited, missed the build button and asked for a tutorial.`
+                ],
+                result: `The client really liked it: it did what he wanted, showing how a business model works by letting you build one. It wasn't finished, because we ran out of time before we could add revenue, real-world events that disrupt the chain and a working HUD (the one in the prototype is a placeholder). We handed over our recommendations for finishing it: a tutorial, more information on each building, a bigger build button and a delivery system that shows the logistics. The code is <a href="https://github.com/KGeri97/IWP" target="_blank" rel="noreferrer">on GitHub</a>.`
+            },
+            screens: [
+                {
+                    label: "The final prototype: a knife supply chain across Europe and Africa, with a factory's panel open",
+                    image: "assets/game-gallery/biznify/01-supply-chain.webp",
+                    thumb: "assets/game-gallery/biznify/01-supply-chain-thumb.webp"
+                },
+                {
+                    label: "Second round: picking a continent and buying a building",
+                    image: "assets/game-gallery/biznify/02-buy-buildings.webp",
+                    thumb: "assets/game-gallery/biznify/02-buy-buildings-thumb.webp"
+                },
+                {
+                    label: "First round: buildings passing goods along transfer lines",
+                    image: "assets/game-gallery/biznify/03-first-prototype.webp",
+                    thumb: "assets/game-gallery/biznify/03-first-prototype-thumb.webp"
+                },
+                {
+                    label: "The controls screen, added after testers didn't know how to move around the map",
+                    image: "assets/game-gallery/biznify/04-controls.webp",
+                    thumb: "assets/game-gallery/biznify/04-controls-thumb.webp"
+                }
+            ]
         }
     }
 };
