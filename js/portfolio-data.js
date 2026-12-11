@@ -102,6 +102,7 @@ window.portfolioData = {
                 ],
                 result: [
                     `Guests no longer complain that the site is confusing, it is far easier to maintain, and many more bookings now come in through it, helped by Laïa's ads pointing to it.`,
+                    `The site kept its visitors through the domain change: about 3,000 a month, as many as the old site had, even in a slow month across Bali.`,
                     `Since launch, Google has shown the site 20,200 times in search results, at an average position of 7.8, on the first page. The Google Business profiles I set up for Ungasan, Pecatu and Bingin each had between 4,500 and 5,300 interactions from July to early December 2026.`
                 ]
             },
