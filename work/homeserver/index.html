@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- Written by tools/build-pages.mjs from js/portfolio-data.js. Change the data, then run: node tools/build-pages.mjs -->
+<html lang="en" data-project="homeserver">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home server · Self-hosted infrastructure | Dava Koeswoyo</title>
+    <meta name="description" content="My own server at home for photos, files, private AI and search, built and run by directing Claude Code.">
+    <meta name="author" content="Dava Koeswoyo">
+    <link rel="canonical" href="https://davakoeswoyo.com/work/homeserver/">
+    <meta name="theme-color" content="#0e0a15">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Dava Koeswoyo">
+    <meta property="og:url" content="https://davakoeswoyo.com/work/homeserver/">
+    <meta property="og:title" content="Home server · Self-hosted infrastructure | Dava Koeswoyo">
+    <meta property="og:description" content="My own server at home for photos, files, private AI and search, built and run by directing Claude Code.">
+    <meta property="og:image" content="https://davakoeswoyo.com/assets/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dava Koeswoyo, web developer and systems builder">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Home server · Self-hosted infrastructure | Dava Koeswoyo">
+    <meta name="twitter:description" content="My own server at home for photos, files, private AI and search, built and run by directing Claude Code.">
+    <meta name="twitter:image" content="https://davakoeswoyo.com/assets/og-cover.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <link rel="preload" href="../../assets/fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/site-gallery/homeserver/01-alerts.webp" as="image">
+    <link rel="stylesheet" href="../../css/fonts.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    <script src="../../js/portfolio-data.js" defer></script>
+    <script src="../../js/project-view.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Home server · Self-hosted infrastructure",
+        "description": "My own server at home for photos, files, private AI and search, built and run by directing Claude Code.",
+        "url": "https://davakoeswoyo.com/work/homeserver/",
+        "image": "https://davakoeswoyo.com/assets/site-gallery/homeserver/01-alerts.webp",
+        "author": {
+            "@type": "Person",
+            "name": "Dava Koeswoyo",
+            "url": "https://davakoeswoyo.com/"
+        },
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "Dava Koeswoyo",
+            "url": "https://davakoeswoyo.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="po" id="po">
+        <header class="po-bar">
+            <a class="po-close" id="po-close" href="../../#work">&larr; All work</a>
+            <span class="po-ctx" id="po-ctx">Personal project</span>
+            <nav class="po-toc" id="po-toc" aria-label="Sections of this project"></nav>
+        </header>
+        <div class="po-scroll" id="po-scroll">
+            <main class="wrap po-in" id="po-in">
+
+                <div class="po-head" data-toc="Overview">
+                    <p class="po-eyebrow">Self-hosted infrastructure &middot; 2026</p>
+                    <h1 id="po-name">Home server</h1>
+                    <p class="po-lede">My own server at home for photos, files, private AI and search, built and run by directing Claude Code.</p>
+                    <div class="po-acts"><button class="btn" type="button" data-jump="po-screens">See the screens &#8595;</button></div>
+                </div><div class="po-hero po-hero-fit">
+            <div class="sys sys-lg">
+                <div class="sys-bar"><span>home server</span><span>Ubuntu &middot; i5-7600K &middot; RTX 3060 12 GB &middot; 16 GB RAM</span></div>
+                <div class="term" role="list">
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>photo library</span><i>Immich</i><em>11,773 photos &middot; 117 GB</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>local AI</span><i>Ollama + Open WebUI</i><em>also runs Loom's summaries</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>private search</span><i>SearXNG</i><em>wired into the AI</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>image generation</span><i>Automatic1111</i><em>shares the 12 GB GPU</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>file archive</span><i>copyparty</i><em>Google Takeout files</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>game server</span><i>Minecraft</i><em>Java + console players</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>storage</span><i>4 TB drive</i><em>1.1 TB used</em></div>
+                    <div role="listitem"><b aria-hidden="true">&#9679;</b><span>health checks</span><i>16 checks</i><em>alerts on Discord</em></div>
+                </div>
+                <p class="sys-note">No open ports, reached privately over Tailscale. Built and run with Claude Code.</p>
+            </div></div><dl class="po-spec"><div><dt>Role</dt><dd>Builder &amp; operator<small>Directing Claude Code within my rules</small></dd></div><div><dt>Built for</dt><dd>Myself<small>The only user</small></dd></div><div><dt>Timeline</dt><dd>Since October 2026<small>Running every day</small></dd></div><div><dt>Tools</dt><dd><span class="chips"><span>Ubuntu</span><span>Docker</span><span>Tailscale</span><span>Immich</span><span>Ollama</span><span>Claude Code</span></span></dd></div></dl><div class="po-case"><section data-toc="Background"><h2><span>01</span>Background</h2><div><p>I built this server to learn how servers work. It started as 4 TB of extra storage shared with my computer over the network, and grew as I found more uses for it.</p><p>My 200 GB of Google storage was full and I didn't want to pay for more, so I set up my own photo library and drive. I also wanted to see how far an AI can be tuned on modest hardware, and <button class="po-inline" type="button" data-open="loom">Loom</button> needed an AI to write its summaries.</p></div></section><section data-toc="The brief"><h2><span>02</span>The brief</h2><div><p>One machine with an Intel i5, 16 GB of memory and a 12 GB graphics card had to keep my photos and files, run AI privately, and look after itself: tell me when something breaks, and stay safe to leave running every day.</p></div></section><section data-toc="What I did"><h2><span>03</span>What I did</h2><div><p>I direct Claude Code, an AI coding agent, which configures the server. I decide what gets built and turn down what doesn't fit. It keeps a memory of its tasks and what comes next, and I keep that memory up to date.</p><p>It works inside rules I set: nothing is deleted without me, decisions already settled can't be reopened, and it can't run an admin (sudo) command until I've checked it and said yes.</p><p>Everything runs in Docker on Ubuntu. No ports are open on my router: I reach my services privately over Tailscale, and the game server goes through a tunnel.</p></div></section><section data-toc="Highlights"><h2><span>04</span>Highlights</h2><div><ul><li>My own photo library in Immich, now 11,773 photos (117 GB), started from an 86 GB Google Takeout imported without a single error.</li><li>Local AI with Ollama and Open WebUI, with private web search through SearXNG. It is also the AI behind Loom's summaries.</li><li>Image generation and the text AI share one 12 GB graphics card, with a proxy that swaps the card's memory between them.</li><li>16 health checks that alert me on Discord. A failed alert is saved to disk and sent again, because the alerter is most likely to break exactly when it has something to say, and a dead man's switch tells me if the alerter itself stops.</li><li>A Discord thread connected to Claude Code on the server, where I can ask it quick questions, like what is left on its task list.</li><li>After a power cut, three services were running on empty data because Docker started before the storage drive was ready. I took two backups first, recovered the data, and added a check and a fix to the start-up order.</li><li>A file archive in copyparty, and a Minecraft server where Java and console players share one world.</li></ul></div></section><section data-toc="Result"><h2><span>05</span>Result</h2><div><p>It has replaced Google Photos for my pictures and, through Loom, Google Keep for my notes. I can keep far more photos than my 200 GB plan allowed, it has run every day since October 2026, and it taught me how to run, secure and repair a server.</p></div></section></div><section id="po-screens" data-toc="Screens"><h2 class="po-screens-title">Screens</h2><div class="po-screens">
+                <button class="po-shot" type="button" data-zoom="../../assets/site-gallery/homeserver/01-alerts.webp" data-cap="Discord alerts after a power cut" aria-label="Enlarge: Discord alerts after a power cut">
+                    <span><img src="../../assets/site-gallery/homeserver/01-alerts-thumb.webp" alt="" loading="lazy"></span>
+                    <small>Discord alerts after a power cut</small>
+                </button>
+                <button class="po-shot" type="button" data-zoom="../../assets/site-gallery/homeserver/02-thread.webp" data-cap="Asking the server for its task list" aria-label="Enlarge: Asking the server for its task list">
+                    <span><img src="../../assets/site-gallery/homeserver/02-thread-thumb.webp" alt="" loading="lazy"></span>
+                    <small>Asking the server for its task list</small>
+                </button></div></section>
+                <section class="po-more" data-toc="More projects">
+                    <h2 class="po-more-title">More projects</h2>
+                    <div class="po-more-grid">
+                        <a class="po-more-card" href="../ar/">
+                            <span class="po-more-shot"><img src="../../assets/game-gallery/ar-story-builder/01-story-map-card.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="po-more-meta">Unity Package - AR Storytelling Tool &middot; 2024 - 2025</span>
+                            <span class="po-more-name">AR Story Builder</span>
+                            <span class="po-more-line">A Unity tool I designed and built so students can make interactive AR storybooks without first building their own tools.</span>
+                            <span class="po-more-go">View project &#8594;</span>
+                        </a>
+                        <a class="po-more-card" href="../vr/">
+                            <span class="po-more-shot"><img src="../../assets/game-gallery/vrelax/01-apple-finding-thumb.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="po-more-meta">Serious Game - Healthcare VR &middot; 2023 - 2024</span>
+                            <span class="po-more-name">VRelax: Injection Distraction</span>
+                            <span class="po-more-line">VR minigames played just by looking, to keep children distracted and still while a nurse gives them an injection.</span>
+                            <span class="po-more-go">View project &#8594;</span>
+                        </a>
+                        <a class="po-more-card" href="../naturalselection/">
+                            <span class="po-more-shot"><img src="../../assets/game-gallery/natural-selection/01-early-run-thumb.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="po-more-meta">Unity simulation &middot; 2024</span>
+                            <span class="po-more-name">Natural Selection AI</span>
+                            <span class="po-more-line">A Unity sandbox for evolution experiments: organisms inherit sense, size and speed, compete for food, and the population changes over the generations.</span>
+                            <span class="po-more-go">View project &#8594;</span>
+                        </a></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zoom-cap" hidden>
+        <button class="zoom-close" id="zoom-close" type="button">Close</button>
+        <img id="zoom-img" alt="">
+        <p id="zoom-cap"></p>
+    </div>
+</body>
+</html>

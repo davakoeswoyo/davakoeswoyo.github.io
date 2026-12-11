@@ -353,6 +353,7 @@ main, .ft { position: relative; z-index: 1; }
 .po-bar { display: flex; align-items: center; gap: 18px; padding: 0 var(--gutter); height: var(--hd-h); border-bottom: 1px solid var(--line); flex: none; }
 .po-close { background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; min-height: 40px; font-size: 12.5px; }
 .po-close:hover { border-color: var(--accent); }
+a.po-close { display: inline-flex; align-items: center; text-decoration: none; }
 .po-ctx { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .po-scroll { overflow-y: auto; flex: 1; overscroll-behavior: contain; }
 .po-in { padding-block: clamp(32px, 5vw, 64px) 96px; display: grid; gap: clamp(28px, 4vw, 48px); }
@@ -380,7 +381,7 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .po-head { display: grid; gap: 20px; }
 .po-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .po-eyebrow::before { content: ""; flex: none; width: 32px; height: 1px; background: currentColor; }
-.po-head h2 { font-size: clamp(44px, 7.6vw, 116px); line-height: 0.94; letter-spacing: -0.028em; }
+.po-head h1, .po-head h2 { font-size: clamp(44px, 7.6vw, 116px); line-height: 0.94; letter-spacing: -0.028em; }
 .po-lede { font-family: var(--serif); font-size: clamp(19px, 2vw, 26px); line-height: 1.42; color: var(--ink-2); max-width: 42ch; }
 .po-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 .po-cta { background: var(--ink); border-color: var(--ink); color: var(--bg); }
@@ -461,7 +462,7 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .po-case + .po-more { border-top: 0; padding-top: 0; }
 .po-more-title { font-size: clamp(26px, 3vw, 36px); }
 .po-more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.po-more-card { display: grid; gap: 8px; align-content: start; padding: 0; border: 0; background: none; text-align: left; }
+.po-more-card { display: grid; gap: 8px; align-content: start; padding: 0; border: 0; background: none; text-align: left; text-decoration: none; }
 .po-more-card > span { display: block; }
 .po-more-shot { position: relative; container-type: inline-size; aspect-ratio: 16 / 10; margin-bottom: 8px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); transition: border-color 0.25s; }
 .po-more-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s var(--ease); }
@@ -476,8 +477,8 @@ button.po-hero { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 /* case study: numbered sections with the label beside the text */
 .po-case { display: grid; border-top: 1px solid var(--line); }
 .po-case section { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: clamp(20px, 4vw, 64px); padding: clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--line); }
-.po-case h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; display: grid; gap: 8px; align-content: start; }
-.po-case h3 span { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--accent); }
+.po-case h2, .po-case h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; display: grid; gap: 8px; align-content: start; }
+.po-case h2 span, .po-case h3 span { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--accent); }
 .po-case p, .po-case li { font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
 .po-case p + p { margin-top: 12px; }
 .po-case ul { list-style: none; display: grid; gap: 12px; }

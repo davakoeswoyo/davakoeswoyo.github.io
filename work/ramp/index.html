@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Written by tools/build-pages.mjs from js/portfolio-data.js. Change the data, then run: node tools/build-pages.mjs -->
+<html lang="en" data-project="ramp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ramp · Android game | Dava Koeswoyo</title>
+    <meta name="description" content="An endless runner for Android, inspired by Slope: steer a glowing ball down grid slopes by tapping either side of the screen.">
+    <meta name="author" content="Dava Koeswoyo">
+    <link rel="canonical" href="https://davakoeswoyo.com/work/ramp/">
+    <meta name="theme-color" content="#0e0a15">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Dava Koeswoyo">
+    <meta property="og:url" content="https://davakoeswoyo.com/work/ramp/">
+    <meta property="og:title" content="Ramp · Android game | Dava Koeswoyo">
+    <meta property="og:description" content="An endless runner for Android, inspired by Slope: steer a glowing ball down grid slopes by tapping either side of the screen.">
+    <meta property="og:image" content="https://davakoeswoyo.com/assets/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dava Koeswoyo, web developer and systems builder">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ramp · Android game | Dava Koeswoyo">
+    <meta name="twitter:description" content="An endless runner for Android, inspired by Slope: steer a glowing ball down grid slopes by tapping either side of the screen.">
+    <meta name="twitter:image" content="https://davakoeswoyo.com/assets/og-cover.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <link rel="preload" href="../../assets/fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../css/fonts.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    <script src="../../js/portfolio-data.js" defer></script>
+    <script src="../../js/project-view.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Ramp · Android game",
+        "description": "An endless runner for Android, inspired by Slope: steer a glowing ball down grid slopes by tapping either side of the screen.",
+        "url": "https://davakoeswoyo.com/work/ramp/",
+        "author": {
+            "@type": "Person",
+            "name": "Dava Koeswoyo",
+            "url": "https://davakoeswoyo.com/"
+        },
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "Dava Koeswoyo",
+            "url": "https://davakoeswoyo.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="po" id="po">
+        <header class="po-bar">
+            <a class="po-close" id="po-close" href="../../#work">&larr; All work</a>
+            <span class="po-ctx" id="po-ctx">Coursework · Hanze UAS · solo</span>
+            <nav class="po-toc" id="po-toc" aria-label="Sections of this project"></nav>
+        </header>
+        <div class="po-scroll" id="po-scroll">
+            <main class="wrap po-in" id="po-in">
+
+                <div class="po-head" data-toc="Overview">
+                    <p class="po-eyebrow">Android game &middot; 2024</p>
+                    <h1 id="po-name">Ramp</h1>
+                    <p class="po-lede">An endless runner for Android, inspired by Slope: steer a glowing ball down grid slopes by tapping either side of the screen.</p>
+                    <div class="po-acts"><a class="btn po-cta" href="mailto:davakswy@gmail.com?subject=Ramp">Email me to try it</a><a class="btn" href="https://github.com/davakoeswoyo/Ramp" target="_blank" rel="noreferrer">View the code on GitHub &#8599;</a></div>
+                </div><div class="po-nostage"><dl class="po-spec"><div><dt>Role</dt><dd>Solo developer<small>Design, code and testing</small></dd></div><div><dt>Made for</dt><dd>Coursework<small>Hanze UAS, mobile elective</small></dd></div><div><dt>Timeline</dt><dd>About 10 weeks<small>Finished in July 2024</small></dd></div><div><dt>Tools</dt><dd><span class="chips"><span>Unity</span><span>C#</span><span>Android</span><span>URP</span><span>Touch controls</span><span>Playtesting</span></span></dd></div></dl></div><div class="po-case"><section data-toc="Background"><h2><span>01</span>Background</h2><div><p>Ramp comes from my mobile development elective at Hanze University of Applied Sciences, where the brief was to design and build a mobile game and get to know the mobile workflow and its UX problems.</p><p>As a kid I loved Slope, the browser game where you steer a ball down an endless run of neon slopes, and I always wanted a version for my phone. So I made one.</p></div></section><section data-toc="The brief"><h2><span>02</span>The brief</h2><div><p>I set myself requirements for it: run smoothly on every supported device, keep the screen to what's essential, use touch controls you understand straight away, fit every screen size, and, because the course required ads, make any ad optional and worth something to the player.</p></div></section><section data-toc="What I did"><h2><span>03</span>What I did</h2><div><p>To steer, you touch the left or right half of the screen. A joystick would have cluttered the screen, and splitting it in half works the same on any phone size.</p><p>The level builds itself as you play: it picks the next section from a set of platforms, from jumps to stretches full of obstacles, and attaches it to the end of the last one. The background is built the same way, and every 20 platforms a boost pad speeds you up.</p><p>I made the grid look with a shader in Unity's Universal Render Pipeline, with one colour per meaning: blue for the world and the ball, green for jumps and red for blocks that kill you. HDR colours and bloom make it glow. Anti-aliasing and a fixed DPI made it noticeably sharper on phones without slowing it down.</p><p>Classmates and friends who study other things played it while I built it, and their feedback decided where the buttons and prompts went, their colours and what they said.</p></div></section><section data-toc="Highlights"><h2><span>04</span>Highlights</h2><div><ul><li>A single score on screen while you play, counting the distance you've covered.</li><li>A tutorial prompt on the first platform that disappears once you hit your first boost pad.</li><li>Boosts you can feel: a "Speed up!" prompt and a wider camera view when you hit one.</li><li>A death screen with your score and high score, both saved on the phone, and Try again and Home buttons laid out after player feedback.</li><li>The only ads were optional: a few seconds after a crash you could watch one to carry on, with a boost to get back to speed, or skip it.</li><li>A title screen with your high score, a music toggle that's remembered, and a scrolling grid behind it, and every screen scales to fit the phone it's on.</li></ul></div></section><section data-toc="Result"><h2><span>05</span>Result</h2><div><p>It met the requirements I set: it ran smoothly on the phones I tested it on, with a clean screen and simple controls. If you'd like to play it, <a href="mailto:davakswy@gmail.com?subject=Ramp">email me</a> and I'll send you the game.</p></div></section></div>
+                <section class="po-more" data-toc="More projects">
+                    <h2 class="po-more-title">More projects</h2>
+                    <div class="po-more-grid">
+                        <a class="po-more-card" href="../biznify/">
+                            <span class="po-more-shot"><img src="../../assets/game-gallery/biznify/01-supply-chain-thumb.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="po-more-meta">Serious Game - Business Education &middot; 2024</span>
+                            <span class="po-more-name">Biznify</span>
+                            <span class="po-more-line">A serious game prototype that teaches business models: buy buildings on a world map and link them into a supply chain. Made by a team of five for a lector in sustainable business.</span>
+                            <span class="po-more-go">View project &#8594;</span>
+                        </a>
+                        <a class="po-more-card" href="../nasaru/">
+                            <span class="po-more-shot"><img src="../../assets/site-gallery/nasaru/01-home-thumb.webp" data-tall="../../assets/site-gallery/nasaru/01-home-card.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="po-more-meta">Nonprofit website &middot; 2026</span>
+                            <span class="po-more-name">Nasaru Child Foundation</span>
+                            <span class="po-more-line">A site for a children&#39;s education foundation in Tanzania to win supporters and take donations, designed and built on my own.</span>
+                            <span class="po-more-go">View project &#8594;</span>
+                        </a>
+                        <a class="po-more-card" href="../laia/">
+                            <span class="po-more-shot"><img src="../../assets/site-gallery/laia/01-home-thumb.webp" data-tall="../../assets/site-gallery/laia/01-home-card.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="po-more-meta">Brand website &middot; 2026</span>
+                            <span class="po-more-name">Laïa</span>
+                            <span class="po-more-line">A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed, coded and maintained by me.</span>
+                            <span class="po-more-go">View project &#8594;</span>
+                        </a></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zoom-cap" hidden>
+        <button class="zoom-close" id="zoom-close" type="button">Close</button>
+        <img id="zoom-img" alt="">
+        <p id="zoom-cap"></p>
+    </div>
+</body>
+</html>
