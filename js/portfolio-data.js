@@ -94,7 +94,16 @@ window.portfolioData = {
                     `Structured data and a sitemap that help Google understand Laïa and its locations.`,
                     `Updates go live straight from GitHub, with no site builder in the way.`
                 ],
-                result: `Guests no longer complain that the site is confusing, it is far easier to maintain, and many more bookings now come in through it, helped by Laïa's ads pointing to it.`
+                figures: [
+                    ["1,800", "clicks from Google Search, August to November 2026"],
+                    ["8.9%", "of people who saw Laïa on Google clicked through"],
+                    ["14,586", "calls, directions and bookings from the three Google profiles, July to early December 2026"],
+                    ["100", "Lighthouse performance score on desktop (96 on phones), and 100 for SEO"]
+                ],
+                result: [
+                    `Guests no longer complain that the site is confusing, it is far easier to maintain, and many more bookings now come in through it, helped by Laïa's ads pointing to it.`,
+                    `Since launch, Google has shown the site 20,200 times in search results, at an average position of 7.8, on the first page. The Google Business profiles I set up for Ungasan, Pecatu and Bingin each had between 4,500 and 5,300 interactions from July to early December 2026.`
+                ]
             },
             screens: [
                 {
@@ -163,6 +172,10 @@ window.portfolioData = {
                     `A blog with categories and an article layout that opens with a list of what each article covers.`,
                     "Treatment pages set up for local searches, such as cupping in Sneek.",
                     `A contact form that asks what the question is about, so each message arrives with its topic.`
+                ],
+                figures: [
+                    ["98", "Lighthouse performance score, on phones and on desktop"],
+                    ["100", "Lighthouse scores for accessibility, best practices and SEO"]
                 ],
                 result: `The site went live in January 2026 and gave the practice its first home beyond Instagram, with its treatments, prices, products and blog in one place.`
             },
