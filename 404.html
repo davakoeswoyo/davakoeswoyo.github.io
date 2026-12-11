@@ -5,89 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page not found - Dava Koeswoyo</title>
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0e0a15">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="stylesheet" href="/css/fonts.css">
     <style>
+        /* Paths start at the root: this page answers for any missing address. Colours match css/main.css. */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg: #0f0a18;
-            --ink: #faf7ff;
-            --ink3: #a394c8;
-            --vlight: #c4b0ff;
-            --serif: "Hedvig Letters Serif", Georgia, serif;
-            --mono: "Martian Mono", ui-monospace, monospace;
+            color-scheme: dark;
+            --bg: #0e0a15;
+            --line-2: rgba(214, 202, 239, 0.22);
+            --ink: #f6f2fb;
+            --ink-2: #cdc3df;
+            --accent: #c4b0ff;
+            --violet: #7c3aed;
+            --serif: "Hedvig Letters Serif", Georgia, "Times New Roman", serif;
+            --mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
         }
 
         body {
             min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 26px;
-            padding: 48px 24px;
-            text-align: center;
-            font-family: var(--mono);
+            display: grid;
+            align-content: center;
+            justify-items: start;
+            gap: 22px;
+            padding: 48px clamp(16px, 8vw, 120px);
+            font: 400 15px/1.65 var(--mono);
+            font-variation-settings: "wdth" 87.5;
             color: var(--ink);
+            -webkit-font-smoothing: antialiased;
             background:
-                radial-gradient(circle at 50% 108%, rgba(164, 116, 255, 0.16), transparent 36%),
-                linear-gradient(180deg, #0b0712 0%, #100918 40%, #160d21 100%);
+                radial-gradient(ellipse 60% 50% at 24% 52%, rgba(14, 10, 21, 0.72), rgba(14, 10, 21, 0) 76%),
+                linear-gradient(90deg, rgba(14, 10, 21, 0.8) 0%, rgba(14, 10, 21, 0.5) 50%, rgba(14, 10, 21, 0.12) 100%),
+                url("/assets/light/light-landscape.webp") 70% 50% / cover no-repeat,
+                var(--bg);
+        }
+        @media (orientation: portrait) {
+            body {
+                background:
+                    linear-gradient(180deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.72) 60%, rgba(14, 10, 21, 0.5) 100%),
+                    url("/assets/light/light-portrait.webp") 50% 40% / cover no-repeat,
+                    var(--bg);
+            }
         }
 
         .code {
-            font-size: 11px;
-            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11.5px;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--vlight);
+            color: var(--accent);
         }
+        .code::before { content: ""; width: 32px; height: 1px; background: currentColor; }
 
         h1 {
             font-family: var(--serif);
             font-weight: 400;
-            font-size: clamp(48px, 12vw, 92px);
-            line-height: 1;
+            font-size: clamp(48px, 9vw, 116px);
+            line-height: 0.95;
+            letter-spacing: -0.025em;
+            text-shadow: 0 2px 18px rgba(14, 10, 21, 0.6), 0 10px 70px rgba(14, 10, 21, 0.7);
         }
 
-        h1 em { font-style: italic; color: var(--vlight); }
-
-        p {
-            max-width: 46ch;
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--ink3);
-        }
+        p { max-width: 44ch; color: var(--ink-2); text-shadow: 0 1px 2px rgba(14, 10, 21, 0.8); }
 
         a {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            margin-top: 6px;
-            padding: 14px 26px;
-            border: 1px solid rgba(167, 139, 250, 0.3);
+            min-height: 46px;
+            margin-top: 8px;
+            padding: 12px 22px;
+            border: 1px solid var(--violet);
             border-radius: 999px;
-            background: rgba(124, 58, 237, 0.08);
-            color: var(--ink);
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            background: var(--violet);
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 0.02em;
             text-decoration: none;
-            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+            transition: background 0.2s, border-color 0.2s;
         }
-
-        a:hover {
-            border-color: rgba(167, 139, 250, 0.5);
-            background: rgba(124, 58, 237, 0.14);
-            transform: translateY(-1px);
-        }
-
-        a:focus-visible { outline: 2px solid var(--vlight); outline-offset: 3px; }
+        a:hover { background: #8b4cf6; border-color: #8b4cf6; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     </style>
 </head>
 <body>
-    <div class="code">Error 404</div>
-    <h1>Lost in <em>the void.</em></h1>
-    <p>That page does not exist - it may have moved, or the link may be out of date.</p>
-    <a href="/">Back to the portfolio <span aria-hidden="true">&rarr;</span></a>
+    <main style="display: contents">
+        <p class="code">Error 404</p>
+        <h1>Lost in the void.</h1>
+        <p>That page doesn't exist. It may have moved, or the link may be out of date.</p>
+        <a href="/">Back to the portfolio <span aria-hidden="true">&rarr;</span></a>
+    </main>
 </body>
 </html>
