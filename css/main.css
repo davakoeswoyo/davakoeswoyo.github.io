@@ -24,8 +24,6 @@
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     /* a long, soft landing for things that move into place */
     --out: cubic-bezier(0.16, 1, 0.3, 1);
-    /* the hero's shade along its foot; the strip under the hero carries it on, so nothing steps while the strip's band comes in */
-    --edge-shade: linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.28) 40%, rgba(14, 10, 21, 0) 64%);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -147,16 +145,15 @@ main, .ft { position: relative; z-index: 1; }
     pointer-events: none;
     background:
         radial-gradient(ellipse 68% 54% at 26% 50%, rgba(14, 10, 21, 0.66), rgba(14, 10, 21, 0) 74%),
-        var(--edge-shade);
+        linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.28) 40%, rgba(14, 10, 21, 0) 64%);
 }
 /* phones and portrait tablets: the light sits behind the text column, so the shade covers it */
 @media (max-width: 600px), (orientation: portrait) and (max-width: 1000px) {
-    :root { --edge-shade: linear-gradient(90deg, rgba(14, 10, 21, 0.45) 0%, rgba(14, 10, 21, 0.2) 100%); }
     .hero::before {
         background:
             radial-gradient(ellipse 130% 19% at 50% 65%, rgba(14, 10, 21, 0.7), rgba(14, 10, 21, 0) 100%),
             radial-gradient(ellipse 90% 40% at 36% 55%, rgba(14, 10, 21, 0.6), rgba(14, 10, 21, 0) 100%),
-            var(--edge-shade);
+            linear-gradient(90deg, rgba(14, 10, 21, 0.45) 0%, rgba(14, 10, 21, 0.2) 100%);
     }
 }
 .hero .btn:not(.btn-p) { background: rgba(14, 10, 21, 0.72); }
@@ -212,9 +209,7 @@ main, .ft { position: relative; z-index: 1; }
 .lane small { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
 
 /* ---------- marquee ---------- */
-/* the band itself (fill and hairlines) is a layer of its own, so it can rise in over the hero's shade */
-.marquee { position: relative; isolation: isolate; overflow: hidden; background: var(--edge-shade); padding: 19px 0; }
-.marquee::before { content: ""; position: absolute; inset: 0; z-index: -1; border-block: 1px solid var(--line); background: var(--surface); }
+.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--surface); padding: 18px 0; }
 .marquee-in { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
 .marquee-item { display: flex; align-items: center; white-space: nowrap; }
@@ -573,14 +568,13 @@ body.locked { overflow: hidden; }
 /* ---------- motion (none of it for visitors who prefer less) ---------- */
 @media (prefers-reduced-motion: no-preference) {
     /* the hero: letters rise into each word from below an invisible line, which opens once they're in;
-       the line and buttons sharpen out of a blur; the lanes' band rises in, its top rule draws itself,
-       then the lanes' words rise one by one */
+       the line and buttons sharpen out of a blur; the lanes' top rule draws itself, then the lanes rise one by one */
     .hero-name > span { clip-path: inset(-0.4em -0.2em -0.26em -0.2em); animation: unclip 0.01s linear 2.6s both; }
     .hero-name::before { animation: fade-in 1.2s ease 1.6s both; }
     .hero-name .ch { animation: rise-in 1.6s var(--out) both; animation-delay: calc(0.3s + var(--i) * 60ms); }
     .hero-line { animation: sharpen 1.5s var(--out) 1.15s both; }
     .hero-actions { animation: sharpen 1.5s var(--out) 1.35s both; }
-    .lanes { border-top-color: transparent; animation: band-in 1.5s var(--out) 1.5s both; }
+    .lanes { border-top-color: transparent; }
     .lanes::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line-2); transform-origin: left; animation: draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1.7s both; }
     .lane { animation: rise-soft 1.4s var(--out) both; }
     .lane:nth-child(1) { animation-delay: 1.9s; }
@@ -600,8 +594,7 @@ body.locked { overflow: hidden; }
     .about-photo.rv img { scale: 1.08; transition: scale 2.2s var(--out) var(--rv-d, 0ms); }
     .about-photo.rv.is-in img { scale: 1; }
     .rv-now { transition: none !important; }
-    /* the strip under the hero: its band rises in together with the lanes' band, then its words slide in and settle into the scroll */
-    .marquee::before { animation: band-in 1.5s var(--out) 1.5s both; }
+    /* the strip under the hero: its words slide in after the lanes and settle into the scroll */
     .marquee-in { animation: strip-in 2.4s var(--out) 2.2s both; }
 
     /* a project's page comes in line by line: label, name, intro, buttons, then the window, then the facts */
@@ -640,7 +633,6 @@ body.locked { overflow: hidden; }
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes strip-in { from { opacity: 0; translate: 64px 0; } }
 @keyframes rise-soft { from { opacity: 0; translate: 0 26px; } }
-@keyframes band-in { from { opacity: 0; translate: 0 28px; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes settle { from { opacity: 0; scale: 0.97; } }
