@@ -595,9 +595,9 @@ body.locked { overflow: hidden; }
     .about-photo.rv img { scale: 1.08; transition: scale 2.2s var(--out) var(--rv-d, 0ms); }
     .about-photo.rv.is-in img { scale: 1; }
     .rv-now { transition: none !important; }
-    /* the strip under the hero: its band rises in after the lanes, then its words slide in and settle into the scroll */
-    .marquee { animation: band-in 1.5s var(--out) 2s both; }
-    .marquee-in { animation: strip-in 2.4s var(--out) 2.3s both; }
+    /* the strip under the hero: its band rises in together with the lanes' band, then its words slide in and settle into the scroll */
+    .marquee { animation: band-in 1.5s var(--out) 1.5s both; }
+    .marquee-in { animation: strip-in 2.4s var(--out) 2.2s both; }
 
     /* a project's page comes in line by line: label, name, intro, buttons, then the window, then the facts */
     html:not(.can-morph) .po { animation: fade-in 0.35s ease both; }
