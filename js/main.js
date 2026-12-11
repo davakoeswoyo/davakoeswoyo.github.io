@@ -588,11 +588,11 @@ function revealer(root, wait = () => 0) {
         const start = wait();
         due.forEach((en, n) => {
             const el = en.target;
-            const delay = start + Math.min(n, 6) * 90;
+            const delay = start + Math.min(n, 6) * 130;
             el.style.setProperty("--rv-d", `${delay}ms`);
             el.classList.add("is-in");
             io.unobserve(el);
-            el.querySelectorAll("[data-count]").forEach((num) => countUp(num, delay + 150));
+            el.querySelectorAll("[data-count]").forEach((num) => countUp(num, delay + 250));
         });
     }, { root, rootMargin: "0px 0px -8% 0px" });
 }
@@ -603,7 +603,7 @@ function reveals() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     // Anything already on screen waits for the hero's own entrance to finish first.
     const t0 = performance.now();
-    const io = revealer(null, () => Math.max(0, 1300 - (performance.now() - t0)));
+    const io = revealer(null, () => Math.max(0, 1900 - (performance.now() - t0)));
     const els = [...document.querySelectorAll(REVEAL)];
     // Hidden at once (no fade out first), then each one waits for its turn.
     els.forEach((el) => el.classList.add("rv", "rv-now"));
@@ -616,7 +616,7 @@ function watchCase() {
     caseWatch?.disconnect();
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     const t0 = performance.now();
-    caseWatch = revealer(poScroll, () => (performance.now() - t0 < 800 ? 550 : 0));
+    caseWatch = revealer(poScroll, () => (performance.now() - t0 < 1000 ? 700 : 0));
     poIn.querySelectorAll(".po-case > section, .po-screens-title, .po-shot, .po-more-title, .po-more-card").forEach((el) => {
         el.classList.add("rv");
         caseWatch.observe(el);
@@ -645,7 +645,7 @@ function countUp(el, delay = 0) {
     at(0);
     const t0 = performance.now() + delay;
     const tick = (now) => {
-        const p = Math.min(1, Math.max(0, (now - t0) / 1400));
+        const p = Math.min(1, Math.max(0, (now - t0) / 2000));
         if (p < 1) { at(1 - Math.pow(1 - p, 4)); requestAnimationFrame(tick); }
         else nodes.forEach((n, i) => { n.nodeValue = finals[i]; });
     };
