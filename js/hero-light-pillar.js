@@ -4,7 +4,8 @@
         bottomColor: "#ff9ffc",
         intensity: 1.05,
         rotationSpeed: 0.1,
-        interactive: false,
+        // How far the light leans toward the mouse (0 = not at all). Only on screens with a mouse.
+        lean: 1,
         glowAmount: 0.005,
         pillarWidth: 2.5,
         pillarHeight: 0.9,
@@ -21,6 +22,8 @@
     let bootToken = 0;
     // True while something covers the whole page (an open project); survives rebuilds.
     let pausedByPage = false;
+    // 1 = full brightness; the page dims the light as the hero scrolls away.
+    let dimLevel = 1;
 
     function detectQuality(quality) {
         const isMobileUserAgent = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -202,11 +205,10 @@
 
             uniform float uTime;
             uniform vec2 uResolution;
-            uniform vec2 uMouse;
+            uniform vec2 uShift;
             uniform vec3 uTopColor;
             uniform vec3 uBottomColor;
             uniform float uIntensity;
-            uniform bool uInteractive;
             uniform float uGlowAmount;
             uniform float uPillarWidth;
             uniform float uPillarHeight;
@@ -247,7 +249,7 @@
             }
 
             void main() {
-                vec2 uv = (vUv * 2.0 - 1.0) * vec2(uResolution.x / uResolution.y, 1.0);
+                vec2 uv = (vUv * 2.0 - 1.0) * vec2(uResolution.x / uResolution.y, 1.0) - uShift;
                 uv = vec2(
                     uPillarRotCos * uv.x - uPillarRotSin * uv.y,
                     uPillarRotSin * uv.x + uPillarRotCos * uv.y
@@ -258,11 +260,6 @@
 
                 float rotC = uRotCos;
                 float rotS = uRotSin;
-                if (uInteractive && (uMouse.x != 0.0 || uMouse.y != 0.0)) {
-                    float angle = uMouse.x * 6.283185;
-                    rotC = cos(angle);
-                    rotS = sin(angle);
-                }
 
                 vec3 col = vec3(0.0);
                 float t = 0.1;
@@ -332,31 +329,31 @@
         const uniforms = {
             time: uniform("uTime"),
             resolution: uniform("uResolution"),
-            mouse: uniform("uMouse"),
+            shift: uniform("uShift"),
             rotCos: uniform("uRotCos"),
-            rotSin: uniform("uRotSin")
+            rotSin: uniform("uRotSin"),
+            pillarRotCos: uniform("uPillarRotCos"),
+            pillarRotSin: uniform("uPillarRotSin"),
+            intensity: uniform("uIntensity")
         };
 
         const pillarRotationRadians = (config.pillarRotation * Math.PI) / 180;
         const topColor = parseColor(config.topColor);
         const bottomColor = parseColor(config.bottomColor);
         const size = { width: 0, height: 0 };
-        const mouse = { x: 0, y: 0 };
+        // Where the mouse is (target) and where the light has eased to so far (x, y), both -1 to 1.
+        const lean = { tx: 0, ty: 0, x: 0, y: 0 };
 
         gl.useProgram(program);
         // Constant for the lifetime of the program — set once, not per frame.
         gl.uniform3f(uniform("uTopColor"), topColor[0], topColor[1], topColor[2]);
         gl.uniform3f(uniform("uBottomColor"), bottomColor[0], bottomColor[1], bottomColor[2]);
-        gl.uniform1f(uniform("uIntensity"), config.intensity);
-        gl.uniform1i(uniform("uInteractive"), config.interactive ? 1 : 0);
         gl.uniform1f(uniform("uGlowAmount"), config.glowAmount);
         gl.uniform1f(uniform("uPillarWidth"), config.pillarWidth);
         gl.uniform1f(uniform("uPillarHeight"), config.pillarHeight);
         gl.uniform1f(uniform("uNoiseIntensity"), config.noiseIntensity);
         gl.uniform1f(uniform("uContrast"), config.contrast);
         gl.uniform1f(uniform("uFloor"), config.floor);
-        gl.uniform1f(uniform("uPillarRotCos"), Math.cos(pillarRotationRadians));
-        gl.uniform1f(uniform("uPillarRotSin"), Math.sin(pillarRotationRadians));
         gl.uniform1f(uniform("uWaveSin"), Math.sin(0.4));
         gl.uniform1f(uniform("uWaveCos"), Math.cos(0.4));
         gl.clearColor(0, 0, 0, 0);
@@ -384,31 +381,28 @@
         container.classList.add("light-pillar-ready");
 
         let isDestroyed = false;
-        let mouseMoveTimer = 0;
         let resizeTimer = 0;
+        const canLean = config.lean > 0
+            && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const onPointerMove = (event) => {
-            if (!config.interactive) {
-                return;
+            lean.tx = (event.clientX / window.innerWidth) * 2 - 1;
+            lean.ty = 1 - (event.clientY / window.innerHeight) * 2;
+        };
+        // The mouse left the window: drift back to the middle.
+        const onPointerOut = (event) => {
+            if (!event.relatedTarget) {
+                lean.tx = 0;
+                lean.ty = 0;
             }
-
-            if (mouseMoveTimer) {
-                return;
-            }
-
-            mouseMoveTimer = window.setTimeout(() => {
-                mouseMoveTimer = 0;
-            }, 16);
-
-            const rect = container.getBoundingClientRect();
-            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
         };
 
         let removeMediaListeners = [];
         let resizeObserver = null;
 
-        if (config.interactive) {
+        if (canLean) {
             window.addEventListener("pointermove", onPointerMove, { passive: true });
+            window.addEventListener("pointerout", onPointerOut, { passive: true });
         }
 
         let rafId = 0;
@@ -421,11 +415,24 @@
         let slowFrames = 0;
         let sampledFrames = 0;
 
+        // Ease toward the mouse over about half a second, whatever the frame rate.
+        function followMouse(deltaTime) {
+            const k = 1 - Math.exp(-Math.min(deltaTime, 100) / 450);
+            lean.x += (lean.tx - lean.x) * k;
+            lean.y += (lean.ty - lean.y) * k;
+        }
+
         function renderFrame() {
+            // The band drifts toward the mouse and tilts so the end nearest it rises or dips.
+            const amount = config.lean;
+            const tilt = pillarRotationRadians - lean.x * lean.y * 0.075 * amount;
             gl.uniform1f(uniforms.time, elapsed);
             gl.uniform1f(uniforms.rotCos, Math.cos(elapsed * 0.3));
             gl.uniform1f(uniforms.rotSin, Math.sin(elapsed * 0.3));
-            gl.uniform2f(uniforms.mouse, mouse.x, mouse.y);
+            gl.uniform2f(uniforms.shift, lean.x * 0.06 * amount, lean.y * 0.1 * amount);
+            gl.uniform1f(uniforms.pillarRotCos, Math.cos(tilt));
+            gl.uniform1f(uniforms.pillarRotSin, Math.sin(tilt));
+            gl.uniform1f(uniforms.intensity, config.intensity * dimLevel);
             gl.clear(gl.COLOR_BUFFER_BIT);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         }
@@ -436,7 +443,6 @@
             }
 
             isDestroyed = true;
-            window.clearTimeout(mouseMoveTimer);
             window.clearTimeout(resizeTimer);
             window.cancelAnimationFrame(rafId);
             window.removeEventListener("resize", onResize);
@@ -446,8 +452,9 @@
             document.removeEventListener("visibilitychange", onVisibilityChange);
             canvas.removeEventListener("webglcontextlost", onContextLost);
 
-            if (config.interactive) {
+            if (canLean) {
                 window.removeEventListener("pointermove", onPointerMove);
+                window.removeEventListener("pointerout", onPointerOut);
             }
 
             removeMediaListeners.forEach((removeListener) => removeListener());
@@ -488,6 +495,7 @@
             if (deltaTime >= frameTime - 1) {
                 elapsed += (Math.min(deltaTime, 100) / 1000) * speedPerSecond;
                 lastTime = currentTime;
+                if (canLean) followMouse(deltaTime);
                 renderFrame();
 
                 // If frames keep arriving late, drop resolution a step (down to half). The light
@@ -634,6 +642,11 @@
         resume() {
             pausedByPage = false;
             activeInstance?.resume();
+        },
+        // 0 to 1. The still picture (no WebGL) dims through a CSS variable.
+        dim(level) {
+            dimLevel = level;
+            document.getElementById("hero-pillar")?.style.setProperty("--still", String(level));
         }
     };
 

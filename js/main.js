@@ -11,6 +11,8 @@ const firstImage = (e) => e.screens?.find((s) => s.image)?.image || e.preview?.s
 const cardImage = (e) => e.cardImage || e.screens?.find((s) => s.image)?.thumb || e.preview?.screenshotUrl || firstImage(e);
 const tallImage = (e) => (e.medium === "web" ? e.preview?.screenshotUrl || "" : "");
 const canPan = !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+// The picture at the top of a project page, fetched early so it's there when the project opens.
+const stageSrc = (e) => (e.heroVideo ? e.heroVideo.poster : e.stageImage || e.heroImage || firstImage(e)) || "";
 
 // Projects without screenshots show how they work instead.
 const VISUALS = {
@@ -334,12 +336,17 @@ function moreOf(key) {
 /* The full case study: the facts card for skimmers, then five numbered sections. */
 const CASE_PARTS = [["background", "Background"], ["brief", "The brief"], ["approach", "What I did"], ["highlights", "Highlights"], ["result", "Result"]];
 
+// Headline numbers above the result text: [number, what it counts].
+const figuresOf = (figs = []) => figs.length
+    ? `<dl class="po-figs">${figs.map(([n, label]) => `<div><dt>${esc(label)}</dt><dd data-count>${esc(n)}</dd></div>`).join("")}</dl>` : "";
+
 function caseStudyOf(key, e) {
     const cs = e.caseStudy;
     const parts = CASE_PARTS.filter(([k]) => cs[k]?.length).map(([k, title], i) => {
-        const body = Array.isArray(cs[k]) && k === "highlights"
+        let body = Array.isArray(cs[k]) && k === "highlights"
             ? `<ul>${cs[k].map((h) => `<li>${h}</li>`).join("")}</ul>`
             : [].concat(cs[k]).map((p) => `<p>${p}</p>`).join("");
+        if (k === "result") body = figuresOf(cs.figures) + body;
         return `<section data-toc="${title}"><h3><span>${String(i + 1).padStart(2, "0")}</span>${title}</h3><div>${body}</div></section>`;
     }).join("");
     return `${headOf(e)}${stageOf(key, e, specOf(e))}<div class="po-case">${parts}</div>${screensOf(e)}${moreOf(key)}`;
@@ -403,9 +410,53 @@ const keyFromHash = () => {
 // Everything but the open layers: made inert so Tab and screen readers stay inside the project.
 const pageParts = () => [...document.body.children].filter((el) => el !== po && el !== zoom && el.tagName !== "SCRIPT");
 
-function openProject(key, trigger, fromHistory = false) {
+/* Opening a project: the card's screenshot grows into the project's browser window while the page
+   blurs away behind it, and closing shrinks it back into the card. Browsers without view
+   transitions, and visitors who prefer less motion, get the project straight away. */
+const canMorph = !reduceMotion && typeof document.startViewTransition === "function";
+document.documentElement.classList.toggle("can-morph", canMorph);
+const inView = (el) => {
+    const r = el?.getBoundingClientRect();
+    return !!r && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+};
+const cardShot = (key) => document.querySelector(`.wk-shot[data-open="${key}"]`);
+const stageEl = () => poIn.querySelector(".po-frame, .po-hero");
+
+function morph(dir, update, from, toOf) {
+    if (!canMorph) { update(); return; }
+    const root = document.documentElement;
+    const shared = inView(from);
+    let to = null;
+    root.classList.add(`vt-${dir}`);
+    if (shared) from.style.viewTransitionName = "shot";
+    const t = document.startViewTransition(() => {
+        if (shared) from.style.viewTransitionName = "";
+        update();
+        to = shared ? toOf() : null;
+        if (!inView(to)) { to = null; return; }
+        to.style.viewTransitionName = "shot";
+        // The window flies in on its own, so it skips its rise; the facts card waits for it to land.
+        if (dir === "open") po.classList.add("is-shared");
+    });
+    t.finished.finally(() => {
+        root.classList.remove(`vt-${dir}`);
+        if (to) to.style.viewTransitionName = "";
+    });
+}
+
+// The project's picture, if it isn't in yet, gets a moment (never long) so the window doesn't land empty.
+const loaded = (src) => (!src || !canMorph ? Promise.resolve() : Promise.race([
+    new Promise((done) => { const img = new Image(); img.onload = img.onerror = done; img.src = src; }),
+    new Promise((done) => setTimeout(done, 220))
+]));
+
+let currentKey = "";
+let opening = false;
+let caseWatch = null;
+
+function openProject(key, trigger, fromHistory = false, instant = false) {
     const e = work[key];
-    if (!e?.caseStudy) return;
+    if (!e?.caseStudy || opening) return;
     const wasHidden = po.hidden;
     // Moving between projects from "More projects" keeps focus returning to the homepage card.
     if (wasHidden) returnFocus = trigger || document.activeElement;
@@ -414,16 +465,28 @@ function openProject(key, trigger, fromHistory = false) {
         if (wasHidden) history.pushState({ po: key }, "", url);
         else history.replaceState({ ...history.state, po: key }, "", url);
     }
-    fitObs.disconnect();
-    poCtx.textContent = e.context || "";
-    poIn.innerHTML = caseStudyOf(key, e);
-    po.hidden = false;
-    poScroll.scrollTop = 0;
-    buildToc();
-    document.body.classList.add("locked");
-    pageParts().forEach((el) => { el.inert = true; });
-    window.heroLight?.pause();
-    document.getElementById("po-close").focus();
+    currentKey = key;
+    const show = () => {
+        fitObs.disconnect();
+        po.classList.remove("is-shared");
+        poCtx.textContent = e.context || "";
+        poIn.innerHTML = caseStudyOf(key, e);
+        po.hidden = false;
+        poScroll.scrollTop = 0;
+        buildToc();
+        watchCase();
+        document.body.classList.add("locked");
+        pageParts().forEach((el) => { el.inert = true; });
+        window.heroLight?.pause();
+        document.getElementById("po-close").focus();
+    };
+    if (!wasHidden || instant || !canMorph) { show(); return; }
+    const from = trigger?.closest(".wk")?.querySelector(".wk-shot") || cardShot(key);
+    opening = true;
+    loaded(stageSrc(e)).then(() => {
+        opening = false;
+        morph("open", show, from, stageEl);
+    });
 }
 
 // Back, Escape and the browser's Back button all end here. A project opened from a link
@@ -435,10 +498,14 @@ function closeProject() {
     hideProject();
 }
 
-function hideProject() {
+function hideProject(animate = true) {
     if (po.hidden) return;
+    const from = stageEl();
+    const key = currentKey;
+    if (animate) { morph("close", () => hideProject(false), from, () => cardShot(key)); return; }
     closeZoom(false);
     fitObs.disconnect();
+    caseWatch?.disconnect();
     po.hidden = true;
     poIn.innerHTML = "";
     document.body.classList.remove("locked");
@@ -455,9 +522,11 @@ function hideProject() {
     back.focus({ preventScroll: true });
 }
 
-window.addEventListener("popstate", () => {
+// A phone's back swipe already animates the page, so it gets no second animation.
+window.addEventListener("popstate", (ev) => {
     const key = keyFromHash();
-    if (key) openProject(key, null, true); else hideProject();
+    if (key) openProject(key, null, true, ev.hasUAVisualTransition);
+    else hideProject(!ev.hasUAVisualTransition);
 });
 
 let zoomReturn = null;
@@ -509,6 +578,90 @@ document.addEventListener("keydown", (ev) => {
     if (!zoom.hidden) closeZoom(); else closeProject();
 });
 
+/* ---------- motion ---------- */
+// Things rise into place the first time they scroll into view. Whatever arrives together comes in
+// one after another, top to bottom and left to right; `wait` holds back the first batch.
+function revealer(root, wait = () => 0) {
+    return new IntersectionObserver((list, io) => {
+        const due = list.filter((en) => en.isIntersecting).sort((a, b) =>
+            (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
+        const start = wait();
+        due.forEach((en, n) => {
+            const el = en.target;
+            const delay = start + Math.min(n, 6) * 90;
+            el.style.setProperty("--rv-d", `${delay}ms`);
+            el.classList.add("is-in");
+            io.unobserve(el);
+            el.querySelectorAll("[data-count]").forEach((num) => countUp(num, delay + 150));
+        });
+    }, { root, rootMargin: "0px 0px -8% 0px" });
+}
+
+const REVEAL = ".proof-in > div, .sec-head > *, .grp-title, .grid > .wk, .rows > .row, .steps-aside, .step, .about-photo, .about-text > *, .contact-title, .ci";
+
+function reveals() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    // Anything already on screen waits for the hero's own entrance to finish first.
+    const t0 = performance.now();
+    const io = revealer(null, () => Math.max(0, 1300 - (performance.now() - t0)));
+    const els = [...document.querySelectorAll(REVEAL)];
+    // Hidden at once (no fade out first), then each one waits for its turn.
+    els.forEach((el) => el.classList.add("rv", "rv-now"));
+    void document.body.offsetHeight;
+    els.forEach((el) => { el.classList.remove("rv-now"); io.observe(el); });
+}
+
+// Inside a project: sections, screens and the "More projects" cards, after the page's entrance.
+function watchCase() {
+    caseWatch?.disconnect();
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    const t0 = performance.now();
+    caseWatch = revealer(poScroll, () => (performance.now() - t0 < 800 ? 550 : 0));
+    poIn.querySelectorAll(".po-case > section, .po-screens-title, .po-shot, .po-more-title, .po-more-card").forEach((el) => {
+        el.classList.add("rv");
+        caseWatch.observe(el);
+    });
+}
+
+// Numbers count up from zero (1,800 and 8.9 keep their comma and decimal); the "/10" stays put.
+function countUp(el, delay = 0) {
+    if (reduceMotion) return;
+    const nodes = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+        const node = walk.currentNode;
+        if (/\d/.test(node.nodeValue) && !node.parentElement.closest("small")) nodes.push(node);
+    }
+    if (!nodes.length) return;
+    const finals = nodes.map((n) => n.nodeValue);
+    const at = (p) => nodes.forEach((n, i) => {
+        n.nodeValue = finals[i].replace(/\d[\d,]*(?:\.\d+)?/g, (m) => {
+            const places = (m.split(".")[1] || "").length;
+            return (parseFloat(m.replace(/,/g, "")) * p).toLocaleString("en-US", {
+                minimumFractionDigits: places, maximumFractionDigits: places, useGrouping: m.includes(",")
+            });
+        });
+    });
+    at(0);
+    const t0 = performance.now() + delay;
+    const tick = (now) => {
+        const p = Math.min(1, Math.max(0, (now - t0) / 1400));
+        if (p < 1) { at(1 - Math.pow(1 - p, 4)); requestAnimationFrame(tick); }
+        else nodes.forEach((n, i) => { n.nodeValue = finals[i]; });
+    };
+    requestAnimationFrame(tick);
+}
+
+// Projects' pictures load as soon as the pointer reaches their card.
+const warmed = new Set();
+document.addEventListener("pointerover", (ev) => {
+    const key = ev.target.closest?.(".wk")?.querySelector("[data-open]")?.dataset.open;
+    if (!key || warmed.has(key)) return;
+    warmed.add(key);
+    const src = stageSrc(work[key]);
+    if (src) new Image().src = src;
+}, { passive: true });
+
 /* ---------- page furniture ---------- */
 function splitName() {
     const el = document.getElementById("hero-name");
@@ -537,6 +690,19 @@ function marquees() {
 
 const header = document.getElementById("hd");
 const hero = document.getElementById("top");
+const heroBody = hero?.querySelector(".hero-body");
+let heroH = hero?.offsetHeight || 600;
+let heroP = -1;
+
+// Scrolling away from the hero: the name and its lines drift up and fade, and the light dims.
+function heroScroll(y) {
+    if (reduceMotion || !heroBody) return;
+    const p = Math.min(1, Math.max(0, y / (heroH * 0.75)));
+    if (Math.abs(p - heroP) < 0.002) return;
+    heroP = p;
+    heroBody.style.setProperty("--hp", p.toFixed(3));
+    window.heroLight?.dim(1 - p * 0.4);
+}
 const steps = [...document.querySelectorAll(".step")];
 const meter = document.getElementById("meter");
 let lastY = window.scrollY;
@@ -550,6 +716,7 @@ function onScroll() {
     header.classList.toggle("is-hidden", pastHero && y > lastY + 2);
     if (y < lastY - 2) header.classList.remove("is-hidden");
     lastY = y;
+    heroScroll(y);
 
     // Experience: each role lights up once it reaches the reading line.
     const line = window.innerHeight * 0.65;
@@ -565,7 +732,7 @@ function onScroll() {
 window.addEventListener("scroll", () => {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
 }, { passive: true });
-window.addEventListener("resize", () => { measurePans(); marquees(); onScroll(); }, { passive: true });
+window.addEventListener("resize", () => { heroH = hero?.offsetHeight || 600; measurePans(); marquees(); onScroll(); }, { passive: true });
 
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 splitName();
@@ -574,12 +741,13 @@ document.fonts?.ready.then(marquees);
 renderGroups();
 measurePans();
 readyPans();
+reveals();
 onScroll();
 
 // Arriving on a project's own address opens it straight away.
 const landing = keyFromHash();
 if (landing) {
     history.replaceState({ po: landing, landed: true }, "", location.href);
-    openProject(landing, document.querySelector(`.wk-shot[data-open="${landing}"], .row [data-open="${landing}"]`), true);
+    openProject(landing, document.querySelector(`.wk-shot[data-open="${landing}"], .row [data-open="${landing}"]`), true, true);
 }
 }
