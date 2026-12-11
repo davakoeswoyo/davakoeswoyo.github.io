@@ -57,7 +57,80 @@ window.portfolioData = {
                     thumb: "assets/site-gallery/nasaru/03-article-thumb.webp"
                 }
             ],
+            // The project page shows the top of the homepage; Enlarge opens the full capture.
+            stageImage: "assets/site-gallery/nasaru/01-home-stage.webp",
             preview: { screenshotUrl: "assets/site-gallery/nasaru/01-home-card.webp" }
+        },
+
+        laia: {
+            medium: "web",
+            name: "Laïa",
+            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed, coded and maintained by me.`,
+            role: ["Designer & web developer", "Plus search, analytics and Google profiles"],
+            client: ["Laïa", "Uluwatu, Bali"],
+            clientLabel: "Built for",
+            context: "Independent · design to launch",
+            type: "Brand website",
+            year: "2026",
+            timeline: ["About 6 weeks", "Late June to early August 2026"],
+            stack: ["HTML", "CSS", "JavaScript", "Vercel", "GitHub", "Google Analytics", "Google Business Profile"],
+            liveUrl: "https://laiabali.com",
+            liveEmbed: true,
+            caseStudy: {
+                background: [
+                    `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`,
+                    `I built Laïa's first site in Squarespace. By 2026 it looked dated and guests found it hard to find their way around, so I rebuilt it from scratch with a fresher look and new photos.`
+                ],
+                brief: `The site had to show Laïa's services, explain what each of the three locations offers, and turn visitors into bookings on WhatsApp.`,
+                approach: [
+                    `I designed straight in code, as a clickable prototype on my pitch site, then moved Laïa off Squarespace to a private GitHub repository deployed on Vercel, and moved the domain to my own registrar account.`,
+                    `I wrote the copy, drafting it with AI from my own knowledge of each location, and had the Indonesian version translated with AI. I organised the photo shoot with the photographer, laid out where every photo goes, and had my family review the copy before launch.`,
+                    `Spas are competitive in this area, so I handled search optimisation myself, set up analytics to see where visitors come from and where they go, and created the Google Business profiles for all three businesses, which I still maintain.`
+                ],
+                highlights: [
+                    `A page for each location with opening hours, menus and prices, and directions.`,
+                    "One-tap booking on WhatsApp.",
+                    `The whole site in English and Indonesian, with both versions declared to search engines.`,
+                    `Structured data and a sitemap that help Google understand Laïa and its locations.`,
+                    `Updates go live straight from GitHub, with no site builder in the way.`
+                ],
+                result: `Guests no longer complain that the site is confusing, it is far easier to maintain, and many more bookings now come in through it, helped by Laïa's ads pointing to it.`
+            },
+            screens: [
+                {
+                    label: "Home",
+                    image: "assets/site-gallery/laia/01-home.webp",
+                    thumb: "assets/site-gallery/laia/01-home-thumb.webp"
+                },
+                {
+                    label: "Locations",
+                    image: "assets/site-gallery/laia/02-locations.webp",
+                    thumb: "assets/site-gallery/laia/02-locations-thumb.webp"
+                },
+                {
+                    label: "Ungasan",
+                    image: "assets/site-gallery/laia/03-ungasan.webp",
+                    thumb: "assets/site-gallery/laia/03-ungasan-thumb.webp"
+                },
+                {
+                    label: "Pecatu",
+                    image: "assets/site-gallery/laia/04-pecatu.webp",
+                    thumb: "assets/site-gallery/laia/04-pecatu-thumb.webp"
+                },
+                {
+                    label: "Bingin",
+                    image: "assets/site-gallery/laia/05-bingin.webp",
+                    thumb: "assets/site-gallery/laia/05-bingin-thumb.webp"
+                },
+                {
+                    label: "About",
+                    image: "assets/site-gallery/laia/06-about.webp",
+                    thumb: "assets/site-gallery/laia/06-about-thumb.webp"
+                }
+            ],
+            // The project page shows the top of the homepage; Enlarge opens the full capture.
+            stageImage: "assets/site-gallery/laia/01-home-stage.webp",
+            preview: { screenshotUrl: "assets/site-gallery/laia/01-home-card.webp" }
         },
 
         dani: {
@@ -145,6 +218,8 @@ window.portfolioData = {
                     thumb: "assets/site-gallery/dani/10-contact-thumb.webp"
                 }
             ],
+            // The project page shows the top of the homepage; Enlarge opens the full capture.
+            stageImage: "assets/site-gallery/dani/01-home-stage.webp",
             preview: { screenshotUrl: "assets/site-gallery/dani/01-home-card.webp" }
         },
 
@@ -214,6 +289,8 @@ window.portfolioData = {
                     thumb: "assets/site-gallery/ascend/07-contact-thumb.webp"
                 }
             ],
+            // The project page shows the top of the homepage; Enlarge opens the full capture.
+            stageImage: "assets/site-gallery/ascend/01-home-stage.webp",
             preview: { screenshotUrl: "assets/site-gallery/ascend/01-home-card.webp" }
         },
 
@@ -265,76 +342,9 @@ window.portfolioData = {
                     thumb: "assets/site-gallery/flex/03-living-thumb.webp"
                 }
             ],
+            // The project page shows the top of the homepage; Enlarge opens the full capture.
+            stageImage: "assets/site-gallery/flex/01-home-stage.webp",
             preview: { screenshotUrl: "assets/site-gallery/flex/01-home-card.webp" }
-        },
-
-        laia: {
-            medium: "web",
-            name: "Laïa",
-            oneLiner: `A bilingual site for a spa, café and nail studio with three locations in Uluwatu, designed, coded and maintained by me.`,
-            role: ["Designer & web developer", "Plus search, analytics and Google profiles"],
-            client: ["Laïa", "Uluwatu, Bali"],
-            clientLabel: "Built for",
-            context: "Independent · design to launch",
-            type: "Brand website",
-            year: "2026",
-            timeline: ["About 6 weeks", "Late June to early August 2026"],
-            stack: ["HTML", "CSS", "JavaScript", "Vercel", "GitHub", "Google Analytics", "Google Business Profile"],
-            liveUrl: "https://laiabali.com",
-            liveEmbed: true,
-            caseStudy: {
-                background: [
-                    `Laïa is a spa, café and nail studio with three locations on Bali's Bukit Peninsula: a café and spa in Ungasan, a spa and nail studio in Pecatu, and a spa at Aluka in Bingin. I own and run the café.`,
-                    `I built Laïa's first site in Squarespace. By 2026 it looked dated and guests found it hard to find their way around, so I rebuilt it from scratch with a fresher look and new photos.`
-                ],
-                brief: `The site had to show Laïa's services, explain what each of the three locations offers, and turn visitors into bookings on WhatsApp.`,
-                approach: [
-                    `I designed straight in code, as a clickable prototype on my pitch site, then moved Laïa off Squarespace to a private GitHub repository deployed on Vercel, and moved the domain to my own registrar account.`,
-                    `I wrote the copy, drafting it with AI from my own knowledge of each location, and had the Indonesian version translated with AI. I organised the photo shoot with the photographer, laid out where every photo goes, and had my family review the copy before launch.`,
-                    `Spas are competitive in this area, so I handled search optimisation myself, set up analytics to see where visitors come from and where they go, and created the Google Business profiles for all three businesses, which I still maintain.`
-                ],
-                highlights: [
-                    `A page for each location with opening hours, menus and prices, and directions.`,
-                    "One-tap booking on WhatsApp.",
-                    `The whole site in English and Indonesian, with both versions declared to search engines.`,
-                    `Structured data and a sitemap that help Google understand Laïa and its locations.`,
-                    `Updates go live straight from GitHub, with no site builder in the way.`
-                ],
-                result: `Guests no longer complain that the site is confusing, it is far easier to maintain, and many more bookings now come in through it, helped by Laïa's ads pointing to it.`
-            },
-            screens: [
-                {
-                    label: "Home",
-                    image: "assets/site-gallery/laia/01-home.webp",
-                    thumb: "assets/site-gallery/laia/01-home-thumb.webp"
-                },
-                {
-                    label: "Locations",
-                    image: "assets/site-gallery/laia/02-locations.webp",
-                    thumb: "assets/site-gallery/laia/02-locations-thumb.webp"
-                },
-                {
-                    label: "Ungasan",
-                    image: "assets/site-gallery/laia/03-ungasan.webp",
-                    thumb: "assets/site-gallery/laia/03-ungasan-thumb.webp"
-                },
-                {
-                    label: "Pecatu",
-                    image: "assets/site-gallery/laia/04-pecatu.webp",
-                    thumb: "assets/site-gallery/laia/04-pecatu-thumb.webp"
-                },
-                {
-                    label: "Bingin",
-                    image: "assets/site-gallery/laia/05-bingin.webp",
-                    thumb: "assets/site-gallery/laia/05-bingin-thumb.webp"
-                },
-                {
-                    label: "About",
-                    image: "assets/site-gallery/laia/06-about.webp",
-                    thumb: "assets/site-gallery/laia/06-about-thumb.webp"
-                }
-            ],
-            preview: { screenshotUrl: "assets/site-gallery/laia/01-home-card.webp" }
         },
 
         loom: {
@@ -423,7 +433,7 @@ window.portfolioData = {
             role: ["Builder & operator", "Directing Claude Code within my rules"],
             client: ["Myself", "The only user"],
             clientLabel: "Built for",
-            context: "Personal project · built with Claude Code",
+            context: "Personal project",
             type: "Self-hosted infrastructure",
             year: "2026",
             timeline: ["Since October 2026", "Running every day"],
@@ -481,6 +491,7 @@ window.portfolioData = {
                 "assets/docs/dava-koeswoyo-ar-story-builder-design-process.pdf"
             ],
             heroImage: "assets/game-gallery/ar-story-builder/01-story-map.webp",
+            cardImage: "assets/game-gallery/ar-story-builder/01-story-map-card.webp",
             caseStudy: {
                 background: [
                     `The XR Lab at Hanze University of Applied Sciences helps teachers and students research and build with AR and VR. Its teachers wanted students to try AR as a way to tell stories.`,
@@ -505,19 +516,23 @@ window.portfolioData = {
             screens: [
                 {
                     label: "Story Maker graph",
-                    image: "assets/game-gallery/ar-story-builder/02-story-graph.webp"
+                    image: "assets/game-gallery/ar-story-builder/02-story-graph.webp",
+                    thumb: "assets/game-gallery/ar-story-builder/02-story-graph-thumb.webp"
                 },
                 {
                     label: "Building blocks guide",
-                    image: "assets/game-gallery/ar-story-builder/03-building-blocks.webp"
+                    image: "assets/game-gallery/ar-story-builder/03-building-blocks.webp",
+                    thumb: "assets/game-gallery/ar-story-builder/03-building-blocks-thumb.webp"
                 },
                 {
                     label: "Story viewer scene",
-                    image: "assets/game-gallery/ar-story-builder/04-story-viewer-scene.webp"
+                    image: "assets/game-gallery/ar-story-builder/04-story-viewer-scene.webp",
+                    thumb: "assets/game-gallery/ar-story-builder/04-story-viewer-scene-thumb.webp"
                 },
                 {
                     label: "Example scene assets",
-                    image: "assets/game-gallery/ar-story-builder/05-example-scene-assets.webp"
+                    image: "assets/game-gallery/ar-story-builder/05-example-scene-assets.webp",
+                    thumb: "assets/game-gallery/ar-story-builder/05-example-scene-assets-thumb.webp"
                 }
             ],
             preview: {
@@ -682,10 +697,10 @@ window.portfolioData = {
                     `A tutorial prompt on the first platform that disappears once you hit your first boost pad.`,
                     `Boosts you can feel: a "Speed up!" prompt and a wider camera view when you hit one.`,
                     `A death screen with your score and high score, both saved on the phone, and Try again and Home buttons laid out after player feedback.`,
-                    `The only ads were optional: a few seconds after you crash you can watch one to carry on, with a boost to get you back to speed, or skip it. The ad service is switched off now, so that no longer works.`,
+                    `The only ads were optional: a few seconds after a crash you could watch one to carry on, with a boost to get back to speed, or skip it.`,
                     `A title screen with your high score, a music toggle that's remembered, and a scrolling grid behind it, and every screen scales to fit the phone it's on.`
                 ],
-                result: `It met the requirements I set: it ran smoothly on the phones I tested it on, with a clean screen and simple controls. In 2026 I started moving it to Unity 6 but haven't finished, and I'd rather rebuild it from scratch at some point. If you'd like to play it, <a href="mailto:davakswy@gmail.com?subject=Ramp">email me</a> and I'll send you the game.`
+                result: `It met the requirements I set: it ran smoothly on the phones I tested it on, with a clean screen and simple controls. If you'd like to play it, <a href="mailto:davakswy@gmail.com?subject=Ramp">email me</a> and I'll send you the game.`
             }
         },
         biznify: {

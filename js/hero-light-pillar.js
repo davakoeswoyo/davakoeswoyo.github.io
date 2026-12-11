@@ -19,6 +19,8 @@
     };
     let activeInstance = null;
     let bootToken = 0;
+    // True while something covers the whole page (an open project); survives rebuilds.
+    let pausedByPage = false;
 
     function detectQuality(quality) {
         const isMobileUserAgent = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -44,8 +46,8 @@
             effectiveQuality,
             settings: {
                 low: { ...look, pixelRatio: Math.min(dpr, 1), targetFPS: 30 },
-                medium: { ...look, pixelRatio: Math.min(dpr, 1.5), targetFPS: 45 },
-                high: { ...look, pixelRatio: Math.min(dpr, 2), targetFPS: 60 }
+                medium: { ...look, pixelRatio: Math.min(dpr, 1.25), targetFPS: 45 },
+                high: { ...look, pixelRatio: Math.min(dpr, 1.5), targetFPS: 60 }
             }[effectiveQuality]
         };
     }
@@ -78,6 +80,12 @@
         return () => queryList.removeListener(listener);
     }
 
+    function isSoftwareRenderer(gl) {
+        const info = gl.getExtension("WEBGL_debug_renderer_info");
+        const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+        return /swiftshader|llvmpipe|softpipe|software|microsoft basic render/i.test(renderer);
+    }
+
     function createContext(canvas, preferHighPerformance) {
         const attributes = {
             alpha: true,
@@ -85,13 +93,17 @@
             depth: false,
             stencil: false,
             powerPreference: preferHighPerformance ? "high-performance" : "low-power",
-            failIfMajorPerformanceCaveat: false
+            // Without a usable graphics card the browser would draw the light in software, at a
+            // frame or two a second while maxing out the processor. Those visitors keep the still.
+            failIfMajorPerformanceCaveat: true
         };
 
-        return (
-            canvas.getContext("webgl", attributes) ||
-            canvas.getContext("experimental-webgl", attributes)
-        );
+        const gl = canvas.getContext("webgl", attributes) || canvas.getContext("experimental-webgl", attributes);
+        if (gl && isSoftwareRenderer(gl)) {
+            gl.getExtension("WEBGL_lose_context")?.loseContext();
+            return null;
+        }
+        return gl;
     }
 
     function compileShader(gl, type, source) {
@@ -471,17 +483,19 @@
 
             const deltaTime = currentTime - lastTime;
 
-            if (deltaTime >= frameTime) {
+            // A millisecond of slack so a 60 Hz screen isn't skipped at 60 fps. `elapsed` grows by
+            // the real time since the last drawn frame, so the pace is the same on every load.
+            if (deltaTime >= frameTime - 1) {
                 elapsed += (Math.min(deltaTime, 100) / 1000) * speedPerSecond;
+                lastTime = currentTime;
                 renderFrame();
-                lastTime = currentTime - (deltaTime % frameTime);
 
                 // If frames keep arriving late, drop resolution a step (down to half). The light
                 // keeps its shape; it only gets a little softer on devices that can't keep up.
                 sampledFrames += 1;
                 if (deltaTime > frameTime * 1.8) slowFrames += 1;
                 if (sampledFrames >= 90) {
-                    if (slowFrames > 45 && renderScale > 0.5) {
+                    if (slowFrames > 18 && renderScale > 0.5) {
                         renderScale = Math.max(0.5, renderScale * 0.75);
                         syncSize();
                     }
@@ -503,13 +517,28 @@
                 return;
             }
 
-            if (stillMotion) {
+            if (stillMotion || pausedByPage) {
                 return;
             }
 
+            window.cancelAnimationFrame(rafId);
             lastTime = performance.now();
             rafId = window.requestAnimationFrame(animate);
         };
+
+        function pause() {
+            window.cancelAnimationFrame(rafId);
+        }
+
+        function resume() {
+            if (isDestroyed || stillMotion || document.hidden) {
+                return;
+            }
+
+            window.cancelAnimationFrame(rafId);
+            lastTime = performance.now();
+            rafId = window.requestAnimationFrame(animate);
+        }
 
         const onResize = () => {
             window.clearTimeout(resizeTimer);
@@ -569,11 +598,11 @@
         }
 
         renderFrame();
-        if (!stillMotion) {
+        if (!stillMotion && !pausedByPage) {
             rafId = window.requestAnimationFrame(animate);
         }
 
-        return { destroy };
+        return { destroy, pause, resume };
     }
 
     function bootLightPillar(options = {}) {
@@ -596,6 +625,17 @@
 
         activeInstance = instance;
     }
+
+    window.heroLight = {
+        pause() {
+            pausedByPage = true;
+            activeInstance?.pause();
+        },
+        resume() {
+            pausedByPage = false;
+            activeInstance?.resume();
+        }
+    };
 
     window.addEventListener("pageshow", (event) => {
         if (event.persisted || !activeInstance) {

@@ -6,26 +6,23 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const esc = (value = "") => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
 const domainOf = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const firstImage = (e) => e.screens?.find((s) => s.image)?.image || e.preview?.screenshotUrl || "";
-// Cards use a lighter, narrower capture of the full homepage; the project view uses full size.
-const cardImage = (e) => e.preview?.screenshotUrl || firstImage(e);
+// Cards show a light 720px crop of the top of the page. Website cards also have a full-length capture
+// for the hover scroll; it loads only on devices that can hover, once the pointer reaches the grid.
+const cardImage = (e) => e.cardImage || e.screens?.find((s) => s.image)?.thumb || e.preview?.screenshotUrl || firstImage(e);
+const tallImage = (e) => (e.medium === "web" ? e.preview?.screenshotUrl || "" : "");
+const canPan = !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // Projects without screenshots show how they work instead.
 const VISUALS = {
-    loom: `
-        <div class="sys">
-            <div class="flow"><span>Local read cache</span><i>&rarr;</i><span>Write queue</span><i>&rarr;</i><span>Supabase</span></div>
-            <p>Works with no connection and reconciles when one returns.</p>
-            <p class="sys-note">Web &middot; Desktop (Electron) &middot; Android (PWA)</p>
-        </div>`,
     homeserver: `
         <div class="sys">
-            <div class="term">
-                <div><b>&#9679;</b><span>photo library</span><em>11,773 photos</em></div>
-                <div><b>&#9679;</b><span>local AI &amp; search</span><em>ok</em></div>
-                <div><b>&#9679;</b><span>storage</span><em>1.1 of 4 TB</em></div>
-                <div><b>&#9679;</b><span>health &amp; alerting</span><em>16 checks</em></div>
+            <div class="term" role="list">
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>photo library</span><em>11,773 photos</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>local AI &amp; search</span><em>ok</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>storage</span><em>1.1 of 4 TB</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>health &amp; alerting</span><em>16 checks</em></div>
             </div>
-            <p class="sys-note">No open ports, reached privately over Tailscale. Built and run with Claude Code.</p>
+            <p class="sys-note">No open ports, reached privately over Tailscale.</p>
         </div>`
 };
 
@@ -34,15 +31,15 @@ const STAGE_VISUALS = {
     homeserver: `
         <div class="sys sys-lg">
             <div class="sys-bar"><span>home server</span><span>Ubuntu &middot; i5-7600K &middot; RTX 3060 12 GB &middot; 16 GB RAM</span></div>
-            <div class="term">
-                <div><b>&#9679;</b><span>photo library</span><i>Immich</i><em>11,773 photos &middot; 117 GB</em></div>
-                <div><b>&#9679;</b><span>local AI</span><i>Ollama + Open WebUI</i><em>also runs Loom's summaries</em></div>
-                <div><b>&#9679;</b><span>private search</span><i>SearXNG</i><em>wired into the AI</em></div>
-                <div><b>&#9679;</b><span>image generation</span><i>Automatic1111</i><em>shares the 12 GB GPU</em></div>
-                <div><b>&#9679;</b><span>file archive</span><i>copyparty</i><em>Google Takeout files</em></div>
-                <div><b>&#9679;</b><span>game server</span><i>Minecraft</i><em>Java + console players</em></div>
-                <div><b>&#9679;</b><span>storage</span><i>4 TB drive</i><em>1.1 TB used</em></div>
-                <div><b>&#9679;</b><span>health checks</span><i>16 checks</i><em>alerts on Discord</em></div>
+            <div class="term" role="list">
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>photo library</span><i>Immich</i><em>11,773 photos &middot; 117 GB</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>local AI</span><i>Ollama + Open WebUI</i><em>also runs Loom's summaries</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>private search</span><i>SearXNG</i><em>wired into the AI</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>image generation</span><i>Automatic1111</i><em>shares the 12 GB GPU</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>file archive</span><i>copyparty</i><em>Google Takeout files</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>game server</span><i>Minecraft</i><em>Java + console players</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>storage</span><i>4 TB drive</i><em>1.1 TB used</em></div>
+                <div role="listitem"><b aria-hidden="true">&#9679;</b><span>health checks</span><i>16 checks</i><em>alerts on Discord</em></div>
             </div>
             <p class="sys-note">No open ports, reached privately over Tailscale. Built and run with Claude Code.</p>
         </div>`
@@ -51,8 +48,9 @@ const STAGE_VISUALS = {
 /* ---------- cards ---------- */
 function media(key, e) {
     if (VISUALS[key] && !e.preview?.screenshotUrl) return VISUALS[key];
-    const img = key === "ar" ? (e.heroImage || firstImage(e)) : cardImage(e);
-    if (img) return `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">`;
+    const img = cardImage(e);
+    const tall = tallImage(e);
+    if (img) return `<img src="${esc(img)}"${tall ? ` data-tall="${esc(tall)}"` : ""} alt="" loading="lazy" decoding="async">`;
     if (e.heroHtml || e.preview?.html) return `<div class="wk-mock">${e.heroHtml || e.preview.html}</div>`;
     return `<div class="wk-empty">Screenshot coming soon</div>`;
 }
@@ -121,16 +119,41 @@ function renderGroups() {
 }
 
 // Hovering a card slides its screenshot down to the bottom of the capture.
+function panOf(img) {
+    const view = img.parentElement;
+    const pan = Math.min(0, view.clientHeight - img.clientHeight);
+    img.style.setProperty("--pan", `${pan}px`);
+    // Same scrolling speed whatever the page length: about 500px a second, 2 to 12 seconds.
+    img.style.setProperty("--pan-time", `${Math.min(12, Math.max(2, -pan / 500)).toFixed(1)}s`);
+}
+
 function measurePans() {
     document.querySelectorAll(".wk-view img").forEach((img) => {
-        const set = () => {
-            const view = img.parentElement;
-            const pan = Math.min(0, view.clientHeight - img.clientHeight);
-            img.style.setProperty("--pan", `${pan}px`);
-            // Same scrolling speed whatever the page length: about 500px a second, 2 to 12 seconds.
-            img.style.setProperty("--pan-time", `${Math.min(12, Math.max(2, -pan / 500)).toFixed(1)}s`);
-        };
-        if (img.complete) set(); else img.addEventListener("load", set, { once: true });
+        if (img.complete) panOf(img); else img.addEventListener("load", () => panOf(img), { once: true });
+    });
+}
+
+// Swap a grid's cards to their full-length captures; the top of each looks the same, so it's seamless.
+function upgradeCards(grid) {
+    grid.querySelectorAll(".wk-view img[data-tall]").forEach((img) => {
+        const tall = img.dataset.tall;
+        img.removeAttribute("data-tall");
+        const pre = new Image();
+        pre.src = tall;
+        pre.decode().catch(() => {}).then(() => {
+            img.addEventListener("load", () => panOf(img), { once: true });
+            img.src = tall;
+        });
+    });
+}
+
+function readyPans() {
+    if (!canPan) return;
+    document.querySelectorAll(".grid").forEach((grid) => {
+        if (!grid.querySelector("img[data-tall]")) return;
+        const go = () => upgradeCards(grid);
+        grid.addEventListener("pointerenter", go, { once: true });
+        grid.addEventListener("focusin", go, { once: true });
     });
 }
 
@@ -143,14 +166,6 @@ const zoom = document.getElementById("zoom");
 const zoomImg = document.getElementById("zoom-img");
 const zoomCap = document.getElementById("zoom-cap");
 let returnFocus = null;
-
-function sections(list = []) {
-    return list.map((s) => {
-        const body = [].concat(s.body || []).map((p) => `<p>${p}</p>`).join("");
-        const items = s.list?.length ? `<ul>${s.list.map((i) => `<li>${i}</li>`).join("")}</ul>` : "";
-        return `${s.title ? `<h4>${esc(s.title)}</h4>` : ""}${body}${items}`;
-    }).join("");
-}
 
 /* The project's screenshot in a browser window. Sites that allow it switch to the real site, on desktop only. */
 const LIVE_W = 1280;
@@ -167,6 +182,7 @@ function stageOf(key, e, after = "") {
     }
     const pos = e.heroImagePosition ? ` style="object-position:${esc(e.heroImagePosition)}"` : "";
     const zoomAttrs = `data-zoom="${esc(img)}" data-cap="${esc(e.name)}"`;
+    const shown = e.stageImage || img;
     // One button: "Try it live" where the site can be shown here, otherwise open it (or enlarge the picture).
     const live = e.liveEmbed && e.liveUrl
         ? `<button class="po-fbtn po-live-btn" type="button" data-live="${esc(e.liveUrl)}"><b aria-hidden="true"></b><span>Try it live</span></button>` : "";
@@ -181,7 +197,7 @@ function stageOf(key, e, after = "") {
                     <span class="po-url">${esc(e.liveUrl ? domainOf(e.liveUrl) : e.name)}</span>
                     <span class="po-fbtns">${live}${other}</span>
                 </div>
-                <div class="po-view"><button class="po-shotbtn" type="button" ${zoomAttrs}><img src="${esc(img)}" alt="${esc(e.name)}"${pos}></button></div>
+                <div class="po-view"><button class="po-shotbtn" type="button" ${zoomAttrs} aria-label="Enlarge the screenshot of ${esc(e.name)}"><img src="${esc(shown)}" alt=""${pos}></button></div>
             </div>
             ${after}
         </div>`;
@@ -201,7 +217,7 @@ function videoStage(e, after) {
                     <span class="po-url">${esc(v.title || e.name)}</span>
                     <span class="po-fbtns">${v.note ? `<span class="po-fbtn po-fnote">${esc(v.note)}</span>` : ""}</span>
                 </div>
-                <div class="po-view"><video class="po-video po-video-talk" controls playsinline preload="metadata" poster="${esc(v.poster || "")}" aria-label="${esc(v.label || e.name)}">${sources}</video></div>
+                <div class="po-view"><video class="po-video po-video-talk" controls playsinline preload="none" poster="${esc(v.poster || "")}" aria-label="${esc(v.label || e.name)}">${sources}</video></div>
             </div>
             ${after}
         </div>`;
@@ -221,8 +237,9 @@ function videoStage(e, after) {
 
 function toggleVideo(btn) {
     const vid = btn.closest(".po-frame").querySelector("video");
-    if (vid.paused) { vid.play(); btn.textContent = "Pause"; btn.setAttribute("aria-pressed", "true"); }
-    else { vid.pause(); btn.textContent = "Play"; btn.setAttribute("aria-pressed", "false"); }
+    const show = (playing) => { btn.textContent = playing ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(playing)); };
+    if (vid.paused) { show(true); vid.play()?.catch(() => show(false)); }
+    else { vid.pause(); show(false); }
 }
 
 function toggleLive(btn) {
@@ -243,6 +260,7 @@ function toggleLive(btn) {
         view.appendChild(box);
         fitObs.observe(view);
     }
+    if (!on) { view.querySelector(".po-live")?.remove(); fitObs.unobserve(view); }
     frame.classList.toggle("is-live", on);
     frame.parentElement.classList.toggle("is-live", on);
     btn.querySelector("span").textContent = on ? "Back to screenshot" : "Try it live";
@@ -271,20 +289,20 @@ function headOf(e) {
     if (e.repoUrl) acts.push(`<a class="btn${e.liveUrl || e.cta ? "" : " po-cta"}" href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">View the code on GitHub &#8599;</a>`);
     if ((e.screens || []).some((s) => s.image)) acts.push(`<button class="btn" type="button" data-jump="po-screens">See the screens &#8595;</button>`);
     return `
-        <header class="po-head" data-toc="Overview">
+        <div class="po-head" data-toc="Overview">
             ${eyebrow ? `<p class="po-eyebrow">${eyebrow}</p>` : ""}
             <h2 id="po-name">${esc(e.name)}</h2>
             <p class="po-lede">${esc(e.oneLiner)}</p>
             ${acts.length ? `<div class="po-acts">${acts.join("")}</div>` : ""}
-        </header>`;
+        </div>`;
 }
 
 function screensOf(e) {
     const shots = (e.screens || []).filter((s) => s.image);
     if (!shots.length) return "";
     return `<section id="po-screens" data-toc="Screens"><h3 class="po-screens-title">Screens</h3><div class="po-screens">${shots.map((s) => `
-        <button class="po-shot" type="button" data-zoom="${esc(s.image)}" data-cap="${esc(s.label)}">
-            <span><img src="${esc(s.thumb || s.image)}" alt="${esc(s.label)}" loading="lazy"></span>
+        <button class="po-shot" type="button" data-zoom="${esc(s.image)}" data-cap="${esc(s.label)}" aria-label="Enlarge: ${esc(s.label)}">
+            <span><img src="${esc(s.thumb || s.image)}" alt="" loading="lazy"></span>
             <small>${esc(s.label)}</small>
         </button>`).join("")}</div></section>`;
 }
@@ -299,7 +317,7 @@ function moreOf(key) {
             <h3 class="po-more-title">More projects</h3>
             <div class="po-more-grid">${next.map((k) => {
                 const e = work[k];
-                const hasMedia = (k === "ar" && e.heroImage) || cardImage(e) || VISUALS[k] || e.heroHtml || e.preview?.html;
+                const hasMedia = cardImage(e) || VISUALS[k] || e.heroHtml || e.preview?.html;
                 const shot = hasMedia ? media(k, e) : `<span class="po-more-ph">${esc(e.type)}</span>`;
                 return `
                 <button class="po-more-card" type="button" data-open="${esc(k)}">
@@ -325,32 +343,6 @@ function caseStudyOf(key, e) {
         return `<section data-toc="${title}"><h3><span>${String(i + 1).padStart(2, "0")}</span>${title}</h3><div>${body}</div></section>`;
     }).join("");
     return `${headOf(e)}${stageOf(key, e, specOf(e))}<div class="po-case">${parts}</div>${screensOf(e)}${moreOf(key)}`;
-}
-
-// Projects not yet written up as a case study keep the About / What I did layout.
-function classicOf(key, e) {
-    const linksHtml = [
-        e.liveUrl ? `<a href="${esc(e.liveUrl)}" target="_blank" rel="noreferrer">${esc(domainOf(e.liveUrl))} &#8599;</a>` : "",
-        e.repoUrl ? `<a href="${esc(e.repoUrl)}" target="_blank" rel="noreferrer">Source on GitHub &#8599;</a>` : ""
-    ].filter(Boolean).join("<br>");
-    return `
-        ${headOf(e)}
-        ${stageOf(key, e)}
-        <div class="po-cols">
-            <div class="po-main">
-                <section data-toc="About"><h3>About ${esc(e.name)}</h3>${sections(e.descSections)}</section>
-                <section data-toc="What I did"><h3>What I did</h3>${sections(e.roleSections)}</section>
-            </div>
-            <dl class="po-side">
-                <div><dt>Type</dt><dd>${esc(e.type)}</dd></div>
-                ${e.year ? `<div><dt>Year</dt><dd>${esc(e.year)}</dd></div>` : ""}
-                <div><dt>Context</dt><dd>${esc(e.context)}</dd></div>
-                <div><dt>Tools</dt><dd class="chips">${(e.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</dd></div>
-                ${linksHtml ? `<div><dt>Links</dt><dd>${linksHtml}</dd></div>` : ""}
-            </dl>
-        </div>
-        ${screensOf(e)}
-        ${moreOf(key)}`;
 }
 
 /* Section list: lines on the left edge on desktop, a menu in the top bar on smaller screens. */
@@ -400,42 +392,93 @@ poScroll.addEventListener("scroll", () => {
     requestAnimationFrame(() => { tocTick = false; updateToc(); });
 }, { passive: true });
 
-function openProject(key, trigger) {
+/* Each project has its own address (#project-laia), so the browser's Back button and a phone's
+   back swipe close it, and a link can open one directly. */
+const PROJECT_HASH = "#project-";
+const keyFromHash = () => {
+    const hash = decodeURIComponent(location.hash);
+    const key = hash.startsWith(PROJECT_HASH) ? hash.slice(PROJECT_HASH.length) : "";
+    return work[key] ? key : "";
+};
+// Everything but the open layers: made inert so Tab and screen readers stay inside the project.
+const pageParts = () => [...document.body.children].filter((el) => el !== po && el !== zoom && el.tagName !== "SCRIPT");
+
+function openProject(key, trigger, fromHistory = false) {
     const e = work[key];
-    if (!e) return;
+    if (!e?.caseStudy) return;
+    const wasHidden = po.hidden;
     // Moving between projects from "More projects" keeps focus returning to the homepage card.
-    if (po.hidden) returnFocus = trigger || document.activeElement;
+    if (wasHidden) returnFocus = trigger || document.activeElement;
+    if (!fromHistory) {
+        const url = PROJECT_HASH + encodeURIComponent(key);
+        if (wasHidden) history.pushState({ po: key }, "", url);
+        else history.replaceState({ ...history.state, po: key }, "", url);
+    }
     fitObs.disconnect();
     poCtx.textContent = e.context || "";
-    poIn.innerHTML = e.caseStudy ? caseStudyOf(key, e) : classicOf(key, e);
+    poIn.innerHTML = caseStudyOf(key, e);
     po.hidden = false;
     poScroll.scrollTop = 0;
     buildToc();
     document.body.classList.add("locked");
+    pageParts().forEach((el) => { el.inert = true; });
+    window.heroLight?.pause();
     document.getElementById("po-close").focus();
 }
 
+// Back, Escape and the browser's Back button all end here. A project opened from a link
+// (nothing of ours to go back to) just clears its address instead of leaving the site.
 function closeProject() {
     if (po.hidden) return;
-    closeZoom();
-    po.querySelectorAll("video").forEach((v) => v.pause());
-    po.hidden = true;
-    document.body.classList.remove("locked");
-    returnFocus?.focus?.();
+    if (history.state?.po && !history.state.landed) { history.back(); return; }
+    if (keyFromHash()) history.replaceState(null, "", location.pathname + location.search);
+    hideProject();
 }
 
-function openZoom(src, cap) {
+function hideProject() {
+    if (po.hidden) return;
+    closeZoom(false);
+    fitObs.disconnect();
+    po.hidden = true;
+    poIn.innerHTML = "";
+    document.body.classList.remove("locked");
+    pageParts().forEach((el) => { el.inert = false; });
+    window.heroLight?.resume();
+    const back = returnFocus;
+    returnFocus = null;
+    if (!back?.focus) return;
+    // A card that gets focus back stays still; its scroll-on-focus is for keyboard browsing.
+    if (back.matches(".wk-shot")) {
+        back.classList.add("is-calm");
+        back.addEventListener("blur", () => back.classList.remove("is-calm"), { once: true });
+    }
+    back.focus({ preventScroll: true });
+}
+
+window.addEventListener("popstate", () => {
+    const key = keyFromHash();
+    if (key) openProject(key, null, true); else hideProject();
+});
+
+let zoomReturn = null;
+
+function openZoom(src, cap, trigger) {
+    zoomReturn = trigger || document.activeElement;
     zoomImg.src = src;
     zoomImg.alt = cap || "";
     zoomCap.textContent = cap || "";
     zoom.hidden = false;
+    po.inert = true;
     document.getElementById("zoom-close").focus();
 }
 
-function closeZoom() {
+function closeZoom(restoreFocus = true) {
     if (zoom.hidden) return;
     zoom.hidden = true;
     zoomImg.removeAttribute("src");
+    po.inert = false;
+    if (restoreFocus) zoomReturn?.focus?.({ preventScroll: true });
+    zoomReturn = null;
 }
 
 document.addEventListener("click", (ev) => {
@@ -455,11 +498,11 @@ document.addEventListener("click", (ev) => {
     const opener = ev.target.closest("[data-open]");
     if (opener) { openProject(opener.dataset.open, opener); return; }
     const z = ev.target.closest("[data-zoom]");
-    if (z) { openZoom(z.dataset.zoom, z.dataset.cap); return; }
+    if (z) { openZoom(z.dataset.zoom, z.dataset.cap, z); return; }
     if (ev.target === zoom) closeZoom();
 });
 document.getElementById("po-close").addEventListener("click", closeProject);
-document.getElementById("zoom-close").addEventListener("click", closeZoom);
+document.getElementById("zoom-close").addEventListener("click", () => closeZoom());
 document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape") return;
     if (poToc.classList.contains("is-open")) { setTocOpen(false); poToc.querySelector(".po-toc-cur").focus(); return; }
@@ -469,7 +512,7 @@ document.addEventListener("keydown", (ev) => {
 /* ---------- page furniture ---------- */
 function splitName() {
     const el = document.getElementById("hero-name");
-    if (!el || reduceMotion) return;
+    if (!el || reduceMotion || el.querySelector(".ch")) return;
     const text = el.textContent.trim();
     let i = 0;
     el.setAttribute("aria-label", text);
@@ -478,10 +521,17 @@ function splitName() {
     ).join(" ");
 }
 
+// The track scrolls left by half its width and starts over, so each half must be at least as
+// wide as the screen. Copies are added to fill it, and the duration grows with them to keep the speed.
 function marquees() {
     document.querySelectorAll(".marquee-track").forEach((track) => {
         const item = track.firstElementChild;
-        if (item && track.children.length === 1) track.appendChild(item.cloneNode(true));
+        const width = item?.getBoundingClientRect().width;
+        if (!width) return;
+        const perHalf = Math.max(1, Math.ceil(track.parentElement.clientWidth / width));
+        while (track.children.length < perHalf * 2) track.appendChild(item.cloneNode(true));
+        while (track.children.length > perHalf * 2) track.lastElementChild.remove();
+        track.style.animationDuration = `${36 * perHalf}s`;
     });
 }
 
@@ -515,12 +565,21 @@ function onScroll() {
 window.addEventListener("scroll", () => {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
 }, { passive: true });
-window.addEventListener("resize", () => { measurePans(); onScroll(); }, { passive: true });
+window.addEventListener("resize", () => { measurePans(); marquees(); onScroll(); }, { passive: true });
 
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 splitName();
 marquees();
+document.fonts?.ready.then(marquees);
 renderGroups();
 measurePans();
+readyPans();
 onScroll();
+
+// Arriving on a project's own address opens it straight away.
+const landing = keyFromHash();
+if (landing) {
+    history.replaceState({ po: landing, landed: true }, "", location.href);
+    openProject(landing, document.querySelector(`.wk-shot[data-open="${landing}"], .row [data-open="${landing}"]`), true);
+}
 }
