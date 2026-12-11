@@ -24,6 +24,8 @@
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     /* a long, soft landing for things that move into place */
     --out: cubic-bezier(0.16, 1, 0.3, 1);
+    /* the hero's shade along its foot; the strip under the hero carries it on, so nothing steps while the strip's band comes in */
+    --edge-shade: linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.28) 40%, rgba(14, 10, 21, 0) 64%);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -145,15 +147,16 @@ main, .ft { position: relative; z-index: 1; }
     pointer-events: none;
     background:
         radial-gradient(ellipse 68% 54% at 26% 50%, rgba(14, 10, 21, 0.66), rgba(14, 10, 21, 0) 74%),
-        linear-gradient(90deg, rgba(14, 10, 21, 0.5) 0%, rgba(14, 10, 21, 0.28) 40%, rgba(14, 10, 21, 0) 64%);
+        var(--edge-shade);
 }
 /* phones and portrait tablets: the light sits behind the text column, so the shade covers it */
 @media (max-width: 600px), (orientation: portrait) and (max-width: 1000px) {
+    :root { --edge-shade: linear-gradient(90deg, rgba(14, 10, 21, 0.45) 0%, rgba(14, 10, 21, 0.2) 100%); }
     .hero::before {
         background:
             radial-gradient(ellipse 130% 19% at 50% 65%, rgba(14, 10, 21, 0.7), rgba(14, 10, 21, 0) 100%),
             radial-gradient(ellipse 90% 40% at 36% 55%, rgba(14, 10, 21, 0.6), rgba(14, 10, 21, 0) 100%),
-            linear-gradient(90deg, rgba(14, 10, 21, 0.45) 0%, rgba(14, 10, 21, 0.2) 100%);
+            var(--edge-shade);
     }
 }
 .hero .btn:not(.btn-p) { background: rgba(14, 10, 21, 0.72); }
@@ -209,7 +212,9 @@ main, .ft { position: relative; z-index: 1; }
 .lane small { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
 
 /* ---------- marquee ---------- */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--surface); padding: 18px 0; }
+/* the band itself (fill and hairlines) is a layer of its own, so it can rise in over the hero's shade */
+.marquee { position: relative; isolation: isolate; overflow: hidden; background: var(--edge-shade); padding: 19px 0; }
+.marquee::before { content: ""; position: absolute; inset: 0; z-index: -1; border-block: 1px solid var(--line); background: var(--surface); }
 .marquee-in { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
 .marquee-item { display: flex; align-items: center; white-space: nowrap; }
@@ -596,7 +601,7 @@ body.locked { overflow: hidden; }
     .about-photo.rv.is-in img { scale: 1; }
     .rv-now { transition: none !important; }
     /* the strip under the hero: its band rises in together with the lanes' band, then its words slide in and settle into the scroll */
-    .marquee { animation: band-in 1.5s var(--out) 1.5s both; }
+    .marquee::before { animation: band-in 1.5s var(--out) 1.5s both; }
     .marquee-in { animation: strip-in 2.4s var(--out) 2.2s both; }
 
     /* a project's page comes in line by line: label, name, intro, buttons, then the window, then the facts */
