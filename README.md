@@ -11,4 +11,16 @@ engines can read each case study. After changing `js/portfolio-data.js` or `js/p
 node tools/build-pages.mjs
 ```
 
-It rewrites `work/*/index.html` and `sitemap.xml`. It needs only Node.
+It rewrites `work/*/index.html`, `work/index.html` (which forwards to the homepage's work section) and
+`sitemap.xml`. It needs only Node.
+
+## Share images
+
+`assets/share/<project>.jpg` is the picture LinkedIn, WhatsApp and others show for a project's link.
+After adding or renaming a project, or changing its main picture, run this before the command above:
+
+```
+node tools/build-share-images.mjs
+```
+
+It needs Node and Chrome or Chromium. A project without one gets the homepage's share image.

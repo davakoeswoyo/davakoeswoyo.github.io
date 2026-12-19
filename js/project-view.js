@@ -263,7 +263,7 @@
             return `${headOf(e)}${stageOf(key, e, specOf(e))}<div class="po-case">${parts}</div>${screensOf(e)}${moreOf(key)}`;
         }
 
-        return { esc, domainOf, cardImage, stageSrc, card, pitchCard, row, caseStudyOf };
+        return { esc, domainOf, cardImage, stageSrc, stageVisual: (key) => STAGE_VISUALS[key] || "", card, pitchCard, row, caseStudyOf };
     }
 
     root.projectView = projectView;

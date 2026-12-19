@@ -13,7 +13,10 @@ import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://davakoeswoyo.com/";
-const SHARE_IMAGE = `${SITE}assets/og-cover.jpg`;
+// Each project's own share image comes from tools/build-share-images.mjs; without one, the homepage's is used.
+const shareOf = (key, e) => (existsSync(join(ROOT, "assets/share", `${key}.jpg`))
+    ? { image: `${SITE}assets/share/${key}.jpg`, alt: `${e.name}, a project by Dava Koeswoyo` }
+    : { image: `${SITE}assets/og-cover.jpg`, alt: "Dava Koeswoyo, web developer and systems builder" });
 
 // Load the data and the page writer the same way the browser does: as scripts that fill in `window`.
 const sandbox = { window: {} };
@@ -36,6 +39,7 @@ function page(key, e) {
     const title = `${e.name} · ${typeOf(e)} | Dava Koeswoyo`;
     const description = plain(e.oneLiner);
     const stage = stageSrc(e);
+    const share = shareOf(key, e);
     const data = {
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -64,15 +68,15 @@ function page(key, e) {
     <meta property="og:url" content="${url}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
-    <meta property="og:image" content="${SHARE_IMAGE}">
+    <meta property="og:image" content="${share.image}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Dava Koeswoyo, web developer and systems builder">
+    <meta property="og:image:alt" content="${esc(share.alt)}">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(description)}">
-    <meta name="twitter:image" content="${SHARE_IMAGE}">
+    <meta name="twitter:image" content="${share.image}">
 
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
     <link rel="preload" href="../../assets/fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -111,6 +115,26 @@ ${fromPage(view.caseStudyOf(key, e))}
 `;
 }
 
+// The bare /work/ address, for anyone who shortens a project's link: it goes straight to the homepage's work section.
+const workIndex = `<!DOCTYPE html>
+<!-- Written by tools/build-pages.mjs. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work | Dava Koeswoyo</title>
+    <meta name="theme-color" content="#0e0a15">
+    <link rel="canonical" href="${SITE}">
+    <meta http-equiv="refresh" content="0; url=../#work">
+    <script>location.replace("../#work");</script>
+    <style>body { margin: 48px 24px; background: #0e0a15; color: #f6f2fb; font: 16px/1.6 monospace; } a { color: #c4b0ff; }</style>
+</head>
+<body>
+    <main><h1>Work</h1><p><a href="../#work">See all of my work</a></p></main>
+</body>
+</html>
+`;
+
 const keys = Object.keys(work).filter((key) => work[key].caseStudy);
 for (const key of keys) {
     const dir = join(ROOT, "work", key);
@@ -118,9 +142,11 @@ for (const key of keys) {
     writeFileSync(join(dir, "index.html"), page(key, work[key]));
 }
 
+writeFileSync(join(ROOT, "work", "index.html"), workIndex);
+
 // Folders left over from a project that was renamed or removed are only reported, never deleted.
 const workDir = join(ROOT, "work");
-const stale = existsSync(workDir) ? readdirSync(workDir).filter((d) => !keys.includes(d)) : [];
+const stale = existsSync(workDir) ? readdirSync(workDir).filter((d) => d !== "index.html" && !keys.includes(d)) : [];
 
 const today = new Date().toISOString().slice(0, 10);
 const entry = (loc, priority) => `    <url>
@@ -135,5 +161,5 @@ ${[entry(SITE, "1.0"), ...keys.map((k) => entry(`${SITE}work/${k}/`, "0.8"))].jo
 </urlset>
 `);
 
-console.log(`Wrote ${keys.length} project pages and sitemap.xml (${keys.length + 1} addresses).`);
+console.log(`Wrote ${keys.length} project pages, work/index.html and sitemap.xml (${keys.length + 1} addresses).`);
 if (stale.length) console.log(`Not in the data any more, remove by hand if unwanted: work/${stale.join(", work/")}`);
